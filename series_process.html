@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How these artifacts were made — LLM literacy series companion</title>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;1,400&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ALFF-CANONICAL v1.1 BEGIN — do not edit inside pages; edit design_system/canonical/alff.css and re-insert */
+/* LLM literacy series, UNM ALFF. Locked 2026-12-07 (v1.0); v1.1 2026-12-08: whole-project accent (data-division="project"), header planned-item rules. Source: design_system/canonical/alff.css; spec: claude/component_specs.md; tokens and decisions: claude/design_system.md. */
+
+/* ====================================================================
+   BASE, SITE CHROME, AND WORKSHOP COMPONENTS (site header, layout, nav, masthead, callouts, dig-deeper, code block, download card, step checklist, expected-vs-yours, platform tabs, Connections box, glossary pop-up, capability cards, footer)
+   ==================================================================== */
+:root { --ink: #1a1814; --ink-muted: #5c574f; --ink-label: #6f685d; --ink-faint: #9c9589; --paper: #f7f4ee; --paper-warm: #ede9e0; --paper-card: #ffffff; --rule: #d4cfc4; --unm-cherry: #ba0c2f; --div-how: #007480; --div-how-hover: #00515a; --div-how-tint: #e6f1f2; --div-pitfalls: #8b4513; --div-pitfalls-hover: #61300d; --div-pitfalls-tint: #f3ece7; --div-workshops: #8a387c; --div-workshops-hover: #612757; --div-workshops-tint: #f3ebf2; --div-ethics: #6c6d10; --div-ethics-hover: #4a4b0b; --div-ethics-tint: #edede2; --div-ethics-band: #868814; --fill-noon: #fff1bf; --fill-mesa: #f5e8d8; --fill-chile: #e9eac6; --dig-label-ink: #3a0a2e; --dig-label-bg: #f5e4ec; --dig-label-border: #d4b8c8; --summary-hover: #fafaf6; --ok: #2d6a4f; --ok-bg: #e8f4ee; --bad: #a32d2d; --bad-bg: #fce8e8; --project-accent: var(--unm-cherry); --project-accent-hover: #950a26; --project-accent-tint: #f8e7ea; --accent: var(--div-how); --accent-hover: var(--div-how-hover); --accent-tint: var(--div-how-tint); }
+body[data-division="pitfalls"] { --accent: var(--div-pitfalls); --accent-hover: var(--div-pitfalls-hover); --accent-tint: var(--div-pitfalls-tint); }
+body[data-division="workshops"] { --accent: var(--div-workshops); --accent-hover: var(--div-workshops-hover); --accent-tint: var(--div-workshops-tint); }
+body[data-division="ethics"] { --accent: var(--div-ethics); --accent-hover: var(--div-ethics-hover); --accent-tint: var(--div-ethics-tint); }
+body[data-division="project"] { --accent: var(--project-accent); --accent-hover: var(--project-accent-hover); --accent-tint: var(--project-accent-tint); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); line-height: 1.7; font-size: 16px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.site-header { border-top: 3px solid var(--unm-cherry); background: var(--paper); }
+.site-header::after { content: ''; display: block; height: 6px; background: var(--unm-cherry); }
+.site-header-inner { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; padding: 0.6rem 3rem; font-size: 13px; border-bottom: 1px solid var(--rule); }
+.site-name { font-family: 'Spectral', serif; font-size: 15px; color: var(--ink); text-decoration: none; }
+.site-name:hover { text-decoration: underline; }
+.crumbs { display: flex; gap: 0.4rem; align-items: baseline; color: var(--ink-label); flex: 1; min-width: 0; flex-wrap: wrap; }
+.crumbs ol { list-style: none; display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.crumbs li { white-space: nowrap; }
+.crumbs li + li::before { content: '›'; margin-right: 0.4rem; color: var(--ink-label); }
+.crumbs a { color: var(--accent); text-decoration: none; font-weight: 500; }
+.crumbs a:hover { text-decoration: underline; }
+.crumbs [aria-current="page"] { color: var(--ink-muted); }
+.path-indicator { display: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: var(--accent-tint); padding: 3px 8px; border-radius: 3px; }
+body.on-path .path-indicator { display: inline-block; }
+.glossary-link { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); padding: 0.4rem 0; }
+.glossary-link:hover { border-bottom-color: var(--ink); }
+.glossary-planned { color: var(--ink-label); display: inline-flex; align-items: center; gap: 0.4rem; }
+.masthead { border-bottom: 2px solid var(--ink); padding: 2.5rem 3rem 1.5rem; display: flex; align-items: baseline; gap: 2rem; flex-wrap: wrap; }
+.masthead > div:first-child { flex: 1; min-width: 280px; }
+.masthead-title { font-family: 'Spectral', serif; font-size: 2.2rem; font-weight: 300; letter-spacing: -0.02em; line-height: 1.1; flex: 1; min-width: 280px; color: var(--ink); }
+.masthead-title em { font-style: italic; color: var(--accent); }
+.masthead-meta { font-size: 12px; color: var(--ink-muted); letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.8; text-align: right; }
+.series-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 0.5rem; }
+.time-note { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: var(--ink-label); margin-top: 0.6rem; }
+.layout { display: grid; grid-template-columns: 220px 1fr 300px; gap: 0; min-height: calc(100vh - 120px); }
+.layout > * { min-width: 0; }
+.nav-col { padding: 2rem 1.25rem; border-right: 1px solid var(--rule); position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--paper); }
+.nav-heading { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 1rem; font-weight: 500; }
+.nav-list { display: flex; flex-direction: column; gap: 0.25rem; list-style: none; }
+.nav-item { width: 100%; min-height: 44px; font-size: 13px; padding: 0.6rem 0.75rem; background: transparent; border: none; border-left: 2px solid transparent; cursor: pointer; color: var(--ink-muted); text-align: left; transition: all 0.15s; font-family: 'DM Sans', sans-serif; display: flex; align-items: baseline; gap: 0.5rem; line-height: 1.4; }
+.nav-item:hover { color: var(--ink); border-left-color: var(--rule); }
+.nav-item[aria-current="true"] { color: var(--accent); border-left-color: var(--accent); font-weight: 500; }
+.nav-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); min-width: 1.2rem; }
+.nav-item[aria-current="true"] .nav-num { color: var(--accent); }
+.main-col { padding: 2.5rem 3rem; border-right: 1px solid var(--rule); max-width: 100%; overflow-x: hidden; min-width: 0; }
+.glossary-col { padding: 2rem 1.75rem; background: var(--paper-warm); }
+.section-content { display: none; }
+.section-content.active { display: block; }
+.section-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+h2 { font-family: 'Spectral', serif; font-weight: 400; font-size: 1.5rem; margin-bottom: 0.75rem; line-height: 1.3; letter-spacing: -0.01em; }
+h2:focus { outline: none; }
+h2 em { font-style: italic; color: var(--accent); }
+h3 { font-family: 'Spectral', serif; font-weight: 400; font-size: 1.15rem; margin: 1.75rem 0 0.5rem; line-height: 1.3; color: var(--ink); }
+p { color: var(--ink-muted); font-size: 15px; margin-bottom: 1rem; max-width: 62ch; }
+.main-col a { color: var(--accent); }
+.lede { font-family: 'Spectral', serif; font-style: italic; font-size: 1.1rem; color: var(--ink); border-left: 3px solid var(--accent); padding-left: 1rem; margin-bottom: 1.5rem; max-width: 54ch; line-height: 1.6; }
+strong.ink { font-weight: 500; color: var(--ink); }
+code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; background: var(--paper-card); border: 1px solid var(--rule); border-radius: 2px; padding: 0.05em 0.3em; color: var(--ink); }
+.highlight-box { background: var(--accent-tint); border: 1px solid color-mix(in srgb, var(--accent) 30%, white); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+.highlight-box p { color: var(--ink); font-size: 14px; margin: 0; max-width: none; }
+.callout { background: var(--paper-warm); border-left: 3px solid var(--accent); padding: 1rem 1.25rem; border-radius: 0 4px 4px 0; margin: 1.25rem 0; }
+.callout p { margin: 0; font-size: 14px; color: var(--ink); max-width: none; }
+.dig-deeper { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; margin: 1.25rem 0; }
+.dig-deeper summary { padding: 0.75rem 1rem; min-height: 44px; font-size: 14px; color: var(--ink); cursor: pointer; background: var(--paper-card); list-style: none; display: flex; align-items: center; gap: 0.75rem; transition: background 0.15s; }
+.dig-deeper summary:hover { background: var(--summary-hover); }
+.dig-deeper summary::-webkit-details-marker { display: none; }
+.dig-deeper-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dig-label-ink); background: var(--dig-label-bg); border: 1px solid var(--dig-label-border); padding: 3px 8px; border-radius: 3px; flex-shrink: 0; font-weight: 500; }
+.dig-deeper-title { font-weight: 400; flex: 1; }
+.dig-deeper-arrow { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--ink-label); transition: transform 0.2s; flex-shrink: 0; }
+.dig-deeper[open] .dig-deeper-arrow { transform: rotate(90deg); }
+.dig-deeper-body { padding: 1rem 1.25rem 1.25rem; border-top: 1px solid var(--rule); background: var(--paper-card); }
+.dig-deeper-body p { font-size: 14px; margin-bottom: 0.75rem; max-width: none; }
+.dig-deeper-body p:last-child { margin-bottom: 0; }
+.process-note { background: var(--paper-warm); border: 1px dashed var(--rule); border-radius: 6px; padding: 1.25rem; margin-top: 2rem; }
+.process-note h4 { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 0.5rem; }
+.process-note p { font-size: 13px; color: var(--ink-muted); margin-bottom: 0.5rem; max-width: none; }
+.process-note p:last-child { margin-bottom: 0; }
+.glossary-col h4 { font-family: 'Spectral', serif; font-weight: 400; font-size: 1rem; margin-bottom: 0.5rem; margin-top: 1.5rem; }
+.glossary-term { margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+.glossary-term:last-child { border-bottom: none; padding-bottom: 0; }
+.glossary-term dt { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 0.25rem; }
+.glossary-term dd { font-size: 13px; color: var(--ink-muted); line-height: 1.5; }
+.series-nav { font-size: 13px; line-height: 1.9; list-style: none; }
+.series-nav-item { display: flex; align-items: baseline; gap: 0.5rem; color: var(--ink-muted); padding: 0.15rem 0; }
+.series-nav-item.current { color: var(--accent); font-weight: 500; }
+.series-nav-item.future { color: var(--ink-label); }
+.series-nav-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); min-width: 1.4rem; }
+.series-nav-item.current .series-nav-num { color: var(--accent); }
+.continue-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); gap: 1rem; flex-wrap: wrap; }
+.continue-btn { min-height: 44px; font-size: 14px; padding: 0.6rem 1.25rem; border: 1px solid var(--accent); background: var(--accent); color: white; border-radius: 4px; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+.continue-btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.continue-btn.back { background: transparent; color: var(--accent); }
+.continue-btn.back:hover { background: var(--paper-warm); }
+.tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; color: var(--ink-label); background: var(--paper-warm); border: 1px solid var(--rule); padding: 1px 6px; border-radius: 3px; white-space: nowrap; vertical-align: 1px; }
+.code { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 4px; margin: 1rem 0 0.4rem; max-width: 100%; }
+.code-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.2rem 0.4rem 0.2rem 0.9rem; border-bottom: 1px solid var(--rule); background: var(--paper); border-radius: 4px 4px 0 0; }
+.code-lang { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); }
+.copy-btn { min-height: 36px; min-width: 44px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--accent); background: transparent; border: 1px solid transparent; border-radius: 3px; padding: 0.2rem 0.6rem; cursor: pointer; }
+.copy-btn:hover { border-color: var(--rule); background: var(--paper-card); }
+.code pre { margin: 0; padding: 0.85rem 1rem; overflow-x: auto; white-space: pre; }
+.code pre code { font-size: 13.5px; line-height: 1.55; background: none; border: none; padding: 0; color: var(--ink); }
+.code .ln { display: block; }
+.code .ln.ps::before { content: 'PS> '; color: var(--ink-label); user-select: none; }
+.code .ln.sh::before { content: '$ '; color: var(--ink-label); user-select: none; }
+.code .ph { background: var(--fill-noon); border-bottom: 1px dotted var(--ink); }
+.code-caption { font-size: 13px; color: var(--ink-muted); margin: 0 0 1rem; max-width: 62ch; }
+.code-caption .ph-note { color: var(--ink); }
+.code.output { background: var(--paper-warm); }
+.code.output .code-head { background: var(--paper-warm); }
+.code.output pre code { color: var(--ink-muted); }
+.download { background: var(--paper-card); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+.download-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+.download-name { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 500; color: var(--ink); }
+.download-size { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); margin-left: 0.5rem; }
+.download-what { font-size: 14px; color: var(--ink-muted); margin: 0.35rem 0 0.75rem; }
+.download-meta { display: grid; grid-template-columns: max-content 1fr; gap: 0.15rem 1rem; font-size: 13px; margin-bottom: 0.75rem; }
+.download-meta dt { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 2px; }
+.download-meta dd { color: var(--ink-muted); }
+.download-btn { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; padding: 0.55rem 1.1rem; background: var(--accent); color: white !important; border-radius: 4px; text-decoration: none; }
+.download-btn:hover { background: var(--accent-hover); }
+.download .dig-deeper { margin: 0.75rem 0 0; }
+.checklist-progress { display: flex; align-items: center; gap: 1rem; margin: 1rem 0 0.5rem; font-size: 13px; color: var(--ink-muted); }
+.progress-bar { flex: 0 0 140px; height: 6px; background: var(--paper-warm); border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+.progress-bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.3s; }
+.link-btn { background: none; border: none; color: var(--accent); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; padding: 0.5rem 0.25rem; min-height: 44px; }
+.checklist { list-style: none; counter-reset: step; margin: 0.5rem 0 1.5rem; }
+.step { counter-increment: step; border: 1px solid var(--rule); background: var(--paper-card); border-radius: 6px; padding: 0.9rem 1.1rem 1rem 1.1rem; margin-bottom: 0.75rem; }
+.step-head { display: flex; align-items: flex-start; gap: 0.75rem; }
+.step-head input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--accent); flex-shrink: 0; cursor: pointer; }
+.step-head label { cursor: pointer; font-weight: 500; color: var(--ink); font-size: 15px; line-height: 1.5; }
+.step-head label::before { content: counter(step, decimal-leading-zero) '  '; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); white-space: pre; }
+.step-body { margin-left: calc(20px + 0.75rem); }
+.step-body > p { font-size: 14px; margin: 0.4rem 0 0.5rem; }
+.should-see { font-size: 14px; color: var(--ink); background: var(--fill-chile); border-radius: 4px; padding: 0.5rem 0.75rem; margin: 0.6rem 0 0; max-width: none; }
+.should-see::before { content: 'You should now see: '; font-weight: 500; }
+.step.done { background: var(--paper); }
+.step .dig-deeper { margin: 0.6rem 0 0; }
+.compare { margin: 1.5rem 0; }
+.compare-panes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pane { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem; min-width: 0; }
+.pane-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 0.5rem; display: block; }
+.pane pre { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; color: var(--ink); margin: 0 0 0.75rem; }
+.provenance { display: grid; grid-template-columns: max-content 1fr; gap: 0.1rem 0.75rem; font-size: 12px; border-top: 1px solid var(--rule); padding-top: 0.6rem; }
+.provenance dt { color: var(--ink-label); }
+.provenance dd { color: var(--ink-muted); }
+.pane textarea { width: 100%; min-height: 160px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.55; border: 1px solid var(--rule); border-radius: 4px; padding: 0.6rem; background: var(--paper); color: var(--ink); resize: vertical; }
+.pane .privacy { font-size: 12px; color: var(--ink-label); margin: 0.4rem 0 0; }
+.compare-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.compare-lists > div { background: var(--paper-warm); border-radius: 6px; padding: 0.75rem 1rem; }
+.compare-lists h4 { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 0.3rem; }
+.compare-lists ul { font-size: 13px; color: var(--ink-muted); padding-left: 1.1rem; }
+.check-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 12px; }
+.check-btn { min-height: 44px; font-size: 14px; padding: 0.5rem 1rem; border: 1px solid var(--accent); color: var(--accent); background: var(--paper-card); border-radius: 4px; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.check-btn:hover { background: var(--accent-tint); }
+.check-result { font-size: 14px; padding: 0.4rem 0.75rem; border-radius: 4px; }
+.check-result:empty { display: none; }
+.check-result.ok { color: var(--ok); background: var(--ok-bg); }
+.check-result.bad { color: var(--bad); background: var(--bad-bg); }
+.ptabs { margin: 1.25rem 0; }
+.ptab-list { display: flex; gap: 0; border-bottom: 2px solid var(--rule); flex-wrap: wrap; }
+.ptab { min-height: 44px; font-size: 14px; padding: 0.5rem 1.1rem; cursor: pointer; border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; color: var(--ink-muted); background: none; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+.ptab:hover { color: var(--ink); }
+.ptab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 500; }
+.ptab-panel { padding-top: 1rem; }
+.ptab-panel[hidden] { display: none; }
+.connections { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 1.1rem 1.25rem 0.6rem; margin: 2rem 0 1rem; }
+.connections > h3 { margin: 0 0 0.75rem; font-size: 1.1rem; }
+.conn-row { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: 0.6rem 0; border-top: 1px solid var(--rule); }
+.conn-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 3px; }
+.conn-items { list-style: none; }
+.conn-items li { margin-bottom: 0.55rem; font-size: 14px; line-height: 1.45; }
+.conn-items a { font-weight: 500; text-decoration: none; border-bottom: 1px solid currentColor; }
+.conn-items a:hover { border-bottom-width: 2px; }
+.chip { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 12px; color: var(--ink-muted); margin-right: 0.4rem; }
+.chip::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--chip, var(--ink-label)); }
+.chip.how { --chip: var(--div-how); }
+.chip.pitfalls { --chip: var(--div-pitfalls); }
+.chip.workshops { --chip: var(--div-workshops); }
+.chip.ethics { --chip: var(--div-ethics); }
+.conn-items a.to-how { color: var(--div-how); }
+.conn-items a.to-pitfalls { color: var(--div-pitfalls); }
+.conn-items a.to-workshops { color: var(--div-workshops); }
+.conn-items a.to-ethics { color: var(--div-ethics); }
+.conn-why { display: block; font-size: 13px; color: var(--ink-muted); }
+.term { font: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer; border-bottom: 1px dotted var(--accent); line-height: inherit; }
+.term:hover, .term[aria-expanded="true"] { border-bottom-style: solid; color: var(--ink); }
+.popover { position: absolute; z-index: 50; max-width: 36ch; background: var(--paper-card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 0 0 6px 6px; padding: 0.75rem 0.9rem; box-shadow: 0 4px 14px rgba(26,24,20,0.12); font-size: 14px; color: var(--ink-muted); line-height: 1.5; }
+.popover[hidden] { display: none; }
+.popover-term { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: var(--ink); display: block; margin-bottom: 0.25rem; }
+.popover a { display: inline-block; margin-top: 0.4rem; font-size: 13px; color: var(--accent); }
+.opens { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 1.25rem 0; }
+.cap { background: var(--paper-card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 0 0 6px 6px; padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.cap h3 { margin: 0; font-size: 1.05rem; }
+.cap p { font-size: 14px; margin: 0; }
+.cap-meta { display: grid; grid-template-columns: max-content 1fr; gap: 0.1rem 0.6rem; font-size: 12.5px; margin-top: 0.2rem; }
+.cap-meta dt { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 2px; }
+.cap-meta dd { color: var(--ink-muted); }
+.cap-foot { margin-top: auto; padding-top: 0.4rem; font-size: 13.5px; }
+.tag.tested { color: var(--ok); background: var(--ok-bg); border-color: transparent; }
+.path-next { display: none; margin-top: 1.5rem; background: var(--accent-tint); border-radius: 6px; padding: 0.9rem 1.1rem; font-size: 14px; }
+body.on-path .path-next { display: block; }
+.path-next a { font-weight: 500; }
+.site-footer { border-top: 1px solid var(--rule); padding: 1.25rem 3rem 2.5rem; font-size: 12px; color: var(--ink-muted); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+@media (max-width: 1080px) {
+  .layout { grid-template-columns: 200px 1fr; }
+  .nav-col { position: relative; height: auto; overflow-y: visible; }
+  .glossary-col { grid-column: 1 / -1; border-top: 2px solid var(--rule); }
+  .compare-panes, .compare-lists { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .layout { grid-template-columns: 1fr; }
+  .site-header-inner { padding: 0.6rem 1.25rem; }
+  .crumbs li + li { display: none; }
+  .crumbs li + li::before { content: none; }
+  .glossary-planned .tag { display: none; }
+  .nav-col { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--rule); padding: 1rem; }
+  .nav-list { flex-direction: row; overflow-x: auto; gap: 0.5rem; }
+  .nav-item { border-left: none; border-bottom: 2px solid transparent; white-space: nowrap; padding: 0.5rem 0.75rem; width: auto; }
+  .nav-item[aria-current="true"] { border-left: none; border-bottom-color: var(--accent); }
+  .masthead { padding: 1.5rem 1.25rem; }
+  .masthead-meta { text-align: left; }
+  .main-col { padding: 1.5rem 1.25rem; border-right: none; }
+  .conn-row { grid-template-columns: 1fr; gap: 0.25rem; }
+  .step-body { margin-left: 0; }
+  .site-footer { padding: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+@media print {
+  .ptab-panel[hidden] { display: block; }
+  .nav-col { display: none; }
+}
+
+/* ====================================================================
+   CONCERN-PIECE COMPONENTS (mechanism link, prompt card, transcript, predict-then-reveal, self-check, strategy cards, evidence ledger, strategies sidebar)
+   ==================================================================== */
+.cluster-label { font-size: 13px; color: var(--ink-muted); margin-top: 0.35rem; font-family: 'Spectral', serif; font-style: italic; }
+.mechanism { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1rem; align-items: start; background: var(--paper-card); border: 1px solid var(--rule); border-left: 3px solid var(--div-how); border-radius: 0 6px 6px 0; padding: 0.9rem 1.1rem; margin: 1.25rem 0; }
+.mechanism .chip { margin: 0; padding-top: 2px; }
+.mechanism p { margin: 0; font-size: 14px; max-width: none; }
+.mechanism a { color: var(--div-how); font-weight: 500; }
+.prompt-card { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 4px; margin: 0.75rem 0; }
+.prompt-card .code-head { background: var(--paper); }
+.prompt-card .prompt-text { padding: 0.75rem 1rem; font-size: 14.5px; line-height: 1.6; color: var(--ink); white-space: pre-wrap; font-family: 'DM Sans', sans-serif; }
+.prompt-card .ph { background: var(--fill-noon); border-bottom: 1px dotted var(--ink); }
+.transcript { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.1rem; margin: 1rem 0; }
+.turn { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.75rem; padding: 0.5rem 0; border-top: 1px solid var(--rule); font-size: 14px; }
+.turn:first-of-type { border-top: none; }
+.turn .who { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 3px; }
+.turn.you .who { color: var(--accent); }
+.turn .said { color: var(--ink); }
+.turn.pushback .said { font-style: italic; }
+.transcript .provenance { margin-top: 0.6rem; }
+.predict { background: var(--accent-tint); border-radius: 6px; padding: 1rem 1.2rem 1.1rem; margin: 1.5rem 0; }
+.predict > h3 { margin: 0 0 0.4rem; }
+.predict p { font-size: 14px; color: var(--ink); max-width: none; }
+.predict-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 0.5rem 0 0.25rem; }
+.predict input[type="range"] { flex: 1 1 220px; accent-color: var(--accent); min-height: 44px; }
+.predict output { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--ink); min-width: 7ch; }
+.reveal { margin-top: 1rem; }
+.reveal[hidden] { display: none; }
+.dots { display: grid; grid-template-columns: repeat(10, 28px); gap: 6px; margin: 0.6rem 0; }
+.dot { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 500; border: 2px solid transparent; }
+.dot.held { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+.dot.caved { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+.dot.hedged { background: var(--fill-noon); color: var(--ink); border-color: var(--ink-label); }
+.legend { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: 13px; color: var(--ink-muted); }
+.legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.legend .dot { width: 20px; height: 20px; font-size: 11px; }
+.reveal .compare-note { font-size: 14px; color: var(--ink); margin-top: 0.6rem; max-width: none; }
+.selfcheck { border: 1px solid var(--rule); background: var(--paper-card); border-radius: 6px; padding: 0.9rem 1.1rem 1rem; margin: 1.25rem 0; }
+.selfcheck legend { font-weight: 500; color: var(--ink); font-size: 15px; padding: 0 0.3rem; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0; }
+.choices label { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0.35rem 0.85rem; border: 1px solid var(--rule); border-radius: 22px; cursor: pointer; font-size: 14px; color: var(--ink); background: var(--paper); }
+.choices input { accent-color: var(--accent); width: 18px; height: 18px; }
+.choices label:has(input:checked) { border-color: var(--accent); background: var(--accent-tint); }
+.selfcheck-feedback { font-size: 14px; color: var(--ink); background: var(--paper-warm); border-radius: 4px; padding: 0.6rem 0.8rem; margin-top: 0.5rem; }
+.selfcheck-feedback:empty { display: none; }
+.strategies { list-style: none; counter-reset: strat; margin: 1rem 0; }
+.strategy { counter-increment: strat; background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.15rem 1.05rem; margin-bottom: 0.85rem; }
+.strategy h3 { margin: 0 0 0.35rem; display: flex; gap: 0.6rem; align-items: baseline; }
+.strategy h3::before { content: counter(strat, decimal-leading-zero); font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); }
+.strategy p { font-size: 14px; margin-bottom: 0.5rem; }
+.strategy .limits { font-size: 13.5px; color: var(--ink-muted); border-left: 2px solid var(--rule); padding-left: 0.75rem; margin: 0.6rem 0 0; }
+.strategy .limits::before { content: 'Limits: '; font-weight: 500; color: var(--ink); }
+.ledger { width: 100%; border-collapse: collapse; margin: 1rem 0 1.25rem; font-size: 14px; }
+.ledger caption { text-align: left; font-size: 13px; color: var(--ink-muted); padding-bottom: 0.5rem; }
+.ledger th { text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); font-weight: 500; padding: 0.4rem 0.6rem; border-bottom: 2px solid var(--rule); }
+.ledger td { padding: 0.65rem 0.6rem; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--ink-muted); }
+.ledger td:first-child { color: var(--ink); }
+.strength { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; font-size: 13px; color: var(--ink); }
+.strength .pips { font-family: 'JetBrains Mono', monospace; letter-spacing: 1px; color: var(--accent); }
+.ledger .src { font-size: 12.5px; }
+.side-strats { margin-bottom: 1.75rem; }
+.side-strats ol { padding-left: 1.2rem; font-size: 13.5px; color: var(--ink); }
+.side-strats li { margin-bottom: 0.45rem; line-height: 1.45; }
+.side-strats li strong { font-weight: 500; display: block; }
+.side-strats .gist { display: block; font-size: 13px; color: var(--ink-muted); }
+.side-more { display: inline-block; margin-top: 0.25rem; font-size: 13px; color: var(--accent); }
+.side-strats li::marker { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); }
+.prompt-card code.raw { background: none; border: none; padding: 0; font: inherit; color: inherit; }
+@media (max-width: 520px) {
+  .ledger, .ledger caption, .ledger tbody, .ledger tr, .ledger td { display: block; width: 100%; }
+  .ledger thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ledger tr { border-bottom: 1px solid var(--rule); padding: 0.5rem 0; }
+  .ledger td { border: none; padding: 0.15rem 0; }
+  .ledger td[data-label]::before { content: attr(data-label) ': '; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-label); }
+}
+@media (max-width: 720px) {
+  .turn { grid-template-columns: 1fr; gap: 0.1rem; }
+  .mechanism { grid-template-columns: 1fr; }
+  .dots { grid-template-columns: repeat(10, 1fr); gap: 4px; }
+  .dot { width: 100%; height: auto; aspect-ratio: 1; }
+}
+
+/* ====================================================================
+   ETHICS-PIECE COMPONENTS (knowledge map, positions, weigh it yourself, discussion prompts, questions sidebar, footnotes)
+   ==================================================================== */
+.kmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 1.25rem 0; }
+.kcol { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem 1rem; }
+.kcol h3 { margin: 0 0 0.15rem; font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem; }
+.kcol .kmark { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent); }
+.kcol .ksub { font-size: 12.5px; color: var(--ink-label); margin: 0 0 0.6rem; max-width: none; }
+.kcol ul { padding-left: 1.05rem; font-size: 14px; color: var(--ink); display: grid; gap: 0.45rem; }
+.kcol li { line-height: 1.45; }
+.kcol .src { display: block; font-size: 12px; color: var(--ink-muted); }
+.kcol.known { border-top: 3px solid var(--accent); }
+.kcol.disputed { border-top: 3px dashed var(--accent); }
+.kcol.unknown { border-top: 3px dotted var(--accent); background: var(--paper); }
+.positions { display: grid; gap: 12px; margin: 1.25rem 0; }
+.position { background: var(--paper-card); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 1rem 1.15rem; }
+.position h3 { margin: 0 0 0.3rem; font-size: 1.15rem; }
+.position .claim { font-family: 'Spectral', serif; font-style: italic; font-size: 1.02rem; color: var(--ink); margin: 0 0 0.6rem; max-width: none; }
+.position dl { display: grid; grid-template-columns: 11rem 1fr; gap: 0.35rem 1rem; font-size: 14px; }
+.position dt { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 3px; }
+.position dd { color: var(--ink-muted); }
+.positions-note { font-size: 13.5px; color: var(--ink-muted); border-left: 2px solid var(--rule); padding-left: 0.75rem; }
+.weigh { background: var(--accent-tint); border-radius: 6px; padding: 1rem 1.2rem 1.15rem; margin: 1.25rem 0; }
+.weigh h3 { margin: 0 0 0.3rem; }
+.weigh > p { font-size: 14px; color: var(--ink); max-width: none; }
+.weigh-row { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem 1rem; align-items: center; padding: 0.55rem 0; border-top: 1px solid color-mix(in srgb, var(--accent) 20%, white); }
+.weigh-row:first-of-type { border-top: none; }
+.weigh-row .q { font-size: 14.5px; color: var(--ink); }
+.weigh-row .q small { display: block; font-size: 12.5px; color: var(--ink-muted); }
+.seg { display: inline-flex; border: 1px solid var(--ink-label); border-radius: 4px; overflow: hidden; }
+.seg label { position: relative; min-width: 64px; min-height: 40px; display: grid; place-items: center; font-size: 13px; color: var(--ink); background: var(--paper-card); cursor: pointer; padding: 0 0.6rem; border-left: 1px solid var(--rule); }
+.seg label:first-child { border-left: none; }
+.seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.seg label:has(input:checked) { background: var(--accent); color: #fff; font-weight: 500; }
+.seg label:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: -3px; }
+.weigh-out { margin-top: 0.9rem; background: var(--paper-card); border-radius: 6px; padding: 0.8rem 1rem; font-size: 14.5px; color: var(--ink); }
+.weigh-out:empty { display: none; }
+.weigh-out .caveat { display: block; font-size: 12.5px; color: var(--ink-muted); margin-top: 0.4rem; }
+.prompt-card.discuss .code-lang { color: var(--accent); }
+.discuss-for { font-size: 12.5px; color: var(--ink-muted); padding: 0 1rem 0.7rem; }
+.side-questions { margin-bottom: 1.75rem; }
+.side-questions ol { padding-left: 1.2rem; font-size: 14px; color: var(--ink); font-family: 'Spectral', serif; font-style: italic; }
+.side-questions li { margin-bottom: 0.6rem; line-height: 1.4; }
+.side-questions li::marker { font-family: 'JetBrains Mono', monospace; font-style: normal; font-size: 11px; color: var(--accent); }
+.footnotes { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.footnotes h4 { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 1rem; }
+.footnotes ol { list-style: none; counter-reset: fn; padding-left: 0; }
+.footnotes li { counter-increment: fn; font-size: 13px; color: var(--ink-muted); line-height: 1.6; margin-bottom: 0.75rem; padding-left: 2rem; position: relative; }
+.footnotes li::before { content: counter(fn) "."; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); position: absolute; left: 0; top: 2px; font-weight: 500; }
+@media (max-width: 1080px) {
+  .kmap { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .position dl { grid-template-columns: 1fr; gap: 0.1rem; }
+  .position dd { margin-bottom: 0.4rem; }
+  .weigh-row { grid-template-columns: 1fr; }
+  .seg { width: 100%; }
+  .seg label { flex: 1; }
+}
+
+/* ====================================================================
+   TOP PAGE (masthead, division tiles, hook visuals, starting paths, worried card, about strip)
+   ==================================================================== */
+.top-wrap { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+.top-masthead { padding: 3rem 0 2rem; border-bottom: 2px solid var(--ink); display: flex; gap: 2rem; align-items: baseline; flex-wrap: wrap; }
+.top-masthead > div:first-child { flex: 1; min-width: 300px; }
+.top-masthead .series-label { color: var(--ink-label); }
+.top-title { font-family: 'Spectral', serif; font-size: 2.6rem; font-weight: 300; letter-spacing: -0.02em; line-height: 1.05; color: var(--ink); }
+.top-title em { font-style: italic; color: var(--unm-cherry); }
+.top-lede { font-family: 'Spectral', serif; font-style: italic; font-size: 1.15rem; color: var(--ink); max-width: 60ch; margin: 1.5rem 0 0; line-height: 1.55; }
+.top-section { padding: 2.5rem 0 0.5rem; }
+.top-section > .section-label { margin-bottom: 1.25rem; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; list-style: none; }
+.tile { position: relative; background: var(--paper-card); border: 1px solid var(--rule); border-top: 6px solid var(--tile); border-radius: 0 0 8px 8px; padding: 1.25rem 1.4rem 1.2rem; display: flex; flex-direction: column; gap: 0.55rem; min-height: 250px; transition: box-shadow 0.15s, transform 0.15s; }
+.tile.how { --tile: var(--div-how); --tile-tint: var(--div-how-tint); }
+.tile.pitfalls { --tile: var(--div-pitfalls); --tile-tint: var(--div-pitfalls-tint); }
+.tile.workshops { --tile: var(--div-workshops); --tile-tint: var(--div-workshops-tint); }
+.tile.ethics { --tile: var(--rule); --tile-tint: var(--paper-warm); background: var(--paper); border-style: dashed; border-top-style: solid; }
+.tile:has(a.tile-link:hover) { box-shadow: 0 4px 16px rgba(26,24,20,0.10); }
+.tile:has(a.tile-link:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.tile-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tile); font-weight: 500; }
+.tile.ethics .tile-kicker { color: var(--ink-label); }
+.tile h2 { margin: 0; font-size: 1.55rem; font-weight: 400; }
+.tile-link { color: var(--ink); text-decoration: none; }
+.tile-link::after { content: ''; position: absolute; inset: 0; }
+.tile-link:focus-visible { outline: none; }
+.tile-hook { font-family: 'Spectral', serif; font-style: italic; font-size: 1.05rem; color: var(--ink); line-height: 1.45; margin: 0; max-width: none; }
+.tile-desc { font-size: 14px; margin: 0; max-width: none; }
+.tile-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-top: 0.6rem; border-top: 1px solid var(--rule); }
+.tile-count { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--ink-label); letter-spacing: 0.04em; }
+.tile-go { font-size: 14px; color: var(--tile); font-weight: 500; }
+.tile.ethics .tile-desc, .tile.ethics .tile-hook { color: var(--ink-muted); }
+.hookvis { background: var(--tile-tint); border-radius: 6px; padding: 0.6rem 0.75rem; font-size: 13px; }
+.hv-tokens { display: flex; gap: 3px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; }
+.hv-cap { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); margin-top: 0.35rem; }
+.hv-tokens span { background: var(--paper-card); border: 1px solid color-mix(in srgb, var(--tile) 35%, white); border-radius: 3px; padding: 1px 6px; color: var(--ink); }
+.hv-chat { display: grid; gap: 4px; }
+.hv-chat span { display: block; max-width: 85%; padding: 3px 9px; border-radius: 10px; background: var(--paper-card); color: var(--ink); }
+.hv-chat .me { justify-self: end; background: var(--tile); color: #fff; }
+.hv-term { font-family: 'JetBrains Mono', monospace; color: var(--ink); background: var(--paper-card); border-radius: 4px; padding: 4px 8px; display: block; }
+.hv-term .pr { color: var(--ink-label); }
+.hv-term .off { color: var(--tile); }
+.paths-intro { font-size: 15px; margin-bottom: 1.25rem; }
+.paths { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.path { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 8px; padding: 1.1rem 1.2rem 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.path h3 { margin: 0; font-size: 1.25rem; }
+.path-who { font-size: 13.5px; margin: 0; max-width: none; }
+.path-steps { list-style: none; counter-reset: ps; margin: 0.3rem 0; display: grid; gap: 0.35rem; }
+.path-steps li { counter-increment: ps; display: grid; grid-template-columns: 1.4rem 10px 1fr; gap: 0.45rem; align-items: baseline; font-size: 14px; line-height: 1.35; }
+.path-steps li::before { content: counter(ps); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); }
+.path-steps .dot-d { width: 8px; height: 8px; border-radius: 50%; background: var(--d); align-self: center; }
+.path-steps .d-how { --d: var(--div-how); }
+.path-steps .d-pitfalls { --d: var(--div-pitfalls); }
+.path-steps .d-workshops { --d: var(--div-workshops); }
+.path-steps .d-ethics { --d: var(--div-ethics); }
+.path-steps a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+.path-steps a:hover { border-bottom-color: var(--ink); }
+.path-steps .coming { color: var(--ink-label); }
+.path-steps .coming .tag { margin-left: 0.3rem; }
+.path-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding-top: 0.5rem; flex-wrap: wrap; }
+.path-time { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--ink-label); white-space: nowrap; }
+.path-start { display: inline-flex; align-items: center; min-height: 44px; padding: 0.45rem 1rem; border-radius: 4px; background: var(--ink); color: var(--paper) !important; text-decoration: none; font-size: 14px; }
+.path-start:hover { background: var(--ink-muted); }
+.worried { background: var(--paper-warm); border-style: dashed; }
+.worries { list-style: none; display: grid; gap: 0.4rem; margin: 0.3rem 0; }
+.worries li { font-size: 14px; line-height: 1.4; }
+.worries a { color: var(--ink); font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--rule); }
+.worries a:hover { border-bottom-color: var(--ink); }
+.worries .to { display: block; font-size: 12.5px; color: var(--ink-muted); }
+.about { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; padding: 2rem 0; margin-top: 2rem; border-top: 1px solid var(--rule); }
+.about p { font-size: 14.5px; }
+.about-links { list-style: none; font-size: 14px; display: grid; gap: 0.5rem; align-content: start; }
+.about-links a { color: var(--div-how); }
+.top-footer { max-width: 1100px; margin: 0 auto; padding: 1.25rem 3rem 3rem; border-top: 1px solid var(--rule); font-size: 12px; color: var(--ink-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.worries .coming .worry-text { color: var(--ink-muted); font-weight: 500; }
+@media (max-width: 720px) {
+  .top-wrap, .top-footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .top-title { font-size: 2rem; }
+  .tiles, .paths { grid-template-columns: 1fr; }
+  .tile { min-height: 0; }
+  .about { grid-template-columns: 1fr; gap: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile { transition: none; }
+}
+
+/* ====================================================================
+   DIVISION LANDING PAGE (jump links, start-here, clusters, piece cards and planned rows, other divisions)
+   ==================================================================== */
+.landing-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+.landing-kicker, .landing-title em { color: var(--accent); }
+.jump { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1.5rem 0 0; list-style: none; }
+.jump a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 40px; padding: 0.35rem 0.85rem; border: 1px solid var(--rule); border-radius: 20px; background: var(--paper-card); color: var(--ink); text-decoration: none; font-size: 13.5px; }
+.jump a:hover { border-color: var(--accent); }
+.jump .jl { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); font-weight: 500; }
+.start-here { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1rem; align-items: baseline; background: var(--accent-tint); border-radius: 6px; padding: 0.9rem 1.15rem; margin-top: 2rem; }
+.start-here .lab { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
+.start-here p { margin: 0; font-size: 14.5px; color: var(--ink); max-width: none; }
+.cluster { padding: 2.75rem 0 0.5rem; scroll-margin-top: 1rem; }
+.cluster-head { display: grid; grid-template-columns: 3rem 1fr; gap: 0 1rem; align-items: baseline; }
+.cluster-letter { font-family: 'Spectral', serif; font-size: 2.4rem; font-weight: 300; color: var(--accent); line-height: 1; }
+.cluster h2 { margin: 0 0 0.6rem; font-size: 1.6rem; font-weight: 400; }
+.cluster-hub { font-size: 15px; color: var(--ink-muted); max-width: 66ch; margin: 0 0 1.25rem; grid-column: 2; }
+.cluster-body { margin-left: 4rem; }
+.subhead { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-label); margin: 1.1rem 0 0.6rem; }
+.subhead span { text-transform: none; letter-spacing: 0; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--ink-muted); margin-left: 0.4rem; }
+.pieces { list-style: none; display: grid; gap: 10px; }
+.piece-card { position: relative; background: var(--paper-card); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 0.85rem 1.1rem; display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; align-items: baseline; }
+.piece-card:has(a:hover) { box-shadow: 0 3px 12px rgba(26,24,20,0.08); }
+.piece-card:has(a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.piece-card h3 { margin: 0; font-size: 1.15rem; }
+.piece-card h3 a { color: var(--ink); text-decoration: none; }
+.piece-card h3 a::after { content: ''; position: absolute; inset: 0; }
+.piece-card h3 a:focus-visible { outline: none; }
+.piece-card .hook { grid-column: 1; font-size: 14px; color: var(--ink-muted); margin: 0; max-width: none; }
+.piece-card .meta { grid-column: 2; grid-row: 1 / span 2; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); white-space: nowrap; }
+.piece-card .meta .go { display: block; font-family: 'DM Sans', sans-serif; font-size: 13.5px; color: var(--accent); margin-top: 0.25rem; }
+.piece-planned { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; align-items: baseline; padding: 0.6rem 1.1rem 0.6rem calc(1.1rem + 3px); border: 1px dashed var(--rule); border-radius: 6px; }
+.piece-planned .t { font-size: 15px; color: var(--ink); font-weight: 500; }
+.piece-planned .s { grid-column: 1; font-size: 13.5px; color: var(--ink-muted); }
+.piece-planned .tag { grid-column: 2; grid-row: 1; }
+.elsewhere { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.elsewhere ul { list-style: none; display: grid; gap: 0.5rem; font-size: 14px; }
+.elsewhere li { color: var(--ink); }
+.elsewhere li span { color: var(--ink-muted); }
+.other-divisions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 1rem 0 0; list-style: none; }
+.other-divisions li { border-top: 4px solid var(--od); background: var(--paper-card); border-radius: 0 0 6px 6px; padding: 0.75rem 0.9rem; font-size: 14px; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.other-divisions .od-how { --od: var(--div-how); }
+.other-divisions .od-workshops { --od: var(--div-workshops); }
+.other-divisions .od-pitfalls { --od: var(--div-pitfalls); }
+.other-divisions .od-ethics { --od: var(--rule); background: var(--paper); }
+.other-divisions a { color: var(--ink); font-weight: 500; }
+.other-divisions small { display: block; font-size: 12.5px; color: var(--ink-muted); }
+@media (max-width: 720px) {
+  .cluster-head { grid-template-columns: 2.2rem 1fr; gap: 0 0.6rem; }
+  .cluster-letter { font-size: 1.9rem; }
+  .cluster-hub { grid-column: 1 / -1; }
+  .cluster-body { margin-left: 0; }
+  .piece-card, .piece-planned { grid-template-columns: 1fr; }
+  .piece-card .meta { grid-column: 1; grid-row: auto; text-align: left; }
+  .piece-planned .tag { grid-column: 1; grid-row: auto; justify-self: start; }
+  .other-divisions { grid-template-columns: 1fr; }
+  .start-here { grid-template-columns: 1fr; }
+}
+/* ALFF-CANONICAL v1.1 END */
+
+  :root {
+  --ink-light: #7a7570;
+  --accent-light: var(--accent);
+  --accent-faint: var(--accent-tint);
+}
+
+  html { scroll-behavior: smooth; }
+  
+  a { color: var(--accent); }
+
+  /* Masthead */
+
+  .masthead-meta .companion-tag {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* Layout */
+
+  .nav-item.coda {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-style: italic;
+  }
+  .nav-item.coda .nav-num { font-style: normal; }
+
+  /* Section switching */
+
+  .section-label.coda {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  p:last-child { margin-bottom: 0; }
+
+  strong { font-weight: 500; color: var(--ink); }
+  em { font-style: italic; }
+
+  /* Section placeholder note (visible during build, removed for production) */
+  .placeholder-note {
+    background: var(--accent-faint);
+    border: 1px dashed var(--accent-light);
+    border-radius: 4px;
+    padding: 1rem 1.25rem;
+    margin: 1.25rem 0;
+    font-size: 14px;
+    color: var(--accent);
+    font-style: italic;
+    max-width: 62ch;
+  }
+  .placeholder-note strong { color: var(--accent); }
+
+  /* Continue nav */
+
+  /* Series nav (sidebar) */
+
+  .series-nav-item a { color: inherit; text-decoration: none; }
+  .series-nav-item a:hover { color: var(--accent); text-decoration: underline; }
+  .series-nav-item.companion {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--rule);
+    font-style: italic;
+  }
+
+  /* Mobile */
+  
+  @media (max-width: 720px) {
+
+    .nav-item.coda { margin-top: 0; padding-top: 0.5rem; border-top: none; border-left: 1px solid var(--rule); margin-left: 0.5rem; padding-left: 0.75rem; }
+
+  }
+</style>
+</head>
+<body data-division="project">
+
+<header class="site-header"><div class="site-header-inner">
+  <a class="site-name" href="how_it_works.html">LLM literacy at UNM</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><span aria-current="page">Process companion</span></li></ol></nav>
+  <span class="glossary-planned">Glossary <span class="tag">Planned</span></span>
+</div></header>
+
+<header class="masthead">
+  <div>
+    <div class="series-label">Process companion</div>
+    <div class="masthead-title">How these artifacts were <em>made</em></div>
+  </div>
+  <div class="masthead-meta">
+    <span class="companion-tag">Process documentation</span><br>
+    AI Literacy Faculty Fellows<br>
+    The University of New Mexico · 2026<br>
+    College of Arts &amp; Sciences
+  </div>
+</header>
+
+<div class="layout">
+
+<nav class="nav-col">
+  <div class="nav-heading">Sections</div>
+  <div class="nav-list">
+    <button class="nav-item active" aria-current="true" data-section="opening" onclick="showSection('opening')">
+      <span class="nav-num">—</span><span>Opening</span>
+    </button>
+    <button class="nav-item" data-section="tokenization" onclick="showSection('tokenization')">
+      <span class="nav-num">01</span><span>Tokenization</span>
+    </button>
+    <button class="nav-item" data-section="embeddings" onclick="showSection('embeddings')">
+      <span class="nav-num">02</span><span>Embeddings</span>
+    </button>
+    <button class="nav-item" data-section="attention" onclick="showSection('attention')">
+      <span class="nav-num">03</span><span>Attention</span>
+    </button>
+    <button class="nav-item" data-section="context" onclick="showSection('context')">
+      <span class="nav-num">04</span><span>Context window</span>
+    </button>
+    <button class="nav-item" data-section="temperature" onclick="showSection('temperature')">
+      <span class="nav-num">05</span><span>Temperature</span>
+    </button>
+    <button class="nav-item" data-section="training" onclick="showSection('training')">
+      <span class="nav-num">06</span><span>Training</span>
+    </button>
+    <button class="nav-item" data-section="parametrization" onclick="showSection('parametrization')">
+      <span class="nav-num">07</span><span>Parametrization</span>
+    </button>
+    <button class="nav-item coda" data-section="coda" onclick="showSection('coda')">
+      <span class="nav-num">⁂</span><span>Coda — Reconciliation</span>
+    </button>
+    <button class="nav-item coda" data-section="closing" onclick="showSection('closing')">
+      <span class="nav-num">—</span><span>Closing</span>
+    </button>
+  </div>
+</nav>
+
+<main class="main-col">
+
+<!-- ══════════════════════════════════════════════════════
+     OPENING
+══════════════════════════════════════════════════════ -->
+<div id="sec-opening" class="section-content active">
+  <div class="section-label">Opening</div>
+  <h2>How these artifacts were <em>made</em></h2>
+
+  <p class="lede">A process companion to the seven explainers in the LLM literacy series. The decisions, methods, and dead ends that produced them.</p>
+
+  <p>This artifact is not a tutorial. It is not advice. It is a record of one specific project: a single faculty member building seven educational artifacts about large language models, with Claude as a collaborator, over two weeks of intensive work in April 2026, for The University of New Mexico AI Literacy Faculty Fellows program.</p>
+
+  <p>We've written this for faculty who are considering similar work — building AI-assisted educational content, individually or with colleagues. The most useful thing such a reader will want is an honest picture of what the work was actually like: what the design decisions cost, what got tried and rejected, what failed and how the failure was caught, and where the human-AI division of labor actually fell. We've tried to provide that.</p>
+
+  <p>Each of the seven explainers gets its own section. Each section follows the same structure — origin, build, honest moments, labor, what we'd do differently. After the seven, a coda on reconciliation: the work of taking seven artifacts with divergent design choices and making them feel like a series. After the coda, a brief closing on what this artifact can and cannot tell you.</p>
+
+  <p><strong>A note on effort.</strong> Throughout, we report rough context-budget consumption as a proxy for effort. Context budget is the rough analog of session length when working with Claude — how much of a conversation's available context was used. We use this rather than wall-clock time because actual time-to-completion varied with available evening hours and isn't well-recalled. The estimates are approximate; the chats producing this material have no token counters but can ground their estimates in turn count and content length.</p>
+
+  <div class="continue-nav">
+    <span></span>
+    <button class="continue-btn" onclick="showSection('tokenization')">Continue to Tokenization →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 1 — TOKENIZATION
+══════════════════════════════════════════════════════ -->
+<div id="sec-tokenization" class="section-content">
+  <div class="section-label">Section 1</div>
+  <h2>Tokenization</h2>
+  <p class="lede">Why some languages cost more than others when you talk to an LLM — and what that means for who gets fluent service from these tools.</p>
+
+  <h3>Origin</h3>
+
+  <p>Tokenization wasn't the obvious choice for the first artifact. Temperature was a serious alternative — and ended up being built second. The first-position decision turned on a feature of this specific cohort: roughly two-thirds of the ALFF group had direct personal stakes in how their language is handled by AI systems. Instructors of Russian, Arabic, Spanish, French; a linguist; a developer with a Japanese-language background. Tokenization passed three filters at once — demonstrable without a live API, high "aha" potential for a non-technical audience, and a genuine equity story rooted in the specific languages spoken in the room.</p>
+
+  <p>An earlier version of the project had aimed at a single "how LLMs work" survey artifact. We rejected that early. A survey would either be too shallow to build real intuition or too long to engage with. The decision to go narrow — one concept, done well — is what made the artifact possible, and what created the series. The "series" framing emerged directly from rejecting the survey: if one artifact can't carry the curriculum, several focused artifacts can.</p>
+
+  <h3>Build</h3>
+
+  <p>The worked examples in this artifact are tokenization counts, not model outputs. We collected real data for a single sentence — "I would like to buy a train ticket to Tokyo, please" — translated into seven languages and run through three tokenizers (GPT-4's <code>cl100k_base</code>, GPT-5's <code>o200k_base</code>, and Claude Sonnet 4.6).</p>
+
+  <p>The OpenAI tokenizer counts came from a public web tool. The Claude counts required direct API calls with several rounds of debugging — JSON encoding issues with non-Latin scripts, and a calibration step to subtract message-structure overhead from the raw counts so figures were comparable across tokenizers. None of this surfaced in the artifact, but the data wouldn't have been trustworthy without it.</p>
+
+  <p>The most distinctive methodology piece was native-speaker review of the translations. Three of seven were revised by colleagues with relevant expertise: Heather Sweetser (Arabic) noted the original was grammatically correct MSA but unlikely for a mundane transaction. Liping Yang (Mandarin) pointed out that the closing 请 was a direct-translation artifact that feels unnatural to native speakers. Irina Meier (Russian) confirmed the Russian as acceptable. Each revision required re-running tokenization counts.</p>
+
+  <h3>Honest moments</h3>
+
+  <p>Two errors caught in review are worth naming, because they map onto patterns that recurred throughout the series.</p>
+
+  <p><strong>Confabulated visualization.</strong> The French token-boundary visualization was initially wrong — Claude had reasoned from assumptions about how French tokenization "should" work rather than from the verified data. The token <em>counts</em> were correct because they came from the tokenizer tool directly; the visual splits within them were Claude's reconstruction. A screenshot from the OpenAI tool revealed the actual splits were different. The recurring lesson: data Claude reconstructs from "what makes sense" should be cross-checked against ground truth, even when surrounding data is verified.</p>
+
+  <p><strong>Confabulated attribution.</strong> Claude described one ALFF colleague as being in "Women, Gender, and Sexuality Studies." Her own institutional page describes her as Assistant Professor of Race and Communication. Caught when the developer noticed the attribution didn't match what he knew. We later applied a more conservative attribution policy — a colleague's published ideas could be referenced, but not extensively interpreted under their name without their review.</p>
+
+  <h3>Labor — and what continued after</h3>
+
+  <p>The developer's contributions were the topic choice, the equity framing as organizing spine, the decision to collect verified multilingual data, and substantive error-catching. Claude's contributions were the artifact structure, the design system, the prose, and the technical debugging on data collection. The most important moves emerged from interaction: the framing of tokenization inefficiency as a <em>structural</em> equity issue (not a technical curiosity) came out of a back-and-forth about who the artifact was for.</p>
+
+  <p>The most important thing to say to faculty considering similar work, though, isn't captured by the build itself. The artifact continued to change after generation — native-speaker review prompted re-runs, a colleague's response prompted a structural reframe, attribution decisions were revised. The build and the review were interleaved, not sequential. The AI can generate the artifact; it cannot do that review for you. Plan for that work as part of the project, not after it.</p>
+
+  <h3>Context cost</h3>
+
+  <p>This artifact was built across a single long conversation, not multiple sessions — but the conversation accumulated substantial prior context (program goals, audience profiling, design principles) before any code was generated. By the time the artifact reached near-final state, context compaction was a real concern. This is what prompted the practice of writing a <em>design brief card</em> — a distilled summary of design decisions, audience profile, and series context — to prime new conversations for the next artifact without relying on the previous session's accumulated context. For anyone considering a multi-artifact project: that pattern is worth establishing early.</p>
+
+  <div class="continue-nav">
+    <button class="continue-btn back" onclick="showSection('opening')">← Back</button>
+    <button class="continue-btn" onclick="showSection('embeddings')">Continue to Embeddings →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 2 — EMBEDDINGS
+══════════════════════════════════════════════════════ -->
+<div id="sec-embeddings" class="section-content">
+  <div class="section-label">Section 2</div>
+  <h2>Embeddings</h2>
+  <p class="lede">What it means for words to have positions in space, what that geometry encodes, and where it gets uncomfortable.</p>
+
+  <h3>Origin</h3>
+
+  <p>The embedding artifact was not originally planned. The initial series outline went directly from tokenization to attention, treating embeddings as background. The decision to add it emerged when we were working through the conceptual foundations of attention and noticed that attention's payoff — meaningful contextual representations — depends entirely on what the input representations are. Without that grounding, attention becomes mechanism without motivation.</p>
+
+  <p>Once we committed to the artifact, the framing question was where to lead from. Two candidates: the geometric legibility of the embedding space (king − man + woman ≈ queen reveals real learned structure) or the bias story (the same geometry encodes cultural associations that affect model behavior). We considered leading with bias on the grounds that it's more immediately consequential to a humanities audience. We rejected this on pedagogical grounds — the bias findings require the geometric intuition to land properly, and leading with them before building that intuition risks the audience experiencing the result as alarming rather than illuminating. Mechanism before application; teacher/judge near-parity before criminal/demographic.</p>
+
+  <h3>Build</h3>
+
+  <p>Analogy arithmetic results, nearest-neighbor sets, and bias similarity scores were generated by running Qwen3-embedding:8b locally via Ollama. The first script queried embeddings for about 77 words; nearest-neighbor results were too thin (the candidate set was too small to surface anything interesting), so the vocabulary was expanded to roughly 490 words and the script re-run. The bias section required a second phase: cosine similarities between demographic anchor words and occupation terms, which produced noisier signal than the gender-occupation results — racial and ethnic terms are highly polysemous and harder to interpret cleanly.</p>
+
+  <p>The data was baked into the artifact as JavaScript objects; no live API calls. This is the recurring pattern across the series: pre-compute everything, ship a static file. Live API calls would require keys, network access, and ongoing model availability — none of which is appropriate for an artifact meant to outlive any specific provider's terms of service.</p>
+
+  <h3>Honest moments</h3>
+
+  <p><strong>The Paris→Milan result was retained on purpose.</strong> The geometry returns Milan before Rome for paris − france + italy because Paris and Milan share fashion and cultural associations, not because the model is making a geographic error. We considered cutting it. We kept it. An artifact about embeddings that hides the inconvenient features of embeddings would be teaching the wrong lesson. The framing in the artifact is honest about why the result is what it is.</p>
+
+  <p><strong>The bias chart's scaling was wrong twice before it was right.</strong> The first version scaled bars relative to each other within rows, exaggerating gaps. The second anchored the scale at the minimum observed similarity (~0.53) rather than at zero, amplifying differences further. Neither error was intentional; both came from translating a correct conceptual instruction ("use a fixed scale") into code that implemented something subtler. The lesson is concrete: layout decisions for data visualizations are easy to specify abstractly and easy to implement wrong, and the only reliable check is opening the rendered output and looking at it.</p>
+
+  <p><strong>An example referenced in the text but missing from the interactive.</strong> The Paris analogy was initially omitted from the explorer but referenced in the explanatory text — creating a state where the prose discussed something the reader couldn't see. Caught when the developer reviewed the rendered artifact rather than the planning notes. This kind of mismatch happens easily when build and review aren't tightly interleaved.</p>
+
+  <h3>Labor</h3>
+
+  <p>The developer's contributions: the decision to add the artifact (mid-series, on judgment), the pedagogical sequencing (geometry before bias), the choice to use a local model rather than a third-party API, the call to retain the Paris→Milan result honestly, and the substantive error-catching. Claude's contributions: the four-section structure, the framing of the "aha" moments, the prose, the analogy curation (fourteen tested, seven kept), and the data-generation scripts. The teacher/judge-before-criminal sequencing emerged from a planning back-and-forth that neither party fully resolved until building. The stacked-bar layout for the bias chart wasn't specified in advance — it surfaced as the solution after the two failed implementations.</p>
+
+  <h3>Context cost</h3>
+
+  <p>This artifact and the next one (attention) shared a single very long conversation that covered the theoretical grounding for both, planning for both, data generation for both, and iterative build-and-review cycles for both. By the embedding build phase, context compression had probably already started. One known consequence: a planning decision about bias-content sequencing was not carried into the first build, and had to be restored on review. Faculty considering similar work should expect this kind of soft loss from long sessions and plan to review against explicit planning notes rather than relying on continuity.</p>
+
+  <div class="continue-nav">
+    <button class="continue-btn back" onclick="showSection('tokenization')">← Back</button>
+    <button class="continue-btn" onclick="showSection('attention')">Continue to Attention →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 3 — ATTENTION
+══════════════════════════════════════════════════════ -->
+<div id="sec-attention" class="section-content">
+  <div class="section-label">Section 3</div>
+  <h2>Attention</h2>
+  <p class="lede">How models reach across a sentence to figure out what each word is doing — and what real attention patterns look like up close.</p>
+
+  <h3>Origin</h3>
+
+  <p>Attention was planned as a companion to embeddings from early in the project. The framing question was where to lead from. Two competing entry points: attention as the solution to the static-embedding problem (every token has one fixed vector regardless of context), and attention as the architectural innovation that replaced recurrent networks. We chose the first because it connects directly to the artifact the reader has just finished, and because the pronoun resolution example — "The trophy did not fit in the suitcase because it was too big" — is more immediately intuitive than the RNN bottleneck.</p>
+
+  <p>The trophy/suitcase sentence is a Winograd schema, a standard NLP example for testing referent resolution. That gave it credibility as a non-arbitrary choice — we were using a sentence the field already uses for this purpose, not inventing one to make a point.</p>
+
+  <h3>Build</h3>
+
+  <p>Attention weights were extracted from <code>bert-base-uncased</code> via HuggingFace Transformers with <code>output_attentions=True</code>, run locally on a standard laptop (no GPU required for four short sentences). A Python script processed all four sentences, exporting the full 12-layer × 12-head attention matrices as JSON. A second script systematically searched for layer/head combinations where specific token pairs showed strong signals — most heads attend either diffusely or heavily to the special <code>[CLS]</code>/<code>[SEP]</code> tokens, neither of which corresponds to recognizable linguistic relationships. From this analysis, nine head-sentence combinations were selected for the artifact.</p>
+
+  <p>One framing decision worth naming: BERT is bidirectional, attending in both directions simultaneously, while production models like Claude and GPT are autoregressive and attend only leftward. We disclose this honestly in the artifact rather than papering over it. The choice to use BERT despite this is practical — production models don't expose attention weights through their APIs, and BERT's HuggingFace implementation does. We treat the disclosure as a feature: it creates an opportunity to explain the BERT/GPT architectural distinction, which is itself pedagogically valuable.</p>
+
+  <h3>Honest moments</h3>
+
+  <p><strong>The L2H0 reframing.</strong> The most substantive correction in this artifact. We initially described layer 2 head 0 as an "adjective→noun" head (in the old man sentence) and a "verb→object" head (in the Mary sentence). Closer examination during review revealed that L2H0 is an <em>adjacency</em> head — it attends to the immediately following token with near-certainty. The adjective-noun and verb-object relationships that appeared to be encoded were coincidental: in English, adjectives typically precede their nouns; in the Mary sentence, "jane" happens to immediately follow "told." We rewrote the framing to describe L2H0 honestly as a next-token head, observing that adjacency tracking does much of the work of adjective-noun encoding precisely <em>because</em> of standard English word order. The corrected framing is more intellectually honest and arguably more interesting — it shows that some syntactic patterns get encoded cheaply while others require genuine long-distance attention.</p>
+
+  <p><strong>A token indexing bug.</strong> The annotation for L2H0 in the Mary sentence was keyed to token index 3 ("jane") rather than token index 2 ("told"). Clicking "jane" showed an annotation about what "told" does; clicking "told" showed nothing. Caught during the developer's review of the rendered artifact. Trivial to fix once identified, easy to miss if you only look at the code rather than at the output.</p>
+
+  <p><strong>Overstated ambiguity.</strong> A description of one attention result as showing "genuine ambiguity" overstated what the data showed — the attention weights leaned clearly toward one resolution but not conclusively. Revised to "some genuine ambiguity remains," which is what the data actually supported.</p>
+
+  <h3>Labor</h3>
+
+  <p>The developer's contributions: the choice to use BERT (a practical judgment about tooling), the four sentences (selected to demonstrate different phenomena — pronoun resolution, modification, subject-verb agreement, ambiguous reference), the decision to retain the "messy" heads rather than swap them for cleaner alternatives, and substantive error-catching including the token bug and the L2H0 mischaracterization. Claude's contributions: structure, prose, head-selection methodology, all annotation text, all code. The honest L2H0 reframing emerged from interaction — the developer flagged L2H0 as "attend to next token"; Claude wrote the reframing connecting this to English word-order patterns.</p>
+
+  <h3>Context cost</h3>
+
+  <p>The attention build inherited a context window that was already substantially consumed by the embeddings build that preceded it. At least one planning decision was a soft miss: an "everything you learned about embeddings is now broken" framing for Section 1 had been established in early planning but didn't make it into the first build. The fix was light — one added paragraph — but it illustrates a pattern. Long conversations spanning planning, data generation, and multiple build cycles will lose some decisions to compression. Mid-conversation review against explicit planning notes is more reliable than assuming continuity.</p>
+
+  <div class="continue-nav">
+    <button class="continue-btn back" onclick="showSection('embeddings')">← Back</button>
+    <button class="continue-btn" onclick="showSection('context')">Continue to Context window →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 4 — CONTEXT WINDOW
+══════════════════════════════════════════════════════ -->
+<div id="sec-context" class="section-content">
+  <div class="section-label">Section 4</div>
+  <h2>Context window</h2>
+  <p class="lede">What "running out of context" actually looks like — and how the failure modes are weirder, and more useful to understand, than they sound.</p>
+
+  <h3>Origin</h3>
+
+  <p>The framing question for this artifact wasn't whether to build it — its place in the series was fixed early — but what it should actually be about. The obvious framing (context windows are finite, bigger is better, here's what happens at the limit) was considered and rejected as boring. It would produce a "here are some numbers" artifact rather than a conceptual one.</p>
+
+  <p>The framing that stuck came from a brainstorm exchange: <em>a stage you set, not a bucket you fill.</em> This reframe shifts the mental model from a passive container (you fill it until it's full) to an active design space (you choose what goes on the stage and where). It also points toward the artifact's two main empirical findings before the reader has seen any data: that what you put in matters, and that where you put it matters. The reframe was Claude's proposal during a structured brainstorm, but it landed in the first exchange where it appeared and didn't require iteration.</p>
+
+  <h3>Build</h3>
+
+  <p>Examples were generated using Qwen3:14b running locally via Ollama on a consumer GPU (RTX 4070, 32GB RAM). Context window sizes were set manually; each test ran in a clean chat to prevent conversation history from consuming context budget. Thinking mode was disabled throughout — an early run with thinking enabled introduced unpredictable token consumption that would have confounded the variable being tested.</p>
+
+  <p>The demonstration text was Oscar Wilde's <em>The Ballad of Reading Gaol</em>: long enough at 5,215 tokens to stress multiple context window sizes, internally structured (six unequal parts) so truncation effects would be visible, public domain, and substantive enough that responses could be evaluated for accuracy by someone who knew the poem.</p>
+
+  <p>The test battery evolved over multiple iterations — three context window sizes and a few task types initially, expanding to five tasks, then to a six-question position-by-position retrieval battery at four window sizes (added after the front-truncation discovery suggested a position-by-position demonstration would be more informative). One task type was run and excluded — biographical grounding, where the model's training knowledge about Wilde compensated for limited textual access in ways that erased the variable being tested.</p>
+
+  <h3>Honest moments</h3>
+
+  <p><strong>The truncation direction error.</strong> The most consequential error in the entire build. The initial interpretation of early-poem questions failing at small context windows was that Ollama was truncating from the <em>end</em> of the input — cutting off later sections. This was offered confidently and was internally consistent with the data as initially read. The error was caught when the developer noticed that small-context-window models were consistently answering questions about the poem's <em>ending</em> correctly while failing on the beginning. Documentation confirmed: Ollama front-truncates, retaining the most recent tokens. Early sections were being dropped, not later ones. This reframing affected the interpretation of every result in the demonstration section.</p>
+
+  <p>The lesson is portable: plausible explanations for model failures should be verified against documentation rather than accepted on their internal coherence. Internally consistent stories can be wrong.</p>
+
+  <p><strong>The overconfident categorization.</strong> After all task types had been run, the developer asked Claude to guess which responses came from which context window sizes — as a check on whether the differences were really distinguishable. Claude performed this with expressed confidence and got the biographical task wrong. The response Claude judged "most likely to reflect training-data compensation" was in fact the full-context response; the heuristic Claude had constructed (heavy biographical identification = less textual access) didn't hold in this specific case. The developer flagged this explicitly as a case of an LLM constructing plausible stories about data without checking them against evidence — a failure mode the artifact itself is partly designed to help readers recognize.</p>
+
+  <p><strong>The character identification mischaracterization.</strong> Claude's initial summary of one task described a 4,096-token response as "competent but thinner" — a characterization that understated a significant factual error. The response had inverted the poem's power dynamic, identifying the judge as the condemned man. Caught in review.</p>
+
+  <h3>Labor</h3>
+
+  <p>The developer's contributions: all empirical testing, the choice of demonstration text, the catch of the truncation direction error, the catch of the character identification mischaracterization, and the decision to exclude the biographical grounding task. Claude's contributions: the central reframe, the initial five-task battery, the proposal for the position-by-position battery after the front-truncation discovery, the section structure, and the code. The most important contributions weren't the most visible ones — the developer's most valuable contribution was catching errors; Claude's most valuable contribution was the reframe that gave the artifact its conceptual spine.</p>
+
+  <h3>Context cost</h3>
+
+  <p>Among the longest single-artifact builds in the series. The session included extended brainstorming, five distinct task types run and reported back, a six-question battery at four window sizes, a self-appraisal exercise on uncategorized results, the front-truncation discovery worked through in detail, a summary card generated to preserve findings before context degraded, and two complete drafts of the HTML (the second after sharing the existing series artifacts for stylistic consistency). The summary-card practice was a deliberate hedge against context degradation — Claude wrote a distilled summary of findings while it still had clean access to the raw response data, so the build phase wouldn't have to reconstruct conclusions from increasingly distant context.</p>
+
+  <div class="continue-nav">
+    <button class="continue-btn back" onclick="showSection('attention')">← Back</button>
+    <button class="continue-btn" onclick="showSection('temperature')">Continue to Temperature →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 5 — TEMPERATURE
+══════════════════════════════════════════════════════ -->
+<div id="sec-temperature" class="section-content">
+  <div class="section-label">Section 5</div>
+  <h2>Temperature</h2>
+  <p class="lede">A parameter widely described as a "creativity dial" — and an artifact that introduces that framing in order to productively unsettle it.</p>
+
+  <h3>Origin</h3>
+
+  <p>Temperature was chosen second in the series for two reasons: high "aha" potential, and no requirement for live API calls. Pre-generated examples could carry the demonstration. The decision to lead with intuition and treat the softmax mechanism as a "dig deeper" branch came early — the audience is humanities-leaning and may be math-averse.</p>
+
+  <p>The substantive framing decision was what to do with the dominant "creativity vs. precision" metaphor that appears in nearly every LLM tutorial. Three options: use it straightforwardly, avoid it for a better frame, or introduce it and then unsettle it. We chose the third. A search of educational resources found that the "creativity" label is nearly universal while empirical critique of it is rare in practitioner-facing materials. Peeperkorn et al. (2024) — finding that temperature correlates weakly with novelty but moderately with incoherence — became the empirical anchor. Putting the complication in the same section as the standard framing, rather than burying it in a dig-deeper, was deliberate: the complication is part of the core content, not optional enrichment.</p>
+
+  <h3>Build</h3>
+
+  <p>An initial attempt at a live in-browser API sandbox failed at runtime due to network restrictions in the artifact environment. The fallback was the same local Ollama setup used for the context window artifact: Qwen3:14b on an RTX 4070. All artifact examples were generated locally, with thinking mode disabled (low-temperature thinking-mode runs produced degenerate output — loops of repeated relevant words rather than coherent responses, an unplanned interaction effect).</p>
+
+  <p>The Section 3 demonstration was originally planned as three domains: a factual Q&amp;A anchor for low temperature, a reasoning task for medium, and a creative task for high. This collapsed during testing. Well-settled factual questions showed minimal variation even at temperature 2.0 — the probability distribution over correct answers is too sharply peaked for temperature to do much. We tried several candidates before accepting that the factual domain wasn't going to produce the clean gradient we wanted. The artifact restructured around two domains where the gradient <em>was</em> legible: a Kannon etymology prompt (knowable answer traceable across three languages, giving us ground truth) and the Bulwer-Lytton creative prompt (quality variation legible to any reader, and the outputs are genuinely funny — a non-trivial consideration for something people engage with voluntarily).</p>
+
+  <h3>Honest moments</h3>
+
+  <p><strong>The factual domain failure became part of the argument.</strong> The original plan had factual Q&amp;A as the low-temperature anchor. The honest admission, after multiple failed attempts, was that for well-defined tasks temperature has limited purchase. This reframed the artifact: rather than a "which temperature for which task" guide, it became a more accurate account in which temperature controls variance, and sometimes there isn't much variance to control.</p>
+
+  <p><strong>The Mary Anning attribution rabbit hole.</strong> The "She sells sea shells" prompt was originally intended as a low-temperature factual anchor. Instead, it produced confabulation at all temperature levels — fabricated authors, titles, and dates appearing even at temperature 0.2. Verifying the widespread claim that the tongue twister was inspired by Mary Anning required reading a Library of Congress folklife blog, which traced the attribution to a single unsourced 1977 source. The seashells prompt was repurposed for Section 4's argument that hallucination is not primarily a temperature phenomenon. Multiple runs per temperature level were shown there, partly to avoid cherry-picking — the first low-temperature output was the most accurate of the set, and showing only that one would have misrepresented the pattern.</p>
+
+  <p><strong>The grace note iteration.</strong> The artifact initially showed two high-temperature Bulwer-Lytton outputs, both illustrating failure modes. The developer correctly noted that a third output was arguably the best entry in the entire set, and that showing only failure modes would misrepresent the high-temperature distribution. That output was added as a grace note in italic Spectral, distinguished visually from the card outputs. Selection bias is easy when the failure modes are dramatic; correcting for it requires actually looking at the distribution.</p>
+
+  <h3>Labor</h3>
+
+  <p>The developer's contributions: the topic and series sequence; the decision to unsettle rather than avoid the "creativity" framing; the choice to use pre-generated examples; the decision to exclude multilingual examples (given the group's diversity, any choice would exclude most members); all curation decisions; and the grace note correction. Claude's contributions: the five-section structure; the specific domains tried for Section 3; the multi-run methodology for high-temperature examples; the dig-deeper branches; and all code. The framing of temperature as controlling variance rather than creativity sharpened through discussion of the Peeperkorn finding; the two-domain Section 3 structure emerged from the failed search for a third domain.</p>
+
+  <h3>Context cost</h3>
+
+  <p>Among the longer single-session builds. The session included extended framing discussion, the failed API sandbox attempt, an iterative example-generation phase requiring multiple candidate prompts, and verification research on the seashells claim (including reading a 15-page Library of Congress blog). By the end, context pressure was a real concern. The developer chose to continue in the single session rather than start fresh — partly to preserve access to the example outputs already shared in chat. The risk of context-related errors did manifest in at least one instance: a <code>str_replace</code> failure caused by attempting to edit text that had already been modified earlier in the conversation. Faculty considering this approach should expect that artifacts with substantial empirical content will consume context faster than artifacts that are primarily explanatory.</p>
+
+  <div class="continue-nav">
+    <button class="continue-btn back" onclick="showSection('context')">← Back</button>
+    <button class="continue-btn" onclick="showSection('training')">Continue to Training →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 6 — TRAINING
+══════════════════════════════════════════════════════ -->
+<div id="sec-training" class="section-content">
+  <div class="section-label">Section 6</div>
+  <h2>Training</h2>
+  <p class="lede">Where everything the prior artifacts described actually comes from — the embeddings, the attention weights, the sampling distributions — and what it takes to demonstrate that origin honestly.</p>
+
+  <h3>Origin</h3>
+
+  <p>The training artifact was the sixth in the planned series. The earlier five had explained how a trained model processes and generates text; none had opened the box on where any of it comes from. This artifact was explicitly designed to do that retroactive work — to give the reader a framework for understanding where the embeddings came from, why the attention weights are what they are, why the sampling distribution has the shape it does.</p>
+
+  <p>The framing question we spent the most time on was the hook. The obvious candidate was a before/after comparison: same prompt, pretrained base model versus instruction-tuned model. This sounds simple in retrospect but raised an immediate practical problem — most public interfaces only expose instruction-tuned models. Genuine pretrained base models are available only via raw weights, not through chat interfaces. The decision to generate original outputs rather than cite published examples (e.g., Ouyang et al. 2022 InstructGPT) was deliberate: the program values original demonstration over citation alone. That decision created the scope for the substantial data-collection work that followed.</p>
+
+  <p>The structural scope was also a real decision point. The training pipeline has at least four distinguishable stages: pretraining, supervised fine-tuning, RLHF, and newer approaches like Constitutional AI. Pretraining and SFT became the core arc; RLHF got a full section; Constitutional AI was placed in a collapsible dig-deeper with explicit acknowledgment of its limited public documentation. The further down the pipeline you go, the less publicly documented the details are, and the artifact's structure should mirror that.</p>
+
+  <h3>Build</h3>
+
+  <p>The first attempt at base-model outputs used Qwen2.5-7B-Base, queried without a chat template (raw text completion); the instruct model was queried with the chat template applied. The unexpected result: the base outputs were too coherent. They looked nearly like instruction-following responses. In retrospect this is mechanistically expected — a base model trained on internet-scale text has seen enormous quantities of text-that-follows-questions, and document-completion behavior blends with question-answering behavior when the prompts themselves are question-shaped. The prediction that base models would produce clearly broken outputs on instruction-shaped prompts was wrong, and was caught empirically when the outputs came in.</p>
+
+  <p>The second attempt used Ministral-3-8B (Mistral AI, December 2025). The base outputs were dramatically more useful: repetition loops, cascading question lists, and — most strikingly — what appears to be a verbatim fragment from a homework help website (complete with user IDs and timestamps) in response to "List three causes of World War I." That WWI fragment became one of the most pedagogically valuable moments in the artifact.</p>
+
+  <p>Getting the Ministral instruct model to actually run required substantial unanticipated infrastructure work: incompatible GPU kernels, a Python version PyTorch doesn't ship wheels for, an FP8 quantization format that needed a separately-published BF16 fallback, VRAM constraints forcing spillover to system RAM. None of this was anticipated. The "vibe coding" framing for the series elsewhere can hide how much non-AI infrastructure work is required for artifacts with substantial empirical components. That hidden cost is real and worth budgeting for.</p>
+
+  <h3>Honest moments</h3>
+
+  <p><strong>The Qwen overconfidence.</strong> Already described above. The prediction was wrong; the data caught it. The lesson: empirical predictions about base-model behavior should be tested before being built into an artifact's argument.</p>
+
+  <p><strong>The cross-family pair proposal.</strong> When the Ministral instruct model was proving difficult to run, Claude suggested using Ministral base outputs with Qwen instruct outputs as a fallback. The developer correctly rejected this. The confound — that any observed difference between cross-family outputs could reflect model family or training corpus rather than training stage — would have directly undermined the artifact's central argument. Claude undersold the downside in proposing it. This is a representative pattern: AI-suggested solutions optimized for convenience can compromise the pedagogical claim being made, and the human partner's willingness to push back is genuinely load-bearing.</p>
+
+  <p><strong>The vague-citation correction.</strong> A dig-deeper on annotation labor cited "investigative journalism about OpenAI's data labeling practices in Kenya" without specifics. On review this was flagged as unacceptably vague for factual content about corporate practices. A web search confirmed the source: Billy Perrigo, <em>TIME</em>, January 18, 2023. The text was updated. The lesson generalizes: vague invocations of "investigative journalism" or "research has shown" are exactly the kinds of claims that should be grounded in specific citations before publication.</p>
+
+  <h3>Labor</h3>
+
+  <p>The developer's contributions: the series framing and the decision that this artifact should explain training; the hook approach; the scope decision (pretraining + SFT as core arc, RLHF as section, Constitutional AI as branch); the decision to generate original data rather than cite published examples; the rejection of the cross-family shortcut; the choice of closing framing (epistemic uncertainty about emergent capabilities); the observation that the WWI output was particularly valuable. Claude's contributions: the specific prompts, the section structure, the token-by-token animation as the demo display mechanism, the dig-deeper branches, most of the prose, and the troubleshooting decisions during data collection (several of which required multiple failed attempts). The closing-section framing was genuinely iterative — the developer chose one option from several proposals and articulated reasoning that sharpened the framing beyond what was originally proposed.</p>
+
+  <h3>Context cost</h3>
+
+  <p>This artifact required a single continuous conversation that was long enough to undergo context compaction at least once. The conversation spanned: initial scoping, model research and selection, two complete data-collection cycles (Qwen and Ministral) with extensive troubleshooting across both, artifact drafting, and a revision pass. The data-collection work — environment setup, debugging, overnight runs, reviewing outputs — was the largest driver of session length. Had we used published examples or accepted the cross-family pair, the conversation would have been substantially shorter. Roughly two to three times the context cost of a typical single-topic explainer in this series. The infrastructure cost is real and should be weighed by faculty considering similar work: the value of original demonstration data is genuine, but so is the cost of acquiring it honestly.</p>
+
+  <div class="continue-nav">
+    <button class="continue-btn back" onclick="showSection('temperature')">← Back</button>
+    <button class="continue-btn" onclick="showSection('parametrization')">Continue to Parametrization →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 7 — PARAMETRIZATION
+══════════════════════════════════════════════════════ -->
+<div id="sec-parametrization" class="section-content">
+  <div class="section-label">Section 7</div>
+  <h2>Parametrization</h2>
+  <p class="lede">"Bigger is better" is both true and misleading. The artifact tries to demonstrate the first claim and complicate it without backing away from either.</p>
+
+  <h3>Origin</h3>
+
+  <p>The framing question was which complication to build the artifact around. Three candidates surfaced early. Task-model fit: a fine-tuned small model can outperform a larger general model on specific tasks. The emergent-capabilities debate: many apparent phase transitions in capability may be measurement artifacts (Schaeffer et al. 2023). The opacity problem: frontier model parameter counts are now trade secrets, making the metric itself unreliable at the top end. All three are real complications. The question was which could be <em>demonstrated</em> rather than just asserted.</p>
+
+  <p>Task-model fit won because it was testable with hardware we actually had. The developer runs Ollama locally with an RTX 4070 and had access to both Qwen3 across a range of sizes (0.6B through 14B) and Qwen2.5 / Qwen2.5-Coder at matched sizes. That meant we could generate a genuine controlled comparison — same architecture, matched parameter count, different training focus — rather than relying on published benchmarks. The emergent-capabilities complication stayed in as a dig-deeper, the right level of prominence for a contested empirical finding the audience wouldn't be equipped to evaluate directly.</p>
+
+  <p>One framing element that emerged late: the connection between Section 4 (task-model fit) and Section 5 (local deployment). The initial structure treated these as adjacent topics. During the design conversation, the developer pointed out that they're the same argument — at local-deployment scales, where you can't run a 70B model, the specialist strategy <em>is</em> the practical answer to the capability gap. That reframe tightened the closing arc considerably.</p>
+
+  <h3>Build</h3>
+
+  <p>Examples were generated through three batch runs using a Python script that queried Ollama's local API across all five Qwen3 sizes in sequence, saving JSON and Markdown automatically. This replaced the manual workflow of running prompts in a chat interface and copying results — a significant efficiency gain. Seven candidate prompts were tested across two batches; four were selected for the final artifact. Discarded prompts shared a pattern: gradient was real but failure mode was thin rather than wrong, or noisy in ways that undermined the "scale buys you" argument.</p>
+
+  <p>The hook used the unreliable-narrator passage rather than an alternative we considered, because its 0.6B failure is <em>categorically</em> wrong — the model reads a rationalizing, evasive narrator as exhibiting "restraint" and "emotional detachment," which is almost the opposite of what the text invites. That kind of legible failure earns its place as a hook; a weaker model producing a shorter or less sophisticated answer is less immediately striking.</p>
+
+  <h3>Honest moments</h3>
+
+  <p><strong>The cross-generation overreach.</strong> The most significant correction in the build. The initial Section 4/5 framing stated, as if it were a finding, that "an older-generation specialist is outperforming a newer-generation generalist at the same approximate size point." The developer correctly flagged that the Qwen2.5 comparison only involved models within the Qwen2.5 family — the cross-generation claim (Qwen2.5-Coder vs. Qwen3) was a hypothesis, not a result. The text was revised to reflect this, and the cross-family validation script was written specifically to test the claim. The result confirmed the hypothesis, and the final artifact states it as a finding. The sequence was correct; stating it as a finding before running the test would have been confabulation. The lesson generalizes: claims framed as findings should correspond to actual tests, and the gap between "this seems likely" and "we tested it" matters.</p>
+
+  <p><strong>The out-of-date open-weights frontier.</strong> A dig-deeper described the open-weights frontier as "currently around 70B at the high end, with models like Llama 3.1-70B." A web search confirmed that as of April 2026, Kimi K2.5 is a 1-trillion-parameter open-weight model and Qwen3 235B is available directly via Ollama. The frontier had moved substantially since the training data underlying that initial claim — a concrete instance of the knowledge-cutoff problem covered elsewhere in the series.</p>
+
+  <p><strong>One uncertainty preserved as uncertainty.</strong> The Qwen3:1.7b reasoning result without thinking mode was surprisingly weak — worse than the Qwen2.5:1.5b base on the same task. The most plausible explanation is that Qwen3 was designed around thinking mode and performs below its general capability without it, but this is interpretation rather than confirmed finding. The artifact flags it as a caveat rather than a conclusion. Worth naming because the temptation to round uncertainty down to confidence is exactly the failure mode the series is trying to teach against.</p>
+
+  <h3>Labor</h3>
+
+  <p>The developer's contributions: the primary structural argument; the choice to use local models as the core demonstration; the choice to keep task-model fit as the main complication over emergence; the rejection of the cross-generation overreach as a finding before validation; the decision not to re-run the cross-family comparison with thinking mode enabled (correctly judged as making the story unnecessarily complicated); the reframe connecting Sections 4 and 5 as a single practical argument. Claude's contributions: the hook selection (narrator passage), the specific candidate prompts, the two-prompt structure for Section 4, the interactive Section 3 selector, the three-script batch architecture, and most of the prose. The Section 4/5 framing went through at least three versions — initial overreach, hedged hypothesis after pushback, confirmed finding after validation — which is what genuine iteration looks like.</p>
+
+  <h3>Context cost</h3>
+
+  <p>The longest single-artifact session in the described series — a single extended session, continuous from framing through final build. Several factors drove length: the example-generation workflow required uploading results files (JSON and Markdown) back into the conversation for review, with three separate batch uploads; two prior series artifacts were also uploaded for content analysis; the HTML grew to roughly 1,400 lines and was edited in place rather than rebuilt, which required re-reading the file before each <code>str_replace</code> in later passes to avoid stale-context errors. Roughly 1.5 to 2 sessions' worth of effective working context, with overflow handled by natural compression. The batch-scripting approach was a significant efficiency gain that partially offset the upload cost.</p>
+
+  <div class="continue-nav">
+    <button class="continue-btn back" onclick="showSection('training')">← Back</button>
+    <button class="continue-btn" onclick="showSection('coda')">Continue to Coda →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     CODA — RECONCILIATION
+══════════════════════════════════════════════════════ -->
+<div id="sec-coda" class="section-content">
+  <div class="section-label coda">Coda</div>
+  <h2><em>Reconciliation</em></h2>
+
+  <p class="lede">The seven explainers were built one at a time, in separate Claude conversations, over roughly two weeks of intensive work in April 2026. They were not designed to be a series from the start. They became one through a separate process: a single day of dedicated reconciliation work that took seven artifacts with divergent design choices and gave them a unified visual and structural identity.</p>
+
+  <p>This coda is about that day.</p>
+
+  <h3>What needed reconciling</h3>
+
+  <p>The artifacts had drifted. Not in their content, which was already strong, but in their surfaces. Different accent colors — rust, blue, olive, burgundy. Different layouts — some single-column-scroll, some sticky-sidebar. Different treatment of the recurring "Dig deeper" expandable sections — sometimes labeled, sometimes not, sometimes with arrow indicators, sometimes plain text. Different masthead structures. Different approaches to citations: footnote-style in some, inline-parenthetical in others, absent entirely in others. Different glossary or sidebar conventions. Different conventions for how to fold methodology notes ("How this was made") into the artifact's structure.</p>
+
+  <p>None of these inconsistencies were errors. Each artifact had been built carefully on its own terms. But read together, the inconsistencies created friction: a reader moving from one artifact to the next had to recalibrate to a new visual grammar each time. The reconciliation work was to make that recalibration unnecessary.</p>
+
+  <h3>How the work was structured</h3>
+
+  <p>Each artifact's reconciliation was treated as its own multi-phase project. Typical pattern: a Phase 1 doing CSS reconciliation (palette unification, layout restructure, masthead conversion, addition of design tokens that didn't yet exist for that artifact); a Phase 2 doing body-content conversion (h2 emphasis, dig-deeper format updates, footnote infrastructure, cross-reference cleanup); and a Phase 3 doing wrap-up (sidebar replacement, JavaScript updates, integrity verification). Larger artifacts split Phase 2 in half. Each phase ended with a save to a backup file, so progress survived possible context loss between sessions.</p>
+
+  <p>The most consequential discipline was byte-exact preservation of data. Every reconciliation pass ended with a Python integrity check: were the pre-generated example outputs (model responses, tokenization tables, embedding visualizations) still byte-identical to the source? Were the interactive JavaScript functions still byte-identical? Restructuring presentation while preserving content is the cleanest description of what reconciliation was; the integrity check operationalized that.</p>
+
+  <h3>What it cost</h3>
+
+  <p>The reconciliation work itself was completed in a single day — a focused effort across roughly a dozen sessions in one extended Claude conversation. The artifacts varied substantially in reconciliation cost. The simplest (tokenization, embeddings) were nearly straightforward — most of the design system already aligned, and the work was mostly addition of new shared infrastructure. The hardest (training, parametrization) required substantial restructuring: training had to convert from scroll-based navigation to section-switching, change accent palette, and merge two sections into one with rewritten transitions.</p>
+
+  <p>That single-day reconciliation sat on top of two weeks of intensive artifact-building work. The seven explainers were drafted and revised in that period, with the author working evenings and weekends; the kickoff for the program that occasioned this work was April 10, the first artifact draft was the next day, and the final reconciliation completed on April 24. Two weeks. The cadence is worth naming honestly because it's an unusual one — most faculty considering similar work won't have this kind of concentrated time available, and the speed here was a function of motivation and free time rather than typical workload.</p>
+
+  <p>We also occasionally caught Claude (in the reconciliation conversation itself) confabulating. Most notably, in a context-window artifact reconciliation pass, Claude initially fabricated specific data values when rewriting from scratch rather than preserving existing values; we caught this before the output shipped. The byte-exact integrity check became standard practice partly in response to that incident.</p>
+
+  <h3>What we'd do differently</h3>
+
+  <p>The honest answer: don't reconcile retroactively. Establish the design system before the first artifact. We didn't — the design system emerged through the first three or four artifacts, settled by the fifth or sixth, and the first two then needed retrofitting. The reconciliation day was a focused, productive day, but it was a day of work that wouldn't have been needed at all had the design tokens been locked at the start.</p>
+
+  <p>For someone considering similar work: spend a session at the start sketching the design tokens (colors, typography, layout, recurring element treatments — dig-deepers, callouts, footnotes, sidebar). Capture them in a planning document. Build the first artifact against those tokens, refine the tokens during that build, lock them after. Then the next six artifacts inherit a fixed design system, and reconciliation becomes a verification step rather than a restructuring project.</p>
+
+  <p>This is the most concrete piece of advice we can offer faculty considering similar work. Almost everything else in this artifact describes work that turned out well. This is the one part of the process we would change.</p>
+
+  <div class="continue-nav">
+    <button class="continue-btn back" onclick="showSection('parametrization')">← Back</button>
+    <button class="continue-btn" onclick="showSection('closing')">Continue to Closing →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     CLOSING
+══════════════════════════════════════════════════════ -->
+<div id="sec-closing" class="section-content">
+  <div class="section-label coda">Closing</div>
+  <h2>What this <em>can</em> and can't tell you</h2>
+
+  <p class="lede">A faculty member reading this artifact in order to decide whether to attempt similar work deserves to know what's been demonstrated and what hasn't.</p>
+
+  <p>What this artifact has shown: that AI-assisted educational content can be built by a single faculty member without a software-development background, in a relatively short period of intensive work, to a quality that we (the author and the AI collaborator) judged worth publishing. That the process is not magical — it involves real errors that require real iteration, and the value of the collaboration depends on the human partner being willing to push back rather than accept convenient solutions. That the substantive intellectual work — choosing what an artifact should be about, deciding which complications to surface, catching when a claim has overreached the evidence — remains the human's. The AI is fast, fluent, and useful. It is not a substitute for editorial judgment.</p>
+
+  <p>What this artifact has <em>not</em> shown: that this approach scales beyond the conditions described here. The author had concentrated free time across two weeks, considerable motivation, and a specific community of practice that gave the work shape and stakes. Faculty considering similar work in different conditions — with split attention across the semester, without an immediate audience, with collaborative authorship rather than single authorship — will face problems we didn't have to solve. Some of what worked here might not transfer.</p>
+
+  <p>The artifacts in the series are also bounded in ways worth naming. They were built for a specific audience — UNM faculty in the Arts and Sciences, with a particular language composition and a particular set of questions about AI. They are not general-purpose introductions to large language models. They are one faculty member's attempt to give a particular community a way in. Other communities will need other artifacts.</p>
+
+  <p>What we would say to a faculty member considering this work: the value is real. The cost is also real — measured in evening hours, in attention, in the willingness to read every output carefully and catch what the AI got wrong. The combination of those two facts is what this artifact has tried to make visible. If you read this and think the cost is worth it for what you want to build, the practical advice scattered through the seven sections and the coda is offered without proprietary feeling. The artifacts themselves are the demonstration; the methodology is meant to be borrowed from.</p>
+
+  <div class="continue-nav">
+    <button class="continue-btn back" onclick="showSection('coda')">← Back</button>
+    <span></span>
+  </div>
+</div>
+
+</main>
+
+<aside class="glossary-col">
+  <div class="section-label" style="margin-bottom: 1rem;">About this artifact</div>
+  <p style="font-size: 13px; color: var(--ink-muted); line-height: 1.5;">A companion to the seven-artifact LLM literacy series. Process documentation aimed at faculty considering similar AI-assisted explainer work.</p>
+
+  <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule);">
+    <div class="section-label" style="margin-bottom: 0.75rem;">The series</div>
+    <div class="series-nav">
+      <div class="series-nav-item"><span class="series-nav-num">01</span><a href="explainers/tokenization_explorer.html">Tokenization</a></div>
+      <div class="series-nav-item"><span class="series-nav-num">02</span><a href="explainers/embeddings_explorer.html">Embeddings</a></div>
+      <div class="series-nav-item"><span class="series-nav-num">03</span><a href="explainers/attention_explorer.html">Attention</a></div>
+      <div class="series-nav-item"><span class="series-nav-num">04</span><a href="explainers/context_window_explorer.html">Context window</a></div>
+      <div class="series-nav-item"><span class="series-nav-num">05</span><a href="explainers/temperature_explorer.html">Temperature</a></div>
+      <div class="series-nav-item"><span class="series-nav-num">06</span><a href="explainers/training_explorer.html">Training</a></div>
+      <div class="series-nav-item"><span class="series-nav-num">07</span><a href="explainers/parametrization_explorer.html">Parametrization</a></div>
+      <div class="series-nav-item current companion"><span class="series-nav-num">⁂</span>Process companion</div>
+    </div>
+  </div>
+</aside>
+
+</div><!-- /layout -->
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => { el.classList.remove('active'); el.removeAttribute('aria-current'); });
+  const sec = document.getElementById('sec-' + id);
+  sec.classList.add('active');
+  const navItem = document.querySelector('.nav-item[data-section="' + id + '"]');
+  if (navItem) { navItem.classList.add('active'); navItem.setAttribute('aria-current', 'true'); }
+  const fromContinue = document.activeElement && document.activeElement.classList.contains('continue-btn');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  if (fromContinue) { const h = sec.querySelector('h2, .section-title'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+}
+</script>
+<script data-goatcounter="https://alff.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script>
+/* page-local (retrofit 2026-12): ARIA state, keyboard access, reduced motion. Changes no text. */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) {
+    var ws = window.scrollTo.bind(window);
+    window.scrollTo = function (a, b) {
+      if (a && typeof a === 'object') return ws(Object.assign({}, a, { behavior: 'auto' }));
+      return ws(a, b);
+    };
+    var siv = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (o) {
+      if (o && typeof o === 'object') o = Object.assign({}, o, { behavior: 'auto' });
+      return siv.call(this, o);
+    };
+  }
+  // selection buttons (one of a group is chosen); listed by class so action buttons stay plain
+  var SELECT = '.lang-tab, .domain-tab, .sentence-btn, .head-btn, .size-btn, .q-btn, .analogy-btn, ' +
+               '.prompt-sel-btn, .model-sel-btn, .prompt-btn';
+  function sync() {
+    document.querySelectorAll(SELECT).forEach(function (x) {
+      var on = x.classList.contains('active') || x.classList.contains('selected');
+      if (x.getAttribute('aria-pressed') !== String(on)) x.setAttribute('aria-pressed', String(on));
+    });
+    // clickable non-button elements: reachable and operable by keyboard
+    document.querySelectorAll('[onclick]').forEach(function (el) {
+      if (/^(A|BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(el.tagName) || el.dataset.kb) return;
+      el.dataset.kb = '1';
+      el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+      });
+    });
+    document.querySelectorAll('[data-kb]').forEach(function (el) {
+      var on = el.classList.contains('selected') || el.classList.contains('active');
+      if (el.getAttribute('aria-pressed') !== String(on)) el.setAttribute('aria-pressed', String(on));
+    });
+  }
+  var pending = false;
+  function schedule() { if (pending) return; pending = true; setTimeout(function () { pending = false; sync(); }, 0); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync); else sync();
+  window.addEventListener('load', sync);
+  new MutationObserver(schedule).observe(document.documentElement,
+    { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+</body>
+</html>

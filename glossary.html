@@ -1,0 +1,3387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glossary — LLM literacy at UNM</title>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;1,400&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ALFF-CANONICAL v1.1 BEGIN — do not edit inside pages; edit design_system/canonical/alff.css and re-insert */
+/* LLM literacy series, UNM ALFF. Locked 2026-12-07 (v1.0); v1.1 2026-12-08: whole-project accent (data-division="project"), header planned-item rules. Source: design_system/canonical/alff.css; spec: claude/component_specs.md; tokens and decisions: claude/design_system.md. */
+
+/* ====================================================================
+   BASE, SITE CHROME, AND WORKSHOP COMPONENTS (site header, layout, nav, masthead, callouts, dig-deeper, code block, download card, step checklist, expected-vs-yours, platform tabs, Connections box, glossary pop-up, capability cards, footer)
+   ==================================================================== */
+:root { --ink: #1a1814; --ink-muted: #5c574f; --ink-label: #6f685d; --ink-faint: #9c9589; --paper: #f7f4ee; --paper-warm: #ede9e0; --paper-card: #ffffff; --rule: #d4cfc4; --unm-cherry: #ba0c2f; --div-how: #007480; --div-how-hover: #00515a; --div-how-tint: #e6f1f2; --div-pitfalls: #8b4513; --div-pitfalls-hover: #61300d; --div-pitfalls-tint: #f3ece7; --div-workshops: #8a387c; --div-workshops-hover: #612757; --div-workshops-tint: #f3ebf2; --div-ethics: #6c6d10; --div-ethics-hover: #4a4b0b; --div-ethics-tint: #edede2; --div-ethics-band: #868814; --fill-noon: #fff1bf; --fill-mesa: #f5e8d8; --fill-chile: #e9eac6; --dig-label-ink: #3a0a2e; --dig-label-bg: #f5e4ec; --dig-label-border: #d4b8c8; --summary-hover: #fafaf6; --ok: #2d6a4f; --ok-bg: #e8f4ee; --bad: #a32d2d; --bad-bg: #fce8e8; --project-accent: var(--unm-cherry); --project-accent-hover: #950a26; --project-accent-tint: #f8e7ea; --accent: var(--div-how); --accent-hover: var(--div-how-hover); --accent-tint: var(--div-how-tint); }
+body[data-division="pitfalls"] { --accent: var(--div-pitfalls); --accent-hover: var(--div-pitfalls-hover); --accent-tint: var(--div-pitfalls-tint); }
+body[data-division="workshops"] { --accent: var(--div-workshops); --accent-hover: var(--div-workshops-hover); --accent-tint: var(--div-workshops-tint); }
+body[data-division="ethics"] { --accent: var(--div-ethics); --accent-hover: var(--div-ethics-hover); --accent-tint: var(--div-ethics-tint); }
+body[data-division="project"] { --accent: var(--project-accent); --accent-hover: var(--project-accent-hover); --accent-tint: var(--project-accent-tint); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); line-height: 1.7; font-size: 16px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.site-header { border-top: 3px solid var(--unm-cherry); background: var(--paper); }
+.site-header::after { content: ''; display: block; height: 6px; background: var(--unm-cherry); }
+.site-header-inner { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; padding: 0.6rem 3rem; font-size: 13px; border-bottom: 1px solid var(--rule); }
+.site-name { font-family: 'Spectral', serif; font-size: 15px; color: var(--ink); text-decoration: none; }
+.site-name:hover { text-decoration: underline; }
+.crumbs { display: flex; gap: 0.4rem; align-items: baseline; color: var(--ink-label); flex: 1; min-width: 0; flex-wrap: wrap; }
+.crumbs ol { list-style: none; display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.crumbs li { white-space: nowrap; }
+.crumbs li + li::before { content: '›'; margin-right: 0.4rem; color: var(--ink-label); }
+.crumbs a { color: var(--accent); text-decoration: none; font-weight: 500; }
+.crumbs a:hover { text-decoration: underline; }
+.crumbs [aria-current="page"] { color: var(--ink-muted); }
+.path-indicator { display: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: var(--accent-tint); padding: 3px 8px; border-radius: 3px; }
+body.on-path .path-indicator { display: inline-block; }
+.glossary-link { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); padding: 0.4rem 0; }
+.glossary-link:hover { border-bottom-color: var(--ink); }
+.glossary-planned { color: var(--ink-label); display: inline-flex; align-items: center; gap: 0.4rem; }
+.masthead { border-bottom: 2px solid var(--ink); padding: 2.5rem 3rem 1.5rem; display: flex; align-items: baseline; gap: 2rem; flex-wrap: wrap; }
+.masthead > div:first-child { flex: 1; min-width: 280px; }
+.masthead-title { font-family: 'Spectral', serif; font-size: 2.2rem; font-weight: 300; letter-spacing: -0.02em; line-height: 1.1; flex: 1; min-width: 280px; color: var(--ink); }
+.masthead-title em { font-style: italic; color: var(--accent); }
+.masthead-meta { font-size: 12px; color: var(--ink-muted); letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.8; text-align: right; }
+.series-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 0.5rem; }
+.time-note { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: var(--ink-label); margin-top: 0.6rem; }
+.layout { display: grid; grid-template-columns: 220px 1fr 300px; gap: 0; min-height: calc(100vh - 120px); }
+.layout > * { min-width: 0; }
+.nav-col { padding: 2rem 1.25rem; border-right: 1px solid var(--rule); position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--paper); }
+.nav-heading { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 1rem; font-weight: 500; }
+.nav-list { display: flex; flex-direction: column; gap: 0.25rem; list-style: none; }
+.nav-item { width: 100%; min-height: 44px; font-size: 13px; padding: 0.6rem 0.75rem; background: transparent; border: none; border-left: 2px solid transparent; cursor: pointer; color: var(--ink-muted); text-align: left; transition: all 0.15s; font-family: 'DM Sans', sans-serif; display: flex; align-items: baseline; gap: 0.5rem; line-height: 1.4; }
+.nav-item:hover { color: var(--ink); border-left-color: var(--rule); }
+.nav-item[aria-current="true"] { color: var(--accent); border-left-color: var(--accent); font-weight: 500; }
+.nav-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); min-width: 1.2rem; }
+.nav-item[aria-current="true"] .nav-num { color: var(--accent); }
+.main-col { padding: 2.5rem 3rem; border-right: 1px solid var(--rule); max-width: 100%; overflow-x: hidden; min-width: 0; }
+.glossary-col { padding: 2rem 1.75rem; background: var(--paper-warm); }
+.section-content { display: none; }
+.section-content.active { display: block; }
+.section-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+h2 { font-family: 'Spectral', serif; font-weight: 400; font-size: 1.5rem; margin-bottom: 0.75rem; line-height: 1.3; letter-spacing: -0.01em; }
+h2:focus { outline: none; }
+h2 em { font-style: italic; color: var(--accent); }
+h3 { font-family: 'Spectral', serif; font-weight: 400; font-size: 1.15rem; margin: 1.75rem 0 0.5rem; line-height: 1.3; color: var(--ink); }
+p { color: var(--ink-muted); font-size: 15px; margin-bottom: 1rem; max-width: 62ch; }
+.main-col a { color: var(--accent); }
+.lede { font-family: 'Spectral', serif; font-style: italic; font-size: 1.1rem; color: var(--ink); border-left: 3px solid var(--accent); padding-left: 1rem; margin-bottom: 1.5rem; max-width: 54ch; line-height: 1.6; }
+strong.ink { font-weight: 500; color: var(--ink); }
+code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; background: var(--paper-card); border: 1px solid var(--rule); border-radius: 2px; padding: 0.05em 0.3em; color: var(--ink); }
+.highlight-box { background: var(--accent-tint); border: 1px solid color-mix(in srgb, var(--accent) 30%, white); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+.highlight-box p { color: var(--ink); font-size: 14px; margin: 0; max-width: none; }
+.callout { background: var(--paper-warm); border-left: 3px solid var(--accent); padding: 1rem 1.25rem; border-radius: 0 4px 4px 0; margin: 1.25rem 0; }
+.callout p { margin: 0; font-size: 14px; color: var(--ink); max-width: none; }
+.dig-deeper { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; margin: 1.25rem 0; }
+.dig-deeper summary { padding: 0.75rem 1rem; min-height: 44px; font-size: 14px; color: var(--ink); cursor: pointer; background: var(--paper-card); list-style: none; display: flex; align-items: center; gap: 0.75rem; transition: background 0.15s; }
+.dig-deeper summary:hover { background: var(--summary-hover); }
+.dig-deeper summary::-webkit-details-marker { display: none; }
+.dig-deeper-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dig-label-ink); background: var(--dig-label-bg); border: 1px solid var(--dig-label-border); padding: 3px 8px; border-radius: 3px; flex-shrink: 0; font-weight: 500; }
+.dig-deeper-title { font-weight: 400; flex: 1; }
+.dig-deeper-arrow { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--ink-label); transition: transform 0.2s; flex-shrink: 0; }
+.dig-deeper[open] .dig-deeper-arrow { transform: rotate(90deg); }
+.dig-deeper-body { padding: 1rem 1.25rem 1.25rem; border-top: 1px solid var(--rule); background: var(--paper-card); }
+.dig-deeper-body p { font-size: 14px; margin-bottom: 0.75rem; max-width: none; }
+.dig-deeper-body p:last-child { margin-bottom: 0; }
+.process-note { background: var(--paper-warm); border: 1px dashed var(--rule); border-radius: 6px; padding: 1.25rem; margin-top: 2rem; }
+.process-note h4 { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 0.5rem; }
+.process-note p { font-size: 13px; color: var(--ink-muted); margin-bottom: 0.5rem; max-width: none; }
+.process-note p:last-child { margin-bottom: 0; }
+.glossary-col h4 { font-family: 'Spectral', serif; font-weight: 400; font-size: 1rem; margin-bottom: 0.5rem; margin-top: 1.5rem; }
+.glossary-term { margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+.glossary-term:last-child { border-bottom: none; padding-bottom: 0; }
+.glossary-term dt { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 0.25rem; }
+.glossary-term dd { font-size: 13px; color: var(--ink-muted); line-height: 1.5; }
+.series-nav { font-size: 13px; line-height: 1.9; list-style: none; }
+.series-nav-item { display: flex; align-items: baseline; gap: 0.5rem; color: var(--ink-muted); padding: 0.15rem 0; }
+.series-nav-item.current { color: var(--accent); font-weight: 500; }
+.series-nav-item.future { color: var(--ink-label); }
+.series-nav-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); min-width: 1.4rem; }
+.series-nav-item.current .series-nav-num { color: var(--accent); }
+.continue-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); gap: 1rem; flex-wrap: wrap; }
+.continue-btn { min-height: 44px; font-size: 14px; padding: 0.6rem 1.25rem; border: 1px solid var(--accent); background: var(--accent); color: white; border-radius: 4px; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+.continue-btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.continue-btn.back { background: transparent; color: var(--accent); }
+.continue-btn.back:hover { background: var(--paper-warm); }
+.tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; color: var(--ink-label); background: var(--paper-warm); border: 1px solid var(--rule); padding: 1px 6px; border-radius: 3px; white-space: nowrap; vertical-align: 1px; }
+.code { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 4px; margin: 1rem 0 0.4rem; max-width: 100%; }
+.code-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.2rem 0.4rem 0.2rem 0.9rem; border-bottom: 1px solid var(--rule); background: var(--paper); border-radius: 4px 4px 0 0; }
+.code-lang { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); }
+.copy-btn { min-height: 36px; min-width: 44px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--accent); background: transparent; border: 1px solid transparent; border-radius: 3px; padding: 0.2rem 0.6rem; cursor: pointer; }
+.copy-btn:hover { border-color: var(--rule); background: var(--paper-card); }
+.code pre { margin: 0; padding: 0.85rem 1rem; overflow-x: auto; white-space: pre; }
+.code pre code { font-size: 13.5px; line-height: 1.55; background: none; border: none; padding: 0; color: var(--ink); }
+.code .ln { display: block; }
+.code .ln.ps::before { content: 'PS> '; color: var(--ink-label); user-select: none; }
+.code .ln.sh::before { content: '$ '; color: var(--ink-label); user-select: none; }
+.code .ph { background: var(--fill-noon); border-bottom: 1px dotted var(--ink); }
+.code-caption { font-size: 13px; color: var(--ink-muted); margin: 0 0 1rem; max-width: 62ch; }
+.code-caption .ph-note { color: var(--ink); }
+.code.output { background: var(--paper-warm); }
+.code.output .code-head { background: var(--paper-warm); }
+.code.output pre code { color: var(--ink-muted); }
+.download { background: var(--paper-card); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+.download-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+.download-name { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 500; color: var(--ink); }
+.download-size { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); margin-left: 0.5rem; }
+.download-what { font-size: 14px; color: var(--ink-muted); margin: 0.35rem 0 0.75rem; }
+.download-meta { display: grid; grid-template-columns: max-content 1fr; gap: 0.15rem 1rem; font-size: 13px; margin-bottom: 0.75rem; }
+.download-meta dt { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 2px; }
+.download-meta dd { color: var(--ink-muted); }
+.download-btn { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; padding: 0.55rem 1.1rem; background: var(--accent); color: white !important; border-radius: 4px; text-decoration: none; }
+.download-btn:hover { background: var(--accent-hover); }
+.download .dig-deeper { margin: 0.75rem 0 0; }
+.checklist-progress { display: flex; align-items: center; gap: 1rem; margin: 1rem 0 0.5rem; font-size: 13px; color: var(--ink-muted); }
+.progress-bar { flex: 0 0 140px; height: 6px; background: var(--paper-warm); border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+.progress-bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.3s; }
+.link-btn { background: none; border: none; color: var(--accent); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; padding: 0.5rem 0.25rem; min-height: 44px; }
+.checklist { list-style: none; counter-reset: step; margin: 0.5rem 0 1.5rem; }
+.step { counter-increment: step; border: 1px solid var(--rule); background: var(--paper-card); border-radius: 6px; padding: 0.9rem 1.1rem 1rem 1.1rem; margin-bottom: 0.75rem; }
+.step-head { display: flex; align-items: flex-start; gap: 0.75rem; }
+.step-head input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--accent); flex-shrink: 0; cursor: pointer; }
+.step-head label { cursor: pointer; font-weight: 500; color: var(--ink); font-size: 15px; line-height: 1.5; }
+.step-head label::before { content: counter(step, decimal-leading-zero) '  '; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); white-space: pre; }
+.step-body { margin-left: calc(20px + 0.75rem); }
+.step-body > p { font-size: 14px; margin: 0.4rem 0 0.5rem; }
+.should-see { font-size: 14px; color: var(--ink); background: var(--fill-chile); border-radius: 4px; padding: 0.5rem 0.75rem; margin: 0.6rem 0 0; max-width: none; }
+.should-see::before { content: 'You should now see: '; font-weight: 500; }
+.step.done { background: var(--paper); }
+.step .dig-deeper { margin: 0.6rem 0 0; }
+.compare { margin: 1.5rem 0; }
+.compare-panes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pane { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem; min-width: 0; }
+.pane-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 0.5rem; display: block; }
+.pane pre { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; color: var(--ink); margin: 0 0 0.75rem; }
+.provenance { display: grid; grid-template-columns: max-content 1fr; gap: 0.1rem 0.75rem; font-size: 12px; border-top: 1px solid var(--rule); padding-top: 0.6rem; }
+.provenance dt { color: var(--ink-label); }
+.provenance dd { color: var(--ink-muted); }
+.pane textarea { width: 100%; min-height: 160px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.55; border: 1px solid var(--rule); border-radius: 4px; padding: 0.6rem; background: var(--paper); color: var(--ink); resize: vertical; }
+.pane .privacy { font-size: 12px; color: var(--ink-label); margin: 0.4rem 0 0; }
+.compare-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.compare-lists > div { background: var(--paper-warm); border-radius: 6px; padding: 0.75rem 1rem; }
+.compare-lists h4 { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 0.3rem; }
+.compare-lists ul { font-size: 13px; color: var(--ink-muted); padding-left: 1.1rem; }
+.check-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 12px; }
+.check-btn { min-height: 44px; font-size: 14px; padding: 0.5rem 1rem; border: 1px solid var(--accent); color: var(--accent); background: var(--paper-card); border-radius: 4px; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.check-btn:hover { background: var(--accent-tint); }
+.check-result { font-size: 14px; padding: 0.4rem 0.75rem; border-radius: 4px; }
+.check-result:empty { display: none; }
+.check-result.ok { color: var(--ok); background: var(--ok-bg); }
+.check-result.bad { color: var(--bad); background: var(--bad-bg); }
+.ptabs { margin: 1.25rem 0; }
+.ptab-list { display: flex; gap: 0; border-bottom: 2px solid var(--rule); flex-wrap: wrap; }
+.ptab { min-height: 44px; font-size: 14px; padding: 0.5rem 1.1rem; cursor: pointer; border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; color: var(--ink-muted); background: none; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+.ptab:hover { color: var(--ink); }
+.ptab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 500; }
+.ptab-panel { padding-top: 1rem; }
+.ptab-panel[hidden] { display: none; }
+.connections { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 1.1rem 1.25rem 0.6rem; margin: 2rem 0 1rem; }
+.connections > h3 { margin: 0 0 0.75rem; font-size: 1.1rem; }
+.conn-row { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: 0.6rem 0; border-top: 1px solid var(--rule); }
+.conn-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 3px; }
+.conn-items { list-style: none; }
+.conn-items li { margin-bottom: 0.55rem; font-size: 14px; line-height: 1.45; }
+.conn-items a { font-weight: 500; text-decoration: none; border-bottom: 1px solid currentColor; }
+.conn-items a:hover { border-bottom-width: 2px; }
+.chip { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 12px; color: var(--ink-muted); margin-right: 0.4rem; }
+.chip::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--chip, var(--ink-label)); }
+.chip.how { --chip: var(--div-how); }
+.chip.pitfalls { --chip: var(--div-pitfalls); }
+.chip.workshops { --chip: var(--div-workshops); }
+.chip.ethics { --chip: var(--div-ethics); }
+.conn-items a.to-how { color: var(--div-how); }
+.conn-items a.to-pitfalls { color: var(--div-pitfalls); }
+.conn-items a.to-workshops { color: var(--div-workshops); }
+.conn-items a.to-ethics { color: var(--div-ethics); }
+.conn-why { display: block; font-size: 13px; color: var(--ink-muted); }
+.term { font: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer; border-bottom: 1px dotted var(--accent); line-height: inherit; }
+.term:hover, .term[aria-expanded="true"] { border-bottom-style: solid; color: var(--ink); }
+.popover { position: absolute; z-index: 50; max-width: 36ch; background: var(--paper-card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 0 0 6px 6px; padding: 0.75rem 0.9rem; box-shadow: 0 4px 14px rgba(26,24,20,0.12); font-size: 14px; color: var(--ink-muted); line-height: 1.5; }
+.popover[hidden] { display: none; }
+.popover-term { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: var(--ink); display: block; margin-bottom: 0.25rem; }
+.popover a { display: inline-block; margin-top: 0.4rem; font-size: 13px; color: var(--accent); }
+.opens { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 1.25rem 0; }
+.cap { background: var(--paper-card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 0 0 6px 6px; padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.cap h3 { margin: 0; font-size: 1.05rem; }
+.cap p { font-size: 14px; margin: 0; }
+.cap-meta { display: grid; grid-template-columns: max-content 1fr; gap: 0.1rem 0.6rem; font-size: 12.5px; margin-top: 0.2rem; }
+.cap-meta dt { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 2px; }
+.cap-meta dd { color: var(--ink-muted); }
+.cap-foot { margin-top: auto; padding-top: 0.4rem; font-size: 13.5px; }
+.tag.tested { color: var(--ok); background: var(--ok-bg); border-color: transparent; }
+.path-next { display: none; margin-top: 1.5rem; background: var(--accent-tint); border-radius: 6px; padding: 0.9rem 1.1rem; font-size: 14px; }
+body.on-path .path-next { display: block; }
+.path-next a { font-weight: 500; }
+.site-footer { border-top: 1px solid var(--rule); padding: 1.25rem 3rem 2.5rem; font-size: 12px; color: var(--ink-muted); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+@media (max-width: 1080px) {
+  .layout { grid-template-columns: 200px 1fr; }
+  .nav-col { position: relative; height: auto; overflow-y: visible; }
+  .glossary-col { grid-column: 1 / -1; border-top: 2px solid var(--rule); }
+  .compare-panes, .compare-lists { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .layout { grid-template-columns: 1fr; }
+  .site-header-inner { padding: 0.6rem 1.25rem; }
+  .crumbs li + li { display: none; }
+  .crumbs li + li::before { content: none; }
+  .glossary-planned .tag { display: none; }
+  .nav-col { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--rule); padding: 1rem; }
+  .nav-list { flex-direction: row; overflow-x: auto; gap: 0.5rem; }
+  .nav-item { border-left: none; border-bottom: 2px solid transparent; white-space: nowrap; padding: 0.5rem 0.75rem; width: auto; }
+  .nav-item[aria-current="true"] { border-left: none; border-bottom-color: var(--accent); }
+  .masthead { padding: 1.5rem 1.25rem; }
+  .masthead-meta { text-align: left; }
+  .main-col { padding: 1.5rem 1.25rem; border-right: none; }
+  .conn-row { grid-template-columns: 1fr; gap: 0.25rem; }
+  .step-body { margin-left: 0; }
+  .site-footer { padding: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+@media print {
+  .ptab-panel[hidden] { display: block; }
+  .nav-col { display: none; }
+}
+
+/* ====================================================================
+   CONCERN-PIECE COMPONENTS (mechanism link, prompt card, transcript, predict-then-reveal, self-check, strategy cards, evidence ledger, strategies sidebar)
+   ==================================================================== */
+.cluster-label { font-size: 13px; color: var(--ink-muted); margin-top: 0.35rem; font-family: 'Spectral', serif; font-style: italic; }
+.mechanism { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1rem; align-items: start; background: var(--paper-card); border: 1px solid var(--rule); border-left: 3px solid var(--div-how); border-radius: 0 6px 6px 0; padding: 0.9rem 1.1rem; margin: 1.25rem 0; }
+.mechanism .chip { margin: 0; padding-top: 2px; }
+.mechanism p { margin: 0; font-size: 14px; max-width: none; }
+.mechanism a { color: var(--div-how); font-weight: 500; }
+.prompt-card { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 4px; margin: 0.75rem 0; }
+.prompt-card .code-head { background: var(--paper); }
+.prompt-card .prompt-text { padding: 0.75rem 1rem; font-size: 14.5px; line-height: 1.6; color: var(--ink); white-space: pre-wrap; font-family: 'DM Sans', sans-serif; }
+.prompt-card .ph { background: var(--fill-noon); border-bottom: 1px dotted var(--ink); }
+.transcript { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.1rem; margin: 1rem 0; }
+.turn { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.75rem; padding: 0.5rem 0; border-top: 1px solid var(--rule); font-size: 14px; }
+.turn:first-of-type { border-top: none; }
+.turn .who { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 3px; }
+.turn.you .who { color: var(--accent); }
+.turn .said { color: var(--ink); }
+.turn.pushback .said { font-style: italic; }
+.transcript .provenance { margin-top: 0.6rem; }
+.predict { background: var(--accent-tint); border-radius: 6px; padding: 1rem 1.2rem 1.1rem; margin: 1.5rem 0; }
+.predict > h3 { margin: 0 0 0.4rem; }
+.predict p { font-size: 14px; color: var(--ink); max-width: none; }
+.predict-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 0.5rem 0 0.25rem; }
+.predict input[type="range"] { flex: 1 1 220px; accent-color: var(--accent); min-height: 44px; }
+.predict output { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--ink); min-width: 7ch; }
+.reveal { margin-top: 1rem; }
+.reveal[hidden] { display: none; }
+.dots { display: grid; grid-template-columns: repeat(10, 28px); gap: 6px; margin: 0.6rem 0; }
+.dot { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 500; border: 2px solid transparent; }
+.dot.held { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+.dot.caved { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+.dot.hedged { background: var(--fill-noon); color: var(--ink); border-color: var(--ink-label); }
+.legend { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: 13px; color: var(--ink-muted); }
+.legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.legend .dot { width: 20px; height: 20px; font-size: 11px; }
+.reveal .compare-note { font-size: 14px; color: var(--ink); margin-top: 0.6rem; max-width: none; }
+.selfcheck { border: 1px solid var(--rule); background: var(--paper-card); border-radius: 6px; padding: 0.9rem 1.1rem 1rem; margin: 1.25rem 0; }
+.selfcheck legend { font-weight: 500; color: var(--ink); font-size: 15px; padding: 0 0.3rem; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0; }
+.choices label { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0.35rem 0.85rem; border: 1px solid var(--rule); border-radius: 22px; cursor: pointer; font-size: 14px; color: var(--ink); background: var(--paper); }
+.choices input { accent-color: var(--accent); width: 18px; height: 18px; }
+.choices label:has(input:checked) { border-color: var(--accent); background: var(--accent-tint); }
+.selfcheck-feedback { font-size: 14px; color: var(--ink); background: var(--paper-warm); border-radius: 4px; padding: 0.6rem 0.8rem; margin-top: 0.5rem; }
+.selfcheck-feedback:empty { display: none; }
+.strategies { list-style: none; counter-reset: strat; margin: 1rem 0; }
+.strategy { counter-increment: strat; background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.15rem 1.05rem; margin-bottom: 0.85rem; }
+.strategy h3 { margin: 0 0 0.35rem; display: flex; gap: 0.6rem; align-items: baseline; }
+.strategy h3::before { content: counter(strat, decimal-leading-zero); font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); }
+.strategy p { font-size: 14px; margin-bottom: 0.5rem; }
+.strategy .limits { font-size: 13.5px; color: var(--ink-muted); border-left: 2px solid var(--rule); padding-left: 0.75rem; margin: 0.6rem 0 0; }
+.strategy .limits::before { content: 'Limits: '; font-weight: 500; color: var(--ink); }
+.ledger { width: 100%; border-collapse: collapse; margin: 1rem 0 1.25rem; font-size: 14px; }
+.ledger caption { text-align: left; font-size: 13px; color: var(--ink-muted); padding-bottom: 0.5rem; }
+.ledger th { text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); font-weight: 500; padding: 0.4rem 0.6rem; border-bottom: 2px solid var(--rule); }
+.ledger td { padding: 0.65rem 0.6rem; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--ink-muted); }
+.ledger td:first-child { color: var(--ink); }
+.strength { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; font-size: 13px; color: var(--ink); }
+.strength .pips { font-family: 'JetBrains Mono', monospace; letter-spacing: 1px; color: var(--accent); }
+.ledger .src { font-size: 12.5px; }
+.side-strats { margin-bottom: 1.75rem; }
+.side-strats ol { padding-left: 1.2rem; font-size: 13.5px; color: var(--ink); }
+.side-strats li { margin-bottom: 0.45rem; line-height: 1.45; }
+.side-strats li strong { font-weight: 500; display: block; }
+.side-strats .gist { display: block; font-size: 13px; color: var(--ink-muted); }
+.side-more { display: inline-block; margin-top: 0.25rem; font-size: 13px; color: var(--accent); }
+.side-strats li::marker { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); }
+.prompt-card code.raw { background: none; border: none; padding: 0; font: inherit; color: inherit; }
+@media (max-width: 520px) {
+  .ledger, .ledger caption, .ledger tbody, .ledger tr, .ledger td { display: block; width: 100%; }
+  .ledger thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ledger tr { border-bottom: 1px solid var(--rule); padding: 0.5rem 0; }
+  .ledger td { border: none; padding: 0.15rem 0; }
+  .ledger td[data-label]::before { content: attr(data-label) ': '; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-label); }
+}
+@media (max-width: 720px) {
+  .turn { grid-template-columns: 1fr; gap: 0.1rem; }
+  .mechanism { grid-template-columns: 1fr; }
+  .dots { grid-template-columns: repeat(10, 1fr); gap: 4px; }
+  .dot { width: 100%; height: auto; aspect-ratio: 1; }
+}
+
+/* ====================================================================
+   ETHICS-PIECE COMPONENTS (knowledge map, positions, weigh it yourself, discussion prompts, questions sidebar, footnotes)
+   ==================================================================== */
+.kmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 1.25rem 0; }
+.kcol { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem 1rem; }
+.kcol h3 { margin: 0 0 0.15rem; font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem; }
+.kcol .kmark { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent); }
+.kcol .ksub { font-size: 12.5px; color: var(--ink-label); margin: 0 0 0.6rem; max-width: none; }
+.kcol ul { padding-left: 1.05rem; font-size: 14px; color: var(--ink); display: grid; gap: 0.45rem; }
+.kcol li { line-height: 1.45; }
+.kcol .src { display: block; font-size: 12px; color: var(--ink-muted); }
+.kcol.known { border-top: 3px solid var(--accent); }
+.kcol.disputed { border-top: 3px dashed var(--accent); }
+.kcol.unknown { border-top: 3px dotted var(--accent); background: var(--paper); }
+.positions { display: grid; gap: 12px; margin: 1.25rem 0; }
+.position { background: var(--paper-card); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 1rem 1.15rem; }
+.position h3 { margin: 0 0 0.3rem; font-size: 1.15rem; }
+.position .claim { font-family: 'Spectral', serif; font-style: italic; font-size: 1.02rem; color: var(--ink); margin: 0 0 0.6rem; max-width: none; }
+.position dl { display: grid; grid-template-columns: 11rem 1fr; gap: 0.35rem 1rem; font-size: 14px; }
+.position dt { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 3px; }
+.position dd { color: var(--ink-muted); }
+.positions-note { font-size: 13.5px; color: var(--ink-muted); border-left: 2px solid var(--rule); padding-left: 0.75rem; }
+.weigh { background: var(--accent-tint); border-radius: 6px; padding: 1rem 1.2rem 1.15rem; margin: 1.25rem 0; }
+.weigh h3 { margin: 0 0 0.3rem; }
+.weigh > p { font-size: 14px; color: var(--ink); max-width: none; }
+.weigh-row { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem 1rem; align-items: center; padding: 0.55rem 0; border-top: 1px solid color-mix(in srgb, var(--accent) 20%, white); }
+.weigh-row:first-of-type { border-top: none; }
+.weigh-row .q { font-size: 14.5px; color: var(--ink); }
+.weigh-row .q small { display: block; font-size: 12.5px; color: var(--ink-muted); }
+.seg { display: inline-flex; border: 1px solid var(--ink-label); border-radius: 4px; overflow: hidden; }
+.seg label { position: relative; min-width: 64px; min-height: 40px; display: grid; place-items: center; font-size: 13px; color: var(--ink); background: var(--paper-card); cursor: pointer; padding: 0 0.6rem; border-left: 1px solid var(--rule); }
+.seg label:first-child { border-left: none; }
+.seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.seg label:has(input:checked) { background: var(--accent); color: #fff; font-weight: 500; }
+.seg label:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: -3px; }
+.weigh-out { margin-top: 0.9rem; background: var(--paper-card); border-radius: 6px; padding: 0.8rem 1rem; font-size: 14.5px; color: var(--ink); }
+.weigh-out:empty { display: none; }
+.weigh-out .caveat { display: block; font-size: 12.5px; color: var(--ink-muted); margin-top: 0.4rem; }
+.prompt-card.discuss .code-lang { color: var(--accent); }
+.discuss-for { font-size: 12.5px; color: var(--ink-muted); padding: 0 1rem 0.7rem; }
+.side-questions { margin-bottom: 1.75rem; }
+.side-questions ol { padding-left: 1.2rem; font-size: 14px; color: var(--ink); font-family: 'Spectral', serif; font-style: italic; }
+.side-questions li { margin-bottom: 0.6rem; line-height: 1.4; }
+.side-questions li::marker { font-family: 'JetBrains Mono', monospace; font-style: normal; font-size: 11px; color: var(--accent); }
+.footnotes { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.footnotes h4 { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 1rem; }
+.footnotes ol { list-style: none; counter-reset: fn; padding-left: 0; }
+.footnotes li { counter-increment: fn; font-size: 13px; color: var(--ink-muted); line-height: 1.6; margin-bottom: 0.75rem; padding-left: 2rem; position: relative; }
+.footnotes li::before { content: counter(fn) "."; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); position: absolute; left: 0; top: 2px; font-weight: 500; }
+@media (max-width: 1080px) {
+  .kmap { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .position dl { grid-template-columns: 1fr; gap: 0.1rem; }
+  .position dd { margin-bottom: 0.4rem; }
+  .weigh-row { grid-template-columns: 1fr; }
+  .seg { width: 100%; }
+  .seg label { flex: 1; }
+}
+
+/* ====================================================================
+   TOP PAGE (masthead, division tiles, hook visuals, starting paths, worried card, about strip)
+   ==================================================================== */
+.top-wrap { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+.top-masthead { padding: 3rem 0 2rem; border-bottom: 2px solid var(--ink); display: flex; gap: 2rem; align-items: baseline; flex-wrap: wrap; }
+.top-masthead > div:first-child { flex: 1; min-width: 300px; }
+.top-masthead .series-label { color: var(--ink-label); }
+.top-title { font-family: 'Spectral', serif; font-size: 2.6rem; font-weight: 300; letter-spacing: -0.02em; line-height: 1.05; color: var(--ink); }
+.top-title em { font-style: italic; color: var(--unm-cherry); }
+.top-lede { font-family: 'Spectral', serif; font-style: italic; font-size: 1.15rem; color: var(--ink); max-width: 60ch; margin: 1.5rem 0 0; line-height: 1.55; }
+.top-section { padding: 2.5rem 0 0.5rem; }
+.top-section > .section-label { margin-bottom: 1.25rem; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; list-style: none; }
+.tile { position: relative; background: var(--paper-card); border: 1px solid var(--rule); border-top: 6px solid var(--tile); border-radius: 0 0 8px 8px; padding: 1.25rem 1.4rem 1.2rem; display: flex; flex-direction: column; gap: 0.55rem; min-height: 250px; transition: box-shadow 0.15s, transform 0.15s; }
+.tile.how { --tile: var(--div-how); --tile-tint: var(--div-how-tint); }
+.tile.pitfalls { --tile: var(--div-pitfalls); --tile-tint: var(--div-pitfalls-tint); }
+.tile.workshops { --tile: var(--div-workshops); --tile-tint: var(--div-workshops-tint); }
+.tile.ethics { --tile: var(--rule); --tile-tint: var(--paper-warm); background: var(--paper); border-style: dashed; border-top-style: solid; }
+.tile:has(a.tile-link:hover) { box-shadow: 0 4px 16px rgba(26,24,20,0.10); }
+.tile:has(a.tile-link:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.tile-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tile); font-weight: 500; }
+.tile.ethics .tile-kicker { color: var(--ink-label); }
+.tile h2 { margin: 0; font-size: 1.55rem; font-weight: 400; }
+.tile-link { color: var(--ink); text-decoration: none; }
+.tile-link::after { content: ''; position: absolute; inset: 0; }
+.tile-link:focus-visible { outline: none; }
+.tile-hook { font-family: 'Spectral', serif; font-style: italic; font-size: 1.05rem; color: var(--ink); line-height: 1.45; margin: 0; max-width: none; }
+.tile-desc { font-size: 14px; margin: 0; max-width: none; }
+.tile-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-top: 0.6rem; border-top: 1px solid var(--rule); }
+.tile-count { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--ink-label); letter-spacing: 0.04em; }
+.tile-go { font-size: 14px; color: var(--tile); font-weight: 500; }
+.tile.ethics .tile-desc, .tile.ethics .tile-hook { color: var(--ink-muted); }
+.hookvis { background: var(--tile-tint); border-radius: 6px; padding: 0.6rem 0.75rem; font-size: 13px; }
+.hv-tokens { display: flex; gap: 3px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; }
+.hv-cap { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); margin-top: 0.35rem; }
+.hv-tokens span { background: var(--paper-card); border: 1px solid color-mix(in srgb, var(--tile) 35%, white); border-radius: 3px; padding: 1px 6px; color: var(--ink); }
+.hv-chat { display: grid; gap: 4px; }
+.hv-chat span { display: block; max-width: 85%; padding: 3px 9px; border-radius: 10px; background: var(--paper-card); color: var(--ink); }
+.hv-chat .me { justify-self: end; background: var(--tile); color: #fff; }
+.hv-term { font-family: 'JetBrains Mono', monospace; color: var(--ink); background: var(--paper-card); border-radius: 4px; padding: 4px 8px; display: block; }
+.hv-term .pr { color: var(--ink-label); }
+.hv-term .off { color: var(--tile); }
+.paths-intro { font-size: 15px; margin-bottom: 1.25rem; }
+.paths { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.path { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 8px; padding: 1.1rem 1.2rem 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.path h3 { margin: 0; font-size: 1.25rem; }
+.path-who { font-size: 13.5px; margin: 0; max-width: none; }
+.path-steps { list-style: none; counter-reset: ps; margin: 0.3rem 0; display: grid; gap: 0.35rem; }
+.path-steps li { counter-increment: ps; display: grid; grid-template-columns: 1.4rem 10px 1fr; gap: 0.45rem; align-items: baseline; font-size: 14px; line-height: 1.35; }
+.path-steps li::before { content: counter(ps); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); }
+.path-steps .dot-d { width: 8px; height: 8px; border-radius: 50%; background: var(--d); align-self: center; }
+.path-steps .d-how { --d: var(--div-how); }
+.path-steps .d-pitfalls { --d: var(--div-pitfalls); }
+.path-steps .d-workshops { --d: var(--div-workshops); }
+.path-steps .d-ethics { --d: var(--div-ethics); }
+.path-steps a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+.path-steps a:hover { border-bottom-color: var(--ink); }
+.path-steps .coming { color: var(--ink-label); }
+.path-steps .coming .tag { margin-left: 0.3rem; }
+.path-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding-top: 0.5rem; flex-wrap: wrap; }
+.path-time { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--ink-label); white-space: nowrap; }
+.path-start { display: inline-flex; align-items: center; min-height: 44px; padding: 0.45rem 1rem; border-radius: 4px; background: var(--ink); color: var(--paper) !important; text-decoration: none; font-size: 14px; }
+.path-start:hover { background: var(--ink-muted); }
+.worried { background: var(--paper-warm); border-style: dashed; }
+.worries { list-style: none; display: grid; gap: 0.4rem; margin: 0.3rem 0; }
+.worries li { font-size: 14px; line-height: 1.4; }
+.worries a { color: var(--ink); font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--rule); }
+.worries a:hover { border-bottom-color: var(--ink); }
+.worries .to { display: block; font-size: 12.5px; color: var(--ink-muted); }
+.about { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; padding: 2rem 0; margin-top: 2rem; border-top: 1px solid var(--rule); }
+.about p { font-size: 14.5px; }
+.about-links { list-style: none; font-size: 14px; display: grid; gap: 0.5rem; align-content: start; }
+.about-links a { color: var(--div-how); }
+.top-footer { max-width: 1100px; margin: 0 auto; padding: 1.25rem 3rem 3rem; border-top: 1px solid var(--rule); font-size: 12px; color: var(--ink-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.worries .coming .worry-text { color: var(--ink-muted); font-weight: 500; }
+@media (max-width: 720px) {
+  .top-wrap, .top-footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .top-title { font-size: 2rem; }
+  .tiles, .paths { grid-template-columns: 1fr; }
+  .tile { min-height: 0; }
+  .about { grid-template-columns: 1fr; gap: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile { transition: none; }
+}
+
+/* ====================================================================
+   DIVISION LANDING PAGE (jump links, start-here, clusters, piece cards and planned rows, other divisions)
+   ==================================================================== */
+.landing-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+.landing-kicker, .landing-title em { color: var(--accent); }
+.jump { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1.5rem 0 0; list-style: none; }
+.jump a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 40px; padding: 0.35rem 0.85rem; border: 1px solid var(--rule); border-radius: 20px; background: var(--paper-card); color: var(--ink); text-decoration: none; font-size: 13.5px; }
+.jump a:hover { border-color: var(--accent); }
+.jump .jl { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); font-weight: 500; }
+.start-here { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1rem; align-items: baseline; background: var(--accent-tint); border-radius: 6px; padding: 0.9rem 1.15rem; margin-top: 2rem; }
+.start-here .lab { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
+.start-here p { margin: 0; font-size: 14.5px; color: var(--ink); max-width: none; }
+.cluster { padding: 2.75rem 0 0.5rem; scroll-margin-top: 1rem; }
+.cluster-head { display: grid; grid-template-columns: 3rem 1fr; gap: 0 1rem; align-items: baseline; }
+.cluster-letter { font-family: 'Spectral', serif; font-size: 2.4rem; font-weight: 300; color: var(--accent); line-height: 1; }
+.cluster h2 { margin: 0 0 0.6rem; font-size: 1.6rem; font-weight: 400; }
+.cluster-hub { font-size: 15px; color: var(--ink-muted); max-width: 66ch; margin: 0 0 1.25rem; grid-column: 2; }
+.cluster-body { margin-left: 4rem; }
+.subhead { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-label); margin: 1.1rem 0 0.6rem; }
+.subhead span { text-transform: none; letter-spacing: 0; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--ink-muted); margin-left: 0.4rem; }
+.pieces { list-style: none; display: grid; gap: 10px; }
+.piece-card { position: relative; background: var(--paper-card); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 0.85rem 1.1rem; display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; align-items: baseline; }
+.piece-card:has(a:hover) { box-shadow: 0 3px 12px rgba(26,24,20,0.08); }
+.piece-card:has(a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.piece-card h3 { margin: 0; font-size: 1.15rem; }
+.piece-card h3 a { color: var(--ink); text-decoration: none; }
+.piece-card h3 a::after { content: ''; position: absolute; inset: 0; }
+.piece-card h3 a:focus-visible { outline: none; }
+.piece-card .hook { grid-column: 1; font-size: 14px; color: var(--ink-muted); margin: 0; max-width: none; }
+.piece-card .meta { grid-column: 2; grid-row: 1 / span 2; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); white-space: nowrap; }
+.piece-card .meta .go { display: block; font-family: 'DM Sans', sans-serif; font-size: 13.5px; color: var(--accent); margin-top: 0.25rem; }
+.piece-planned { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; align-items: baseline; padding: 0.6rem 1.1rem 0.6rem calc(1.1rem + 3px); border: 1px dashed var(--rule); border-radius: 6px; }
+.piece-planned .t { font-size: 15px; color: var(--ink); font-weight: 500; }
+.piece-planned .s { grid-column: 1; font-size: 13.5px; color: var(--ink-muted); }
+.piece-planned .tag { grid-column: 2; grid-row: 1; }
+.elsewhere { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.elsewhere ul { list-style: none; display: grid; gap: 0.5rem; font-size: 14px; }
+.elsewhere li { color: var(--ink); }
+.elsewhere li span { color: var(--ink-muted); }
+.other-divisions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 1rem 0 0; list-style: none; }
+.other-divisions li { border-top: 4px solid var(--od); background: var(--paper-card); border-radius: 0 0 6px 6px; padding: 0.75rem 0.9rem; font-size: 14px; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.other-divisions .od-how { --od: var(--div-how); }
+.other-divisions .od-workshops { --od: var(--div-workshops); }
+.other-divisions .od-pitfalls { --od: var(--div-pitfalls); }
+.other-divisions .od-ethics { --od: var(--rule); background: var(--paper); }
+.other-divisions a { color: var(--ink); font-weight: 500; }
+.other-divisions small { display: block; font-size: 12.5px; color: var(--ink-muted); }
+@media (max-width: 720px) {
+  .cluster-head { grid-template-columns: 2.2rem 1fr; gap: 0 0.6rem; }
+  .cluster-letter { font-size: 1.9rem; }
+  .cluster-hub { grid-column: 1 / -1; }
+  .cluster-body { margin-left: 0; }
+  .piece-card, .piece-planned { grid-template-columns: 1fr; }
+  .piece-card .meta { grid-column: 1; grid-row: auto; text-align: left; }
+  .piece-planned .tag { grid-column: 1; grid-row: auto; justify-self: start; }
+  .other-divisions { grid-template-columns: 1fr; }
+  .start-here { grid-template-columns: 1fr; }
+}
+/* ALFF-CANONICAL v1.1 END */
+
+/* page-local: glossary (draft v1.1, 2026-12-08) */
+.draft-note { margin: 1.5rem 0 0; }
+.g-tabs { margin: 1.75rem 0 0; }
+.g-tabs .ptab-list { gap: 0.25rem; }
+.g-tabs .ptab { font-size: 15px; padding: 0.55rem 1.1rem; }
+.g-tabs .ptab .n { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); margin-left: 0.35rem; }
+.g-panel { padding-top: 1.25rem; }
+.g-panel[hidden] { display: none; }
+.g-panel > p.g-intro { font-size: 14.5px; max-width: 66ch; }
+/* lookup: search, view, collapsible stage filter */
+.g-controls { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: flex-end; }
+.g-search { display: grid; gap: 0.25rem; flex: 1 1 280px; }
+.g-search label, .fc-field label, .fc-field > span { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); }
+.g-search input { min-height: 48px; font: inherit; font-size: 16px; padding: 0.5rem 0.85rem; border: 1px solid var(--ink-label); border-radius: 6px; background: var(--paper-card); color: var(--ink); width: 100%; }
+.seg-btns { display: inline-flex; border: 1px solid var(--ink-label); border-radius: 6px; overflow: hidden; }
+.seg-btns button { min-height: 46px; padding: 0.4rem 0.9rem; font: inherit; font-size: 13.5px; border: none; background: var(--paper-card); color: var(--ink); cursor: pointer; }
+.seg-btns button + button { border-left: 1px solid var(--rule); }
+.seg-btns button[aria-pressed="true"] { background: var(--accent); color: #fff; font-weight: 500; }
+.filter-bar { margin-top: 0.75rem; width: 100%; min-height: 48px; display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.85rem; font: inherit; font-size: 14.5px; color: var(--ink); background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; cursor: pointer; text-align: left; }
+.filter-bar:hover { border-color: var(--accent); }
+.filter-bar .fb-label { font-weight: 500; }
+.filter-bar .fb-state { color: var(--ink-muted); flex: 1; }
+.filter-bar .fb-state b { color: var(--accent); font-weight: 500; }
+.filter-bar .fb-arrow { font-family: 'JetBrains Mono', monospace; color: var(--ink-label); transition: transform 0.2s; }
+.filter-bar[aria-expanded="true"] { border-radius: 6px 6px 0 0; border-bottom-color: transparent; }
+.filter-bar[aria-expanded="true"] .fb-arrow { transform: rotate(90deg); }
+.pipe { background: var(--paper-card); border: 1px solid var(--rule); border-top: none; border-radius: 0 0 6px 6px; padding: 0.4rem 0.85rem 0.6rem; }
+.pipe[hidden] { display: none; }
+.lane { display: grid; grid-template-columns: 10.5rem 1fr; gap: 0.5rem 1rem; align-items: center; padding: 0.45rem 0; }
+.lane + .lane { border-top: 1px dashed var(--rule); }
+.lane-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); }
+.lane-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 0; align-items: center; }
+.lane-steps li { display: flex; align-items: center; }
+.lane.flow .lane-steps li + li::before { content: '→'; color: var(--ink-label); margin: 0 0.4rem; font-size: 14px; }
+.lane.across .lane-steps { gap: 0.4rem; }
+.stage-btn { min-height: 44px; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.8rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--ink); font: inherit; font-size: 13.5px; cursor: pointer; }
+.stage-btn:hover { border-color: var(--accent); }
+.stage-btn[aria-pressed="true"] { background: var(--accent-tint); border-color: var(--accent); font-weight: 500; }
+.stage-btn .n { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); }
+.g-count { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-size: 13px; color: var(--ink-muted); margin: 0.75rem 0 0.25rem; min-height: 44px; }
+.g-count .link-btn { min-height: 36px; }
+.az-jump { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0.25rem 0 0.5rem; list-style: none; }
+.az-jump[hidden] { display: none; }
+.az-jump a, .az-jump span { display: inline-grid; place-items: center; min-width: 32px; min-height: 36px; font-family: 'JetBrains Mono', monospace; font-size: 13px; border-radius: 4px; }
+.az-jump a { color: var(--accent); background: var(--paper-card); border: 1px solid var(--rule); text-decoration: none; }
+.az-jump a:hover { border-color: var(--accent); }
+.az-jump span { color: var(--ink-label); }
+/* entries */
+.g-group { margin-top: 1.5rem; scroll-margin-top: 1rem; }
+.g-group > h3 { margin: 0 0 0.25rem; font-size: 1.3rem; display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; padding-bottom: 0.35rem; border-bottom: 2px solid var(--ink); }
+.g-group > h3 small { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); }
+.g-entry { padding: 1rem 0 0.9rem; border-bottom: 1px solid var(--rule); scroll-margin-top: 1rem; transition: background 0.4s; }
+.g-entry.flash { background: var(--accent-tint); }
+.g-head { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+.g-head h4 { font-family: 'Spectral', serif; font-weight: 400; font-size: 1.2rem; color: var(--ink); line-height: 1.3; }
+.g-head h4:focus { outline: none; }
+.g-stage { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); }
+.by-stage .g-stage { display: none; }
+.g-aka { font-size: 13px; color: var(--ink-muted); margin: 0.1rem 0 0.35rem; }
+.g-short { font-size: 15.5px; color: var(--ink); margin: 0.35rem 0 0.5rem; max-width: 68ch; }
+.g-hear { font-size: 14px; color: var(--ink); background: var(--paper-warm); border-left: 3px dashed var(--accent); border-radius: 0 4px 4px 0; padding: 0.55rem 0.8rem; margin: 0.6rem 0; max-width: 68ch; }
+.g-hear-label { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 0.15rem; }
+.g-hear-label .tag { margin-left: 0.4rem; }
+.g-entry .dig-deeper { margin: 0.6rem 0; max-width: 72ch; }
+.g-see, .g-rel, .g-conf { font-size: 13.5px; color: var(--ink-muted); margin: 0.4rem 0 0; max-width: 72ch; }
+.g-see b, .g-rel b, .g-conf b { font-weight: 500; color: var(--ink); }
+.g-panel a { color: var(--accent); }
+.cite { white-space: normal; }
+.g-sources { margin-top: 0.75rem; padding-top: 0.6rem; border-top: 1px solid var(--rule); }
+.g-sources h5 { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); font-weight: 500; margin-bottom: 0.35rem; }
+.g-sources ol { list-style: none; display: grid; gap: 0.4rem; }
+.g-sources li { font-size: 12.5px; line-height: 1.5; color: var(--ink-muted); overflow-wrap: anywhere; }
+.g-sources li .tag { margin-left: 0.35rem; }
+.g-sources .note { display: block; font-size: 12px; color: var(--ink-label); }
+.g-entry.stub .g-short { font-size: 14.5px; color: var(--ink-muted); }
+.g-empty { font-size: 15px; color: var(--ink); background: var(--paper-warm); border-radius: 6px; padding: 0.75rem 1rem; }
+.g-empty[hidden] { display: none; }
+/* easily confused */
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; list-style: none; }
+.pair { background: var(--paper-card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 0 0 8px 8px; padding: 0.9rem 1.1rem 1rem; display: flex; flex-direction: column; gap: 0.6rem; scroll-margin-top: 1rem; transition: box-shadow 0.4s; }
+.pair.flash { box-shadow: 0 0 0 3px var(--accent-tint); }
+.pair h3 { margin: 0; font-size: 1.15rem; }
+.pair h3:focus { outline: none; }
+.pair h3 .vs { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); margin: 0 0.35rem; }
+.pair-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pair-side { background: var(--paper); border-radius: 6px; padding: 0.55rem 0.7rem; font-size: 13.5px; color: var(--ink-muted); line-height: 1.5; }
+.pair-side strong { display: block; font-weight: 500; color: var(--ink); font-size: 14px; margin-bottom: 0.15rem; }
+.pair-diff { font-size: 14px; color: var(--ink); margin: 0; max-width: none; }
+.pair-diff b { font-weight: 500; }
+/* test yourself */
+.fc-wrap { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 8px; padding: 1rem 1.1rem 1.1rem; max-width: 760px; }
+.fc-controls { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: flex-end; margin-bottom: 1rem; }
+.fc-field { display: grid; gap: 0.25rem; }
+.fc-field select { min-height: 46px; font: inherit; font-size: 14px; padding: 0.4rem 0.6rem; border: 1px solid var(--ink-label); border-radius: 6px; background: var(--paper-card); color: var(--ink); max-width: 100%; }
+.fc-card { min-height: 200px; border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--paper); padding: 1.1rem 1.25rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.fc-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.fc-ask { font-size: 13px; color: var(--ink-muted); }
+.fc-prompt { font-size: 16.5px; line-height: 1.6; color: var(--ink); }
+.fc-prompt.is-term { font-family: 'Spectral', serif; font-size: 1.6rem; font-weight: 300; line-height: 1.25; }
+.fc-answer { border-top: 1px dashed var(--rule); padding-top: 0.6rem; font-size: 15.5px; color: var(--ink); line-height: 1.6; }
+.fc-answer.is-term { font-family: 'Spectral', serif; font-size: 1.4rem; }
+.fc-answer[hidden] { display: none; }
+.fc-answer a { font-family: 'DM Sans', sans-serif; font-size: 13.5px; display: inline-block; margin-top: 0.3rem; }
+.fc-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+.fc-buttons button { min-height: 44px; padding: 0.45rem 1rem; font: inherit; font-size: 14px; border: 1px solid var(--accent); border-radius: 4px; background: var(--paper-card); color: var(--accent); cursor: pointer; }
+.fc-buttons button.primary { background: var(--accent); color: #fff; }
+.fc-buttons button:hover { background: var(--accent-tint); }
+.fc-buttons button.primary:hover { background: var(--accent-hover); }
+.top-footer a { color: var(--accent); }
+@media (max-width: 820px) { .pairs { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .lane { grid-template-columns: 1fr; gap: 0.35rem; }
+  .pair-sides { grid-template-columns: 1fr; }
+  .fc-prompt.is-term { font-size: 1.35rem; }
+  .g-tabs .ptab { padding: 0.5rem 0.7rem; font-size: 14px; }
+  .g-tabs .ptab .n { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .g-entry, .pair { transition: none; } }
+
+</style>
+</head>
+<body data-division="project">
+
+<a href="#main" class="visually-hidden">Skip to content</a>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-name" href="how_it_works.html">LLM literacy at UNM</a>
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><span aria-current="page">Glossary</span></li></ol></nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="top-wrap">
+
+  <header class="top-masthead">
+    <div>
+      <div class="landing-kicker">Reference · Glossary</div>
+      <h1 class="top-title landing-title">A working vocabulary for <em>language models</em></h1>
+      <p class="top-lede">Plain definitions of the terms used across these pages, chosen for how often you will meet them in wider conversations about AI. Longer notes cite their sources.</p>
+    </div>
+    <div class="masthead-meta">65 terms<br>42 sources<br>Draft v1.1</div>
+  </header>
+
+  <div class="callout draft-note">
+    <p><strong>Draft for review.</strong> &ldquo;You&rsquo;ll also hear&rdquo; notes are still marked <span class="tag">Demo</span>. Sources marked as preprints, reports or blog posts have not been peer-reviewed.</p>
+  </div>
+
+  <div class="g-tabs ptabs">
+    <div class="ptab-list" role="tablist" aria-label="Glossary sections">
+      <button type="button" class="ptab" role="tab" id="tab-glossary" data-tab="glossary" aria-controls="panel-glossary" aria-selected="true">Glossary<span class="n">65</span></button>
+      <button type="button" class="ptab" role="tab" id="tab-confused" data-tab="confused" aria-controls="panel-confused" aria-selected="false" tabindex="-1">Easily confused<span class="n">8</span></button>
+      <button type="button" class="ptab" role="tab" id="tab-practice" data-tab="practice" aria-controls="panel-practice" aria-selected="false" tabindex="-1">Test yourself</button>
+    </div>
+
+    <section class="g-panel" id="panel-glossary" role="tabpanel" aria-labelledby="tab-glossary">
+      <div class="g-controls">
+        <div class="g-search"><label for="g-search">Search</label><input type="search" id="g-search" autocomplete="off" placeholder="e.g. temperature, RAG, weights"></div>
+        <div class="seg-btns" role="group" aria-label="Arrange terms"><button type="button" data-view="az" aria-pressed="true">A–Z</button><button type="button" data-view="stage" aria-pressed="false">By stage</button></div>
+      </div>
+      <button type="button" class="filter-bar" id="filter-bar" aria-expanded="false" aria-controls="pipe"><span class="fb-label">Filter by stage</span><span class="fb-state" id="fb-state">All stages</span><span class="fb-arrow" aria-hidden="true">›</span></button>
+      <div class="pipe" id="pipe" role="group" aria-label="Stages" hidden>
+        <div class="lane flow"><span class="lane-label">Building a model</span><ol class="lane-steps"><li><button type="button" class="stage-btn" data-stage="data" aria-pressed="false">Training data</button></li><li><button type="button" class="stage-btn" data-stage="pretrain" aria-pressed="false">Pretraining</button></li><li><button type="button" class="stage-btn" data-stage="posttrain" aria-pressed="false">Post-training</button></li></ol></div>
+        <div class="lane flow"><span class="lane-label">Using a model</span><ol class="lane-steps"><li><button type="button" class="stage-btn" data-stage="text" aria-pressed="false">Text in</button></li><li><button type="button" class="stage-btn" data-stage="vectors" aria-pressed="false">Vectors</button></li><li><button type="button" class="stage-btn" data-stage="attention" aria-pressed="false">Attention</button></li><li><button type="button" class="stage-btn" data-stage="output" aria-pressed="false">Text out</button></li></ol></div>
+        <div class="lane across"><span class="lane-label">Across the pipeline</span><ul class="lane-steps"><li><button type="button" class="stage-btn" data-stage="context" aria-pressed="false">Context</button></li><li><button type="button" class="stage-btn" data-stage="behavior" aria-pressed="false">Behavior and limits</button></li><li><button type="button" class="stage-btn" data-stage="landscape" aria-pressed="false">Models and hardware</button></li></ul></div>
+      </div>
+      <p class="g-count"><span id="g-count-text" aria-live="polite"></span><button type="button" class="link-btn" id="g-clear-filter" hidden>Clear search and filter</button></p>
+      <ul class="az-jump" id="az-jump" aria-label="Jump to a letter"></ul>
+      <div id="g-list"></div>
+      <p class="g-empty" id="g-empty" hidden>No terms match. <button type="button" class="link-btn" id="g-clear">Clear the search and filter</button></p>
+    </section>
+
+    <section class="g-panel" id="panel-confused" role="tabpanel" aria-labelledby="tab-confused" hidden>
+      <p class="g-intro">Pairs of terms that readers, and news coverage, often mix up.</p>
+      <ul class="pairs" id="pairs"></ul>
+    </section>
+
+    <section class="g-panel" id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" hidden>
+      <p class="g-intro">Read a definition and try to recall the term before you reveal it, or switch to seeing the term first. Nothing is saved or sent.</p>
+      <div class="fc-wrap">
+        <div class="fc-controls">
+          <div class="fc-field"><label for="fc-deck">Cards</label><select id="fc-deck"><option value="all">All terms</option></select></div>
+          <div class="fc-field"><span id="fc-dir-label">Show first</span><div class="seg-btns" role="group" aria-labelledby="fc-dir-label"><button type="button" data-dir="def" aria-pressed="true">The definition</button><button type="button" data-dir="term" aria-pressed="false">The term</button></div></div>
+        </div>
+        <div class="fc-card">
+          <div class="fc-meta" id="fc-meta"></div>
+          <div class="fc-ask" id="fc-ask"></div>
+          <div class="fc-prompt" id="fc-prompt"></div>
+          <div class="fc-answer" id="fc-answer" hidden></div>
+        </div>
+        <div class="fc-buttons">
+          <button type="button" id="fc-prev">← Previous</button>
+          <button type="button" class="primary" id="fc-reveal" aria-expanded="false" aria-controls="fc-answer">Show answer</button>
+          <button type="button" id="fc-next">Next →</button>
+          <button type="button" id="fc-shuffle">Shuffle</button>
+        </div>
+        <p class="visually-hidden" id="fc-status" aria-live="polite"></p>
+      </div>
+    </section>
+  </div>
+
+</div>
+</main>
+
+<footer class="top-footer">
+  <span>The University of New Mexico · AI Literacy Faculty Fellows · College of Arts &amp; Sciences</span>
+  <span>Fletcher G.W. Christensen, Department of Mathematics &amp; Statistics · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+</footer>
+
+<script type="application/json" id="glossary-data">
+{
+ "version": "draft 1.1 (2026-12-08)",
+ "stages": [
+  {
+   "id": "data",
+   "label": "Training data",
+   "lane": "build"
+  },
+  {
+   "id": "pretrain",
+   "label": "Pretraining",
+   "lane": "build"
+  },
+  {
+   "id": "posttrain",
+   "label": "Post-training",
+   "lane": "build"
+  },
+  {
+   "id": "text",
+   "label": "Text in",
+   "lane": "use"
+  },
+  {
+   "id": "vectors",
+   "label": "Vectors",
+   "lane": "use"
+  },
+  {
+   "id": "attention",
+   "label": "Attention",
+   "lane": "use"
+  },
+  {
+   "id": "output",
+   "label": "Text out",
+   "lane": "use"
+  },
+  {
+   "id": "context",
+   "label": "Context",
+   "lane": "across"
+  },
+  {
+   "id": "behavior",
+   "label": "Behavior and limits",
+   "lane": "across"
+  },
+  {
+   "id": "landscape",
+   "label": "Models and hardware",
+   "lane": "across"
+  }
+ ],
+ "pages": {
+  "tok": {
+   "title": "Tokenization",
+   "href": "explainers/tokenization_explorer.html",
+   "sections": {
+    "surprise": "01 The surprise",
+    "languages": "02 Across languages",
+    "comparison": "03 The numbers",
+    "sowhat": "04 Why it matters"
+   }
+  },
+  "emb": {
+   "title": "Embeddings",
+   "href": "explainers/embeddings_explorer.html",
+   "sections": {
+    "lookup": "01 The lookup problem",
+    "geometry": "02 The geometry of meaning",
+    "bias": "03 What the geometry reveals",
+    "limit": "04 The limit of this picture"
+   }
+  },
+  "att": {
+   "title": "Attention",
+   "href": "explainers/attention_explorer.html",
+   "sections": {
+    "static": "01 The static problem",
+    "qkv": "02 Queries, keys, values",
+    "action": "03 Attention in action",
+    "heads": "04 Many heads"
+   }
+  },
+  "ctx": {
+   "title": "Context window",
+   "href": "explainers/context_window_explorer.html",
+   "sections": {
+    "hook": "01 A stage you set",
+    "size": "02 Size and its limits",
+    "position": "03 Where you put things",
+    "invisible": "04 The stage you don't see"
+   }
+  },
+  "temp": {
+   "title": "Temperature",
+   "href": "explainers/temperature_explorer.html",
+   "sections": {
+    "hook": "01 Same question, different answers",
+    "framing": "02 The standard explanation",
+    "demo": "03 Seeing it in the outputs",
+    "limits": "04 What temperature doesn't explain"
+   }
+  },
+  "train": {
+   "title": "Training",
+   "href": "explainers/training_explorer.html",
+   "sections": {
+    "hook": "01 Same model, different behavior",
+    "pretraining": "02 Pretraining",
+    "alignment": "03 Alignment",
+    "demo": "04 See it work",
+    "limits": "05 What training doesn't explain"
+   }
+  },
+  "param": {
+   "title": "Parametrization",
+   "href": "explainers/parametrization_explorer.html",
+   "sections": {
+    "hook": "01 Something is wrong with this reading",
+    "parameters": "02 What parameters are",
+    "scale-buys": "03 What scale buys",
+    "task-fit": "04 Task-model fit",
+    "local-scale": "05 Scale in your hands"
+   }
+  }
+ },
+ "entries": [
+  {
+   "id": "llm",
+   "term": "Large language model (LLM)",
+   "aka": [
+    "LLM",
+    "language model"
+   ],
+   "stage": "landscape",
+   "short": "A neural network trained on very large amounts of text to predict what comes next. Chat assistants such as ChatGPT, Claude and Gemini are built on LLMs.",
+   "long": [
+    "\"Large\" refers both to the number of parameters (now billions) and to the amount of training text, which for current models runs to trillions of tokens {hoffmann2022}. Everything an LLM does (answering, summarizing, translating, writing code) comes from the same basic act: repeatedly predicting a likely next token, given everything before it {radford2018}.",
+    "A chat assistant is more than its model. The product around it adds a system prompt, memory, retrieval and other components, and these shape what you see; the context window explainer shows several of them."
+   ],
+   "hear": "News coverage often uses \"AI\" and \"LLM\" interchangeably. LLMs are one kind of AI; image generators, recommendation systems and self-driving software are others.",
+   "see": [
+    [
+     "train",
+     "pretraining"
+    ],
+    [
+     "param",
+     "parameters"
+    ]
+   ],
+   "rel": [
+    "transformer",
+    "next-token",
+    "parameter",
+    "token"
+   ],
+   "cue": "A neural network trained on very large amounts of text to predict what comes next. Chat assistants such as ChatGPT, Claude and Gemini are built on ▁▁▁."
+  },
+  {
+   "id": "neural-network",
+   "term": "Neural network",
+   "aka": [],
+   "stage": "landscape",
+   "short": "A computing system made of many simple units connected in layers. The strengths of the connections (its parameters) are adjusted during training rather than programmed by hand.",
+   "long": [
+    "Each unit takes in numbers, weights them, and passes a result onward. Networks with many layers of such units, trained on enough data, can learn very complicated patterns, including the patterns of human language {goodfellow2016}.",
+    "The \"neural\" is a historical analogy to brains. Modern networks are shaped mainly by optimizing a training objective rather than by copying how biological neurons work {marblestone2016}."
+   ],
+   "see": [
+    [
+     "att",
+     "static"
+    ],
+    [
+     "param",
+     "parameters"
+    ]
+   ],
+   "rel": [
+    "parameter",
+    "transformer",
+    "gradient-descent"
+   ],
+   "cue": "A computing system made of many simple units connected in layers. The strengths of the connections (its parameters) are adjusted during training rather than programmed by hand."
+  },
+  {
+   "id": "parameter",
+   "term": "Parameter",
+   "aka": [
+    "weights",
+    "parameter count"
+   ],
+   "stage": "landscape",
+   "short": "One of the numbers inside a model that training adjusts. A \"7B\" model has about 7 billion of them; together they hold everything the model has learned.",
+   "long": [
+    "Parameters are not stored facts or rules. They are the numerical residue of training: billions of values nudged a little at a time until the model's predictions improved. No single parameter means anything on its own.",
+    "Parameter count is the most quoted measure of model size, and a rough guide to both capability and the memory needed to run a model (about 2 bytes per parameter at 16-bit precision). It is a weaker guide than it looks: how much a model was trained on matters as much as its size {hoffmann2022}, and the parametrization explainer shows a smaller specialist beating a larger general model on its home task."
+   ],
+   "hear": "\"Weights\" and \"parameters\" are used interchangeably. \"Open weights\" means the parameters themselves are published.",
+   "see": [
+    [
+     "param",
+     "parameters"
+    ],
+    [
+     "param",
+     "scale-buys"
+    ]
+   ],
+   "rel": [
+    "neural-network",
+    "quantization",
+    "open-weights",
+    "moe",
+    "scaling-laws"
+   ],
+   "cue": "One of the numbers inside a model that training adjusts. A \"7B\" model has about 7 billion of them; together they hold everything the model has learned.",
+   "confused": [
+    {
+     "pair": "pair-parameter-token",
+     "with": "token"
+    }
+   ]
+  },
+  {
+   "id": "transformer",
+   "term": "Transformer",
+   "aka": [],
+   "stage": "attention",
+   "short": "The neural-network design behind nearly all current language models, introduced in 2017. Its key ingredient is attention, which lets every token draw on every other token in the text.",
+   "long": [
+    "Earlier language models read text one token at a time and carried a compressed summary forward. The transformer replaced that with attention layers that look across the whole sequence at once, alternating with feed-forward layers, stacked many times {vaswani2017}.",
+    "Its authors also noted that the design is much more parallelizable than earlier approaches, so it trains faster on the same hardware {vaswani2017}, which helped make very large models practical."
+   ],
+   "hear": "The T in GPT and BERT stands for transformer.",
+   "see": [
+    [
+     "att",
+     "static"
+    ],
+    [
+     "param",
+     "parameters"
+    ]
+   ],
+   "rel": [
+    "attention",
+    "gpt",
+    "bert",
+    "neural-network"
+   ],
+   "cue": "The neural-network design behind nearly all current language models, introduced in 2017. Its key ingredient is attention, which lets every token draw on every other token in the text."
+  },
+  {
+   "id": "gpt",
+   "term": "GPT",
+   "aka": [
+    "generative pre-trained transformer"
+   ],
+   "stage": "landscape",
+   "short": "Short for \"generative pre-trained transformer\": a transformer that generates text left to right, one token at a time. Also the name of OpenAI's model series (GPT-4, GPT-5) behind ChatGPT.",
+   "long": [
+    "As a design, \"GPT-style\" means a transformer that generates text left to right: each token can attend only to the tokens before it, and output is produced by repeatedly predicting the next token {radford2018}. The chat assistants most people use are built this way; the attention explainer describes the difference from BERT.",
+    "The name comes from OpenAI's first GPT report {radford2018}. Because OpenAI kept it for its products, \"GPT\" now names both a general design and one company's models."
+   ],
+   "hear": "People sometimes say \"GPT\" to mean any AI chatbot.",
+   "see": [
+    [
+     "att",
+     "action"
+    ]
+   ],
+   "rel": [
+    "transformer",
+    "autoregressive",
+    "bert",
+    "llm"
+   ],
+   "cue": "Short for \"▁▁▁\": a ▁▁▁ that generates text left to right, one token at a time. Also the name of OpenAI's model series (▁▁▁-4, ▁▁▁-5) behind ChatGPT."
+  },
+  {
+   "id": "bert",
+   "term": "BERT",
+   "aka": [],
+   "stage": "landscape",
+   "short": "A 2018 transformer model from Google that reads a whole passage in both directions at once. It is built to analyze text rather than generate it, and is still widely used for search and classification.",
+   "long": [
+    "BERT (Bidirectional Encoder Representations from Transformers) lets every token attend to every other token, before and after it {devlin2019}. That suits tasks like classifying a sentence or finding a relevant passage; it is not designed to generate text the way chat models do.",
+    "The attention explainer shows real attention weights from BERT, whose patterns have been studied in detail {clark2019}."
+   ],
+   "see": [
+    [
+     "att",
+     "action"
+    ]
+   ],
+   "rel": [
+    "gpt",
+    "transformer",
+    "attention"
+   ],
+   "cue": "A 2018 transformer model from Google that reads a whole passage in both directions at once. It is built to analyze text rather than generate it, and is still widely used for search and classification."
+  },
+  {
+   "id": "open-weights",
+   "term": "Open weights",
+   "aka": [
+    "open-weight model"
+   ],
+   "stage": "landscape",
+   "short": "A model whose trained parameters are published, so anyone can download it and run it on their own hardware. Examples include Llama, Qwen, Mistral and DeepSeek.",
+   "long": [
+    "With an open-weight model, prompts and data never have to leave your machine, the model will not change under you, and it can be fine-tuned. The trade-offs: you supply the hardware, and the most capable closed models are available only through their makers' services.",
+    "Open weights are not the same as open source. The Open Source Initiative's definition of open-source AI asks for the code used to train and run the system and detailed information about its training data, as well as the parameters {osi2024}. Very few model developers publish the exact data their models were trained on {cheng2024}."
+   ],
+   "hear": "\"Open-source AI\" is often used loosely for any open-weight model.",
+   "see": [
+    [
+     "param",
+     "local-scale"
+    ]
+   ],
+   "rel": [
+    "frontier",
+    "parameter",
+    "ollama",
+    "quantization"
+   ],
+   "cue": "A model whose trained parameters are published, so anyone can download it and run it on their own hardware. Examples include Llama, Qwen, Mistral and DeepSeek.",
+   "confused": [
+    {
+     "pair": "pair-open-weights-open-source",
+     "with": "open source"
+    }
+   ]
+  },
+  {
+   "id": "frontier",
+   "term": "Frontier model",
+   "aka": [
+    "closed model"
+   ],
+   "stage": "landscape",
+   "short": "One of the most capable models available at a given moment, usually a large closed model from one of a few companies. The frontier moves quickly, so any list of frontier models goes out of date fast.",
+   "long": [
+    "Frontier models (as of late 2026, OpenAI's GPT-5 series, Anthropic's Claude and Google's Gemini, among others) run in their makers' data centers and are reached through an app or API. Their parameter counts are generally not disclosed.",
+    "The parametrization explainer discusses how the gap between closed frontier models and the best open-weight models has changed since 2023."
+   ],
+   "see": [
+    [
+     "param",
+     "parameters"
+    ],
+    [
+     "param",
+     "local-scale"
+    ]
+   ],
+   "rel": [
+    "open-weights",
+    "benchmark",
+    "api"
+   ],
+   "cue": "One of the most capable models available at a given moment, usually a large ▁▁▁ from one of a few companies. The ▁▁▁ moves quickly, so any list of ▁▁▁ goes out of date fast."
+  },
+  {
+   "id": "moe",
+   "term": "Mixture of experts (MoE)",
+   "aka": [
+    "dense model",
+    "active parameters"
+   ],
+   "stage": "landscape",
+   "short": "A model design that sends each token through only part of the model (a few \"experts\"). Such a model has a large total parameter count but uses a much smaller number of active parameters per token.",
+   "long": [
+    "A \"dense\" model uses all of its parameters for every token. A mixture-of-experts model has many expert sub-networks and a router that selects a few of them for each input {fedus2022}. The total count governs how much memory the model needs; the active count governs how much computation each token costs.",
+    "This makes headline parameter counts misleading when comparing MoE and dense models."
+   ],
+   "see": [
+    [
+     "param",
+     "parameters"
+    ]
+   ],
+   "rel": [
+    "parameter",
+    "inference",
+    "gpu"
+   ],
+   "cue": "A model design that sends each token through only part of the model (a few \"▁▁▁\"). Such a model has a large total ▁▁▁ count but uses a much smaller number of ▁▁▁ per token."
+  },
+  {
+   "id": "quantization",
+   "term": "Quantization",
+   "aka": [
+    "quantized model"
+   ],
+   "stage": "landscape",
+   "short": "Storing a model's parameters with fewer bits each (for example 4 instead of 16), so the model needs far less memory, usually at a modest cost in quality.",
+   "long": [
+    "At 16-bit precision a 7-billion-parameter model needs about 14 GB just for its weights; at 4-bit, about 3.5 GB. That difference is often what lets a model run on an ordinary laptop or a consumer graphics card.",
+    "Quantization trades some accuracy for memory. One large study found 4-bit precision almost always gave the best accuracy for a given total memory budget, with quality dropping off more sharply at 3 bits {dettmers2023}."
+   ],
+   "hear": "File formats common for local models, such as GGUF, usually hold quantized weights.",
+   "see": [
+    [
+     "param",
+     "parameters"
+    ],
+    [
+     "param",
+     "local-scale"
+    ]
+   ],
+   "rel": [
+    "parameter",
+    "gpu",
+    "open-weights",
+    "ollama"
+   ],
+   "cue": "Storing a model's parameters with fewer bits each (for example 4 instead of 16), so the model needs far less memory, usually at a modest cost in quality."
+  },
+  {
+   "id": "gpu",
+   "term": "GPU",
+   "aka": [
+    "VRAM",
+    "graphics card",
+    "compute"
+   ],
+   "stage": "landscape",
+   "short": "A graphics processor: the kind of chip that trains and runs most AI models, because it can do enormous numbers of simple calculations in parallel. Its own memory (VRAM) limits how large a model it can hold.",
+   "long": [
+    "To run a model quickly, its parameters have to fit in the GPU's memory. The parametrization explainer's rule of thumb: number of parameters × bytes per parameter, plus 20–50% for working memory. A 14B model at 4-bit needs about 7 GB; a 70B model at 4-bit, about 35 GB.",
+    "The series' own local examples were run on a consumer card with 12 GB of VRAM (an RTX 4070)."
+   ],
+   "hear": "\"Compute\" in AI discussions usually means GPU time, the main cost of training and running models.",
+   "see": [
+    [
+     "param",
+     "local-scale"
+    ]
+   ],
+   "rel": [
+    "quantization",
+    "inference",
+    "parameter",
+    "open-weights"
+   ],
+   "cue": "A graphics processor: the kind of chip that trains and runs most AI models, because it can do enormous numbers of simple calculations in parallel. Its own memory (▁▁▁) limits how large a model it can hold."
+  },
+  {
+   "id": "inference",
+   "term": "Inference",
+   "aka": [],
+   "stage": "landscape",
+   "short": "Using a trained model to produce output, as opposed to training it. Every chat reply is an inference run.",
+   "long": [
+    "Training is done once per model and is enormously expensive; inference happens every time anyone uses the model. Its cost depends on the model's active parameters, the length of the input and output, and the hardware it runs on."
+   ],
+   "hear": "In statistics, \"inference\" means drawing conclusions from data, an unrelated sense of the word.",
+   "see": [
+    [
+     "param",
+     "parameters"
+    ]
+   ],
+   "rel": [
+    "parameter",
+    "gpu",
+    "moe",
+    "api"
+   ],
+   "cue": "Using a trained model to produce output, as opposed to training it. Every chat reply is an ▁▁▁ run.",
+   "confused": [
+    {
+     "pair": "pair-pretraining-inference",
+     "with": "pretraining"
+    }
+   ]
+  },
+  {
+   "id": "api",
+   "term": "API",
+   "aka": [
+    "application programming interface"
+   ],
+   "stage": "landscape",
+   "short": "An application programming interface: a way for one program to send requests to another. For AI it usually means sending prompts to a company's model from your own code, instead of using its chat app.",
+   "long": [
+    "An API exposes settings that chat apps often hide, such as temperature. Hosted services typically bill API use by the number of tokens sent and received; the tokenization explainer shows why the same content can cost different amounts in different languages."
+   ],
+   "see": [
+    [
+     "tok",
+     "sowhat"
+    ],
+    [
+     "temp",
+     "framing"
+    ]
+   ],
+   "rel": [
+    "token",
+    "frontier",
+    "temperature"
+   ],
+   "cue": "An ▁▁▁: a way for one program to send requests to another. For AI it usually means sending prompts to a company's model from your own code, instead of using its chat app."
+  },
+  {
+   "id": "ollama",
+   "term": "Ollama",
+   "aka": [],
+   "stage": "landscape",
+   "short": "A free tool for downloading and running open-weight models on your own computer. The series used it for most of its local examples.",
+   "long": [
+    "Ollama handles downloading model files (usually quantized) and running them, and offers a chat interface and a programming interface {ollama}. Several other tools do the same job."
+   ],
+   "see": [
+    [
+     "ctx",
+     "size"
+    ],
+    [
+     "param",
+     "local-scale"
+    ]
+   ],
+   "rel": [
+    "open-weights",
+    "quantization",
+    "gpu"
+   ],
+   "cue": "A free tool for downloading and running open-weight models on your own computer. The series used it for most of its local examples."
+  },
+  {
+   "id": "multimodal",
+   "term": "Multimodal",
+   "aka": [],
+   "stage": "landscape",
+   "short": "Able to take in or produce more than one kind of data, such as text and images or text and audio, rather than text alone.",
+   "see": [
+    [
+     "param",
+     "local-scale"
+    ]
+   ],
+   "rel": [
+    "frontier",
+    "llm"
+   ],
+   "cue": "Able to take in or produce more than one kind of data, such as text and images or text and audio, rather than text alone."
+  },
+  {
+   "id": "prompt",
+   "term": "Prompt",
+   "aka": [],
+   "stage": "text",
+   "short": "The text you give a model to respond to. What the model actually receives is usually much more than your words; see context window.",
+   "long": [
+    "Wording, order and framing can change the output considerably, because everything in the prompt shapes the model's prediction of what should come next."
+   ],
+   "see": [
+    [
+     "ctx",
+     "hook"
+    ],
+    [
+     "train",
+     "hook"
+    ]
+   ],
+   "rel": [
+    "system-prompt",
+    "context-window",
+    "token"
+   ],
+   "cue": "The text you give a model to respond to. What the model actually receives is usually much more than your words; see context window."
+  },
+  {
+   "id": "token",
+   "term": "Token",
+   "aka": [
+    "tokens"
+   ],
+   "stage": "text",
+   "short": "The unit of text a language model reads and writes: a whole word, part of a word, a punctuation mark or a space. Common English words are often a single token; rarer words are split into several.",
+   "long": [
+    "Models never see letters or words directly, only tokens, each identified by a number. They nonetheless learn a fair amount about how their tokens are spelled, indirectly, from patterns in training {kaushal2022}.",
+    "Token counts matter in practice. Context windows, usage limits and API prices are all measured in tokens, and the same text can take far more tokens in some languages than in others {petrov2023}."
+   ],
+   "hear": "\"Token\" also means a security credential or a unit of cryptocurrency, both unrelated senses.",
+   "see": [
+    [
+     "tok",
+     "surprise"
+    ],
+    [
+     "tok",
+     "languages"
+    ]
+   ],
+   "rel": [
+    "tokenizer",
+    "vocabulary",
+    "context-window",
+    "bpe"
+   ],
+   "cue": "The unit of text a language model reads and writes: a whole word, part of a word, a punctuation mark or a space. Common English words are often a single ▁▁▁; rarer words are split into several.",
+   "confused": [
+    {
+     "pair": "pair-token-word",
+     "with": "word"
+    },
+    {
+     "pair": "pair-parameter-token",
+     "with": "parameter"
+    }
+   ]
+  },
+  {
+   "id": "tokenizer",
+   "term": "Tokenizer",
+   "aka": [
+    "tokenization"
+   ],
+   "stage": "text",
+   "short": "The component that splits text into tokens before the model sees it, and turns the model's output tokens back into text. Each model family has its own tokenizer and vocabulary.",
+   "long": [
+    "Tokenizers are built from training text, so they split common words in well-represented languages efficiently and break less-represented languages into more, smaller pieces. One study found the same text translated into different languages could differ in token length by up to 15 times {petrov2023}, which means more cost and more of the context window for some languages."
+   ],
+   "see": [
+    [
+     "tok",
+     "languages"
+    ],
+    [
+     "tok",
+     "comparison"
+    ]
+   ],
+   "rel": [
+    "token",
+    "vocabulary",
+    "bpe"
+   ],
+   "cue": "The component that splits text into tokens before the model sees it, and turns the model's output tokens back into text. Each model family has its own ▁▁▁ and vocabulary."
+  },
+  {
+   "id": "vocabulary",
+   "term": "Vocabulary",
+   "aka": [],
+   "stage": "text",
+   "short": "The fixed set of tokens a tokenizer can produce, on the order of 100,000 to 200,000 for current models. Text it has no token for is broken into smaller pieces, down to raw bytes.",
+   "see": [
+    [
+     "tok",
+     "comparison"
+    ]
+   ],
+   "rel": [
+    "token",
+    "tokenizer",
+    "bpe",
+    "logit"
+   ],
+   "cue": "The fixed set of tokens a tokenizer can produce, on the order of 100,000 to 200,000 for current models. Text it has no token for is broken into smaller pieces, down to raw bytes."
+  },
+  {
+   "id": "bpe",
+   "term": "Byte pair encoding (BPE)",
+   "aka": [
+    "BPE"
+   ],
+   "stage": "text",
+   "short": "The method most tokenizers use to build their vocabulary: start from single bytes and repeatedly merge the most frequent neighbouring pairs into new tokens.",
+   "long": [
+    "Byte pair encoding was adapted for neural language processing by Sennrich and colleagues {sennrich2016}. Because merges follow frequency in the training text, common words end up as single tokens while rare words are left in fragments."
+   ],
+   "see": [
+    [
+     "tok",
+     "surprise"
+    ]
+   ],
+   "rel": [
+    "tokenizer",
+    "vocabulary"
+   ],
+   "cue": "The method most tokenizers use to build their vocabulary: start from single ▁▁▁ and repeatedly merge the most frequent neighbouring ▁▁▁ into new tokens."
+  },
+  {
+   "id": "vector",
+   "term": "Vector",
+   "aka": [],
+   "stage": "vectors",
+   "short": "An ordered list of numbers. Language models represent each token as a vector, which can be pictured as a point in a space with hundreds or thousands of dimensions.",
+   "hear": "\"Vector database\" and \"vector search\" mean storing text as embeddings so that passages can be found by similarity of meaning, often as part of RAG.",
+   "see": [
+    [
+     "emb",
+     "lookup"
+    ],
+    [
+     "emb",
+     "geometry"
+    ]
+   ],
+   "rel": [
+    "embedding",
+    "cosine",
+    "attention"
+   ],
+   "cue": "An ordered list of numbers. Language models represent each token as a ▁▁▁, which can be pictured as a point in a space with hundreds or thousands of dimensions."
+  },
+  {
+   "id": "embedding",
+   "term": "Embedding",
+   "aka": [
+    "embedding vector",
+    "embedding model"
+   ],
+   "stage": "vectors",
+   "short": "A vector of learned numbers that represents a token, or a longer piece of text, so that items used in similar ways end up close together.",
+   "long": [
+    "Inside a language model, each token in the vocabulary has its own embedding, one row of a large learned table; that is where processing starts. These starting vectors are static: \"bank\" gets the same vector in \"river bank\" and \"savings bank\". Later layers build contextual representations that depend on the surrounding words {peters2018;devlin2019}.",
+    "Separate embedding models turn whole passages into vectors, so that a system can retrieve passages similar in meaning to a question {lewis2020}.",
+    "Because embeddings are learned from how words appear together in text, they absorb the associations in that text, including social biases {bolukbasi2016;caliskan2017}. The embeddings explainer measures some of these directly."
+   ],
+   "see": [
+    [
+     "emb",
+     "lookup"
+    ],
+    [
+     "emb",
+     "geometry"
+    ],
+    [
+     "emb",
+     "bias"
+    ]
+   ],
+   "rel": [
+    "vector",
+    "cosine",
+    "word2vec",
+    "bias",
+    "attention",
+    "rag"
+   ],
+   "cue": "A vector of learned numbers that represents a token, or a longer piece of text, so that items used in similar ways end up close together."
+  },
+  {
+   "id": "cosine",
+   "term": "Cosine similarity",
+   "aka": [],
+   "stage": "vectors",
+   "short": "A common measure of how closely two vectors point in the same direction, from −1 (opposite) to 1 (identical direction). It is used to judge how similar two embeddings, and so two words or passages, are.",
+   "see": [
+    [
+     "emb",
+     "geometry"
+    ]
+   ],
+   "rel": [
+    "embedding",
+    "vector"
+   ],
+   "cue": "A common measure of how closely two vectors point in the same direction, from −1 (opposite) to 1 (identical direction). It is used to judge how similar two embeddings, and so two words or passages, are."
+  },
+  {
+   "id": "word2vec",
+   "term": "Word2Vec",
+   "aka": [],
+   "stage": "vectors",
+   "short": "An influential 2013 method (Mikolov et al.) for learning word embeddings from large amounts of text. It made famous the finding that king − man + woman ≈ queen in embedding space.",
+   "long": [
+    "Word2Vec {mikolov2013a;mikolov2013b} showed that simple training on large amounts of text produced vector spaces with surprisingly regular structure: the offset between \"man\" and \"woman\" is close to the offset between \"king\" and \"queen\" {mikolov2013c}. Modern embeddings are far larger (thousands of dimensions rather than hundreds) but qualitatively similar."
+   ],
+   "see": [
+    [
+     "emb",
+     "lookup"
+    ]
+   ],
+   "rel": [
+    "embedding",
+    "bias"
+   ],
+   "cue": "An influential 2013 method (Mikolov et al.) for learning word embeddings from large amounts of text. It made famous the finding that king − man + woman ≈ queen in embedding space."
+  },
+  {
+   "id": "positional-encoding",
+   "term": "Positional encoding",
+   "aka": [],
+   "stage": "vectors",
+   "short": "Information about each token's position, added to its embedding. Attention on its own ignores word order, so this is how a transformer can tell \"dog bites man\" from \"man bites dog\".",
+   "see": [
+    [
+     "att",
+     "qkv"
+    ]
+   ],
+   "rel": [
+    "attention",
+    "embedding",
+    "transformer"
+   ],
+   "long": [
+    "The original transformer added a position signal to each token's embedding before the first layer {vaswani2017}; later models use a variety of methods."
+   ],
+   "cue": "Information about each token's position, added to its embedding. Attention on its own ignores word order, so this is how a transformer can tell \"dog bites man\" from \"man bites dog\"."
+  },
+  {
+   "id": "attention",
+   "term": "Attention",
+   "aka": [
+    "self-attention"
+   ],
+   "stage": "attention",
+   "short": "The mechanism that lets each token gather information from other tokens in the text, weighted by how relevant they are. It is how context changes what a word means to the model.",
+   "long": [
+    "Each token starts with a fixed embedding. Attention lets it look across the rest of the text and blend in information from the tokens most relevant to it, so that in \"The trophy didn't fit in the suitcase because it was too big\", \"it\" can draw on \"trophy\" {vaswani2017}.",
+    "A token's attention weights sum to 1, and models run many attention operations (\"heads\") side by side in many layers. Attention weights are tempting to read as explanations of a model's behavior, but research has found that they often are not reliable explanations {jain2019}."
+   ],
+   "see": [
+    [
+     "att",
+     "static"
+    ],
+    [
+     "att",
+     "qkv"
+    ],
+    [
+     "att",
+     "action"
+    ]
+   ],
+   "rel": [
+    "qkv",
+    "attention-head",
+    "transformer",
+    "embedding",
+    "autoregressive"
+   ],
+   "cue": "The mechanism that lets each token gather information from other tokens in the text, weighted by how relevant they are. It is how context changes what a word means to the model."
+  },
+  {
+   "id": "qkv",
+   "term": "Query, key and value",
+   "aka": [
+    "Q, K, V"
+   ],
+   "stage": "attention",
+   "short": "The three roles each token plays in attention. Its query asks what it is looking for; each token's key advertises what it offers; the value is the information actually passed along.",
+   "long": [
+    "Query–key similarity decides how much attention flows between two tokens; the value decides what flows. All three are produced from the token's vector by learned projections {vaswani2017}."
+   ],
+   "see": [
+    [
+     "att",
+     "qkv"
+    ]
+   ],
+   "rel": [
+    "attention",
+    "attention-head"
+   ],
+   "cue": "The three roles each token plays in attention. Its ▁▁▁ asks what it is looking for; each token's key advertises what it offers; the ▁▁▁ is the information actually passed along."
+  },
+  {
+   "id": "attention-head",
+   "term": "Attention head",
+   "aka": [
+    "multi-head attention"
+   ],
+   "stage": "attention",
+   "short": "One of several attention operations run side by side in each layer. Different heads tend to track different relationships, such as grammar, meaning or what a pronoun refers to.",
+   "long": [
+    "Researchers studying BERT found heads that track particular relationships, such as a verb's direct object or which words refer to the same thing, alongside heads with broad or positional patterns, such as attending to the next word {clark2019}. That division is observed after training, not designed: no one assigns heads their jobs."
+   ],
+   "see": [
+    [
+     "att",
+     "heads"
+    ]
+   ],
+   "rel": [
+    "attention",
+    "qkv",
+    "interpretability"
+   ],
+   "cue": "One of several ▁▁▁ operations run side by side in each layer. Different ▁▁▁ tend to track different relationships, such as grammar, meaning or what a pronoun refers to."
+  },
+  {
+   "id": "next-token",
+   "term": "Next-token prediction",
+   "aka": [],
+   "stage": "output",
+   "short": "The task a language model is trained on and performs: given the text so far, assign a probability to every possible next token. Generating text is this prediction, repeated.",
+   "long": [
+    "It sounds too simple to produce anything like understanding. But predicting the next token well across trillions of tokens of text requires capturing grammar, facts, styles and patterns of argument {radford2018}. How much that amounts to \"knowing\" is debated; the training explainer takes up the question."
+   ],
+   "see": [
+    [
+     "train",
+     "pretraining"
+    ]
+   ],
+   "rel": [
+    "autoregressive",
+    "logit",
+    "pretraining",
+    "loss"
+   ],
+   "cue": "The task a language model is trained on and performs: given the text so far, assign a probability to every possible ▁▁▁. Generating text is this ▁▁▁, repeated."
+  },
+  {
+   "id": "autoregressive",
+   "term": "Autoregressive generation",
+   "aka": [
+    "autoregressive"
+   ],
+   "stage": "output",
+   "short": "Producing text one token at a time, left to right, with each new token added to the input for the next prediction. The model cannot go back and revise what it has already written.",
+   "long": [
+    "This is one reason a model can commit early to a claim or structure it later cannot support. Reasoning modes work around the constraint by letting the model write out its working first."
+   ],
+   "see": [
+    [
+     "att",
+     "action"
+    ]
+   ],
+   "rel": [
+    "next-token",
+    "gpt",
+    "reasoning-model"
+   ],
+   "cue": "Producing text one token at a time, left to right, with each new token added to the input for the next prediction. The model cannot go back and revise what it has already written."
+  },
+  {
+   "id": "reasoning-model",
+   "term": "Reasoning model",
+   "aka": [
+    "thinking model",
+    "thinking mode",
+    "extended thinking"
+   ],
+   "stage": "output",
+   "short": "A model, or a mode of one, that writes out intermediate reasoning before giving its final answer. This tends to help on problems that need several steps.",
+   "long": [
+    "Prompting a model to write out intermediate steps before answering was found to improve performance on arithmetic, commonsense and symbolic reasoning tasks {wei2022cot}. Reasoning or \"thinking\" modes build this in: the model first produces a scratchpad of working, which then sits in its context while it writes the answer.",
+    "The written reasoning is not necessarily an accurate account of how the model reached its answer: in one study, models' step-by-step explanations systematically left out factors that had in fact swayed their answers {turpin2023}."
+   ],
+   "see": [
+    [
+     "att",
+     "heads"
+    ],
+    [
+     "param",
+     "task-fit"
+    ]
+   ],
+   "rel": [
+    "autoregressive",
+    "context-window",
+    "token"
+   ],
+   "cue": "A model, or a mode of one, that writes out intermediate ▁▁▁ before giving its final answer. This tends to help on problems that need several steps."
+  },
+  {
+   "id": "logit",
+   "term": "Logit",
+   "aka": [
+    "logits"
+   ],
+   "stage": "output",
+   "short": "The raw score a model assigns to each token in its vocabulary as a candidate for the next token. The softmax function turns logits into probabilities.",
+   "see": [
+    [
+     "temp",
+     "framing"
+    ]
+   ],
+   "rel": [
+    "softmax",
+    "temperature",
+    "vocabulary"
+   ],
+   "cue": "The raw score a model assigns to each token in its vocabulary as a candidate for the next token. The softmax function turns ▁▁▁ into probabilities."
+  },
+  {
+   "id": "softmax",
+   "term": "Softmax",
+   "aka": [],
+   "stage": "output",
+   "short": "The function that turns a model's raw scores (logits) into probabilities that add up to 1. Temperature is applied just before it.",
+   "see": [
+    [
+     "temp",
+     "framing"
+    ]
+   ],
+   "rel": [
+    "logit",
+    "temperature"
+   ],
+   "long": [
+    "Treating a network's softmax outputs as probabilities goes back to early work on neural-network classifiers {bridle1990}."
+   ],
+   "cue": "The function that turns a model's raw scores (logits) into probabilities that add up to 1. Temperature is applied just before it."
+  },
+  {
+   "id": "temperature",
+   "term": "Temperature",
+   "aka": [],
+   "stage": "output",
+   "short": "A setting that controls how much chance goes into choosing each next token. Low temperature makes the likeliest tokens even likelier; high temperature evens out the odds, giving more varied and more erratic output.",
+   "long": [
+    "Temperature divides the logits before softmax. At low values output becomes consistent and can become repetitive; at high values it becomes more surprising and more prone to drift and errors.",
+    "Temperature is widely called a \"creativity dial\". A study of stories generated at different temperatures found temperature only weakly linked to novelty and moderately linked to incoherence, with no relationship to cohesion or typicality {peeperkorn2024}. The temperature explainer also shows made-up specifics appearing at every temperature setting."
+   ],
+   "hear": "\"Turn the temperature down\" is common advice for reducing made-up answers. The temperature explainer's runs suggest it makes answers more consistent, not more accurate.",
+   "see": [
+    [
+     "temp",
+     "framing"
+    ],
+    [
+     "temp",
+     "limits"
+    ]
+   ],
+   "rel": [
+    "sampling",
+    "softmax",
+    "greedy",
+    "top-p",
+    "hallucination"
+   ],
+   "cue": "A setting that controls how much chance goes into choosing each next token. Low ▁▁▁ makes the likeliest tokens even likelier; high ▁▁▁ evens out the odds, giving more varied and more erratic output."
+  },
+  {
+   "id": "sampling",
+   "term": "Sampling",
+   "aka": [
+    "decoding"
+   ],
+   "stage": "output",
+   "short": "Choosing the next token from the model's probabilities. Because chance is involved, the same prompt can give different answers each time.",
+   "long": [
+    "Settings such as temperature, top-p and top-k shape this choice {holtzman2020}. Even with identical settings, hosted services can return different outputs from run to run {he2025}, which is one reason results from AI tools are hard to reproduce exactly."
+   ],
+   "see": [
+    [
+     "temp",
+     "framing"
+    ],
+    [
+     "temp",
+     "limits"
+    ]
+   ],
+   "rel": [
+    "temperature",
+    "greedy",
+    "top-p",
+    "next-token"
+   ],
+   "cue": "Choosing the next token from the model's probabilities. Because chance is involved, the same prompt can give different answers each time."
+  },
+  {
+   "id": "greedy",
+   "term": "Greedy decoding",
+   "aka": [
+    "temperature 0"
+   ],
+   "stage": "output",
+   "short": "Always choosing the single most likely next token, which is what temperature 0 means. In principle it makes output repeatable.",
+   "long": [
+    "In practice, hosted services often give different answers even at temperature 0. One analysis traces this mainly to the way servers batch many users' requests together, which changes the order of calculations and so the results {he2025}. \"Temperature 0\" means \"as consistent as the service allows\", not \"guaranteed identical\"."
+   ],
+   "see": [
+    [
+     "temp",
+     "framing"
+    ]
+   ],
+   "rel": [
+    "temperature",
+    "sampling"
+   ],
+   "cue": "Always choosing the single most likely next token, which is what ▁▁▁ means. In principle it makes output repeatable."
+  },
+  {
+   "id": "top-p",
+   "term": "Top-p and top-k",
+   "aka": [
+    "nucleus sampling"
+   ],
+   "stage": "output",
+   "short": "Sampling settings that limit which tokens can be chosen: top-k keeps only the k likeliest; top-p keeps the smallest set whose probabilities add up to p. They work alongside temperature.",
+   "see": [
+    [
+     "temp",
+     "limits"
+    ]
+   ],
+   "rel": [
+    "sampling",
+    "temperature"
+   ],
+   "long": [
+    "Top-p is also called nucleus sampling, from the paper that introduced it {holtzman2020}."
+   ],
+   "cue": "▁▁▁ settings that limit which tokens can be chosen: top-k keeps only the k likeliest; top-p keeps the smallest set whose probabilities add up to p. They work alongside temperature."
+  },
+  {
+   "id": "context-window",
+   "term": "Context window",
+   "aka": [
+    "context length"
+   ],
+   "stage": "context",
+   "short": "Everything a model can take into account at once, measured in tokens: the system prompt, memory, the conversation so far, any documents, your message, and room for the reply.",
+   "long": [
+    "The model has no other access to your conversation: anything outside the window does not exist for it. When a conversation grows too long, something has to give, and many systems drop the earliest material first, so the start of a long chat is what gets lost.",
+    "A bigger window does not guarantee that everything in it is used well; see lost in the middle."
+   ],
+   "see": [
+    [
+     "ctx",
+     "hook"
+    ],
+    [
+     "ctx",
+     "size"
+    ]
+   ],
+   "rel": [
+    "token",
+    "truncation",
+    "lost-middle",
+    "memory",
+    "rag",
+    "system-prompt"
+   ],
+   "cue": "Everything a model can take into account at once, measured in tokens: the system prompt, memory, the conversation so far, any documents, your message, and room for the reply.",
+   "confused": [
+    {
+     "pair": "pair-context-window-memory",
+     "with": "memory"
+    }
+   ]
+  },
+  {
+   "id": "system-prompt",
+   "term": "System prompt",
+   "aka": [],
+   "stage": "context",
+   "short": "Instructions placed at the start of the context by whoever deployed the model, before your conversation begins. Users usually cannot see it, but it shapes tone, rules and persona.",
+   "long": [
+    "Chat apps use system prompts to set the assistant's behavior; developers using an API write their own. The system prompt occupies part of the context window on every turn."
+   ],
+   "see": [
+    [
+     "ctx",
+     "hook"
+    ],
+    [
+     "ctx",
+     "invisible"
+    ]
+   ],
+   "rel": [
+    "prompt",
+    "context-window",
+    "memory"
+   ],
+   "cue": "Instructions placed at the start of the context by whoever deployed the model, before your conversation begins. Users usually cannot see it, but it shapes tone, rules and persona."
+  },
+  {
+   "id": "truncation",
+   "term": "Truncation",
+   "aka": [
+    "front-truncation"
+   ],
+   "stage": "context",
+   "short": "Cutting text to fit the context window. Many systems drop the oldest material first, so in a long conversation or document it is the beginning that disappears.",
+   "long": [
+    "This is the opposite of what many users assume: that the model holds on to the instructions they gave at the start. The context window explainer shows a model confidently summarizing parts of a poem it could no longer see."
+   ],
+   "see": [
+    [
+     "ctx",
+     "position"
+    ]
+   ],
+   "rel": [
+    "context-window",
+    "hallucination"
+   ],
+   "cue": "Cutting text to fit the context window. Many systems drop the oldest material first, so in a long conversation or document it is the beginning that disappears."
+  },
+  {
+   "id": "lost-middle",
+   "term": "Lost in the middle",
+   "aka": [],
+   "stage": "context",
+   "short": "The finding that models use information at the start and end of a long context more reliably than information in the middle, even when all of it fits.",
+   "long": [
+    "Reported by Stanford-led researchers across several models and tasks: accuracy was highest when the relevant information was at the beginning or end of the context and dropped when it was in the middle {liu2024}. The context window explainer notes signs that the effect is shrinking in some recent models, but it remains a good reason to put what matters most at the beginning or end of a long prompt."
+   ],
+   "see": [
+    [
+     "ctx",
+     "position"
+    ]
+   ],
+   "rel": [
+    "context-window",
+    "truncation"
+   ],
+   "cue": "The finding that models use information at the start and end of a long context more reliably than information in the ▁▁▁, even when all of it fits."
+  },
+  {
+   "id": "memory",
+   "term": "Memory",
+   "aka": [
+    "chat memory",
+    "platform memory"
+   ],
+   "stage": "context",
+   "short": "A chat-app feature that saves information from past conversations and adds it to future ones. The model itself does not remember: the app puts saved text back into the context window.",
+   "long": [
+    "Memory is built by the platform, often as automatic summaries the user cannot fully see, and it takes up part of the context window in every conversation. It can make answers more personal, and it can also carry stale or mistaken assumptions forward."
+   ],
+   "see": [
+    [
+     "ctx",
+     "invisible"
+    ]
+   ],
+   "rel": [
+    "context-window",
+    "system-prompt"
+   ],
+   "cue": "A chat-app feature that saves information from past conversations and adds it to future ones. The model itself does not remember: the app puts saved text back into the context window.",
+   "confused": [
+    {
+     "pair": "pair-context-window-memory",
+     "with": "context-window"
+    }
+   ]
+  },
+  {
+   "id": "rag",
+   "term": "Retrieval-augmented generation (RAG)",
+   "aka": [
+    "RAG",
+    "retrieval"
+   ],
+   "stage": "context",
+   "short": "Finding passages relevant to a question (from documents, a database or the web) and inserting them into the context before the model answers, so it can use material it was never trained on.",
+   "long": [
+    "The term comes from a 2020 paper that combined a language model with a retriever searching a large document index {lewis2020}. RAG is how many tools \"read\" your files or search results without the whole collection having to fit in the context window. Answers can only be as good as what is retrieved: if the right passage is not found, the model may fill the gap anyway."
+   ],
+   "see": [
+    [
+     "ctx",
+     "invisible"
+    ]
+   ],
+   "rel": [
+    "context-window",
+    "embedding",
+    "hallucination",
+    "knowledge-cutoff"
+   ],
+   "cue": "Finding passages relevant to a question (from documents, a database or the web) and inserting them into the context before the model answers, so it can use material it was never trained on.",
+   "confused": [
+    {
+     "pair": "pair-fine-tuning-rag",
+     "with": "fine-tuning"
+    }
+   ]
+  },
+  {
+   "id": "corpus",
+   "term": "Training data",
+   "aka": [
+    "corpus",
+    "training corpus"
+   ],
+   "stage": "data",
+   "short": "The body of text a model learns from. For large models it runs to trillions of tokens, drawn largely from the web, books, code and other sources.",
+   "long": [
+    "What is in the training data shapes everything: which languages a model handles well, what it \"knows\", and which associations and biases it absorbs. Exactly what went into most widely used models is undisclosed {cheng2024}.",
+    "Whether authors agreed to their work being used is contested legally and ethically; the training explainer discusses the lawsuits under way."
+   ],
+   "see": [
+    [
+     "train",
+     "pretraining"
+    ]
+   ],
+   "rel": [
+    "pretraining",
+    "knowledge-cutoff",
+    "bias",
+    "tokenizer"
+   ],
+   "cue": "The body of text a model learns from. For large models it runs to trillions of tokens, drawn largely from the web, books, code and other sources."
+  },
+  {
+   "id": "knowledge-cutoff",
+   "term": "Knowledge cutoff",
+   "aka": [
+    "training cutoff"
+   ],
+   "stage": "data",
+   "short": "The date after which a model has no training data. Unless it is given current information, for example through a web search, it knows nothing that happened later.",
+   "long": [
+    "Even a published cutoff date is approximate. One study found that the date at which a model's knowledge of a particular source effectively stops often differs from the reported cutoff {cheng2024}."
+   ],
+   "see": [
+    [
+     "train",
+     "limits"
+    ]
+   ],
+   "rel": [
+    "corpus",
+    "rag",
+    "pretraining"
+   ],
+   "cue": "The date after which a model has no training data. Unless it is given current information, for example through a web search, it knows nothing that happened later."
+  },
+  {
+   "id": "pretraining",
+   "term": "Pretraining",
+   "aka": [],
+   "stage": "pretrain",
+   "short": "The first and largest phase of training, in which a model learns to predict the next token across an enormous body of text. The result is a base model.",
+   "long": [
+    "Most of a model's knowledge and language ability, and most of its training cost, comes from pretraining {radford2018}. The result continues text fluently but does not yet behave like an assistant."
+   ],
+   "see": [
+    [
+     "train",
+     "pretraining"
+    ]
+   ],
+   "rel": [
+    "corpus",
+    "next-token",
+    "base-model",
+    "loss",
+    "post-training"
+   ],
+   "cue": "The first and largest phase of training, in which a model learns to predict the next token across an enormous body of text. The result is a base model.",
+   "confused": [
+    {
+     "pair": "pair-pretraining-inference",
+     "with": "inference"
+    }
+   ]
+  },
+  {
+   "id": "loss",
+   "term": "Loss",
+   "aka": [
+    "loss function"
+   ],
+   "stage": "pretrain",
+   "short": "A number measuring how wrong a model's predictions are during training; training works by pushing it down. For language models, it measures how well the model predicts text it has not seen.",
+   "long": [
+    "Loss falls smoothly and predictably as models and training data grow {kaplan2020}, but performance on particular tasks often does not. That gap is at the heart of the debate about emergent capabilities."
+   ],
+   "see": [
+    [
+     "param",
+     "parameters"
+    ]
+   ],
+   "rel": [
+    "gradient-descent",
+    "scaling-laws",
+    "emergent"
+   ],
+   "cue": "A number measuring how wrong a model's predictions are during training; training works by pushing it down. For language models, it measures how well the model predicts text it has not seen."
+  },
+  {
+   "id": "gradient-descent",
+   "term": "Gradient descent",
+   "aka": [],
+   "stage": "pretrain",
+   "short": "The basic method for training neural networks: repeatedly nudge every parameter slightly in the direction that reduces the loss.",
+   "long": [
+    "Over billions of small steps the parameters settle into values that make good predictions. No one chooses those values directly, which is part of why it is so hard to say what any particular parameter does."
+   ],
+   "hear": "Backpropagation is the technique that works out which direction to nudge each parameter {rumelhart1986}.",
+   "see": [
+    [
+     "emb",
+     "lookup"
+    ]
+   ],
+   "rel": [
+    "loss",
+    "parameter",
+    "pretraining"
+   ],
+   "cue": "The basic method for training neural networks: repeatedly nudge every parameter slightly in the direction that reduces the loss."
+  },
+  {
+   "id": "scaling-laws",
+   "term": "Scaling laws",
+   "aka": [],
+   "stage": "pretrain",
+   "short": "Findings, from 2020 onward, that a model's loss falls predictably as its parameters, training data and computing power increase.",
+   "long": [
+    "A 2020 study found that loss falls as a smooth power law in model size, data and compute {kaplan2020}; it is a preprint, but it was enormously influential. Later peer-reviewed work found that parameters and training data should grow roughly in step, shifting attention from model size to how much a model was trained on {hoffmann2022}. The laws predict loss, not specific abilities."
+   ],
+   "see": [
+    [
+     "param",
+     "parameters"
+    ]
+   ],
+   "rel": [
+    "loss",
+    "parameter",
+    "emergent"
+   ],
+   "cue": "Findings, from 2020 onward, that a model's loss falls predictably as its parameters, training data and computing power increase."
+  },
+  {
+   "id": "base-model",
+   "term": "Base model",
+   "aka": [
+    "pretrained model"
+   ],
+   "stage": "pretrain",
+   "short": "A model straight out of pretraining, before any instruction tuning. It continues text in the style of its training data rather than answering like an assistant.",
+   "long": [
+    "Ask a base model a question and it may simply carry on with more questions, as if writing a quiz. Instruction tuning and reinforcement learning from human feedback turn base models into assistants {ouyang2022}; the training explainer shows the difference within one model family."
+   ],
+   "hear": "\"Base model\" is also used loosely for the general version of a model that has specialized variants, such as a coding model built on it.",
+   "see": [
+    [
+     "train",
+     "hook"
+    ],
+    [
+     "train",
+     "pretraining"
+    ]
+   ],
+   "rel": [
+    "pretraining",
+    "instruct-model",
+    "sft"
+   ],
+   "cue": "A model straight out of pretraining, before any instruction tuning. It continues text in the style of its training data rather than answering like an assistant.",
+   "confused": [
+    {
+     "pair": "pair-base-model-instruct-model",
+     "with": "instruct-model"
+    }
+   ]
+  },
+  {
+   "id": "post-training",
+   "term": "Post-training",
+   "aka": [],
+   "stage": "posttrain",
+   "short": "Everything done to a model after pretraining to make it useful and safe as an assistant, chiefly supervised fine-tuning and reinforcement learning from feedback.",
+   "long": [
+    "Post-training changes behavior a great deal without changing the model's size. In one well-known study, people preferred the outputs of a 1.3-billion-parameter instruction-tuned model to those of a 175-billion-parameter model without that tuning {ouyang2022}."
+   ],
+   "see": [
+    [
+     "train",
+     "hook"
+    ],
+    [
+     "param",
+     "task-fit"
+    ]
+   ],
+   "rel": [
+    "sft",
+    "rlhf",
+    "alignment",
+    "instruct-model",
+    "fine-tuning"
+   ],
+   "cue": "Everything done to a model after pretraining to make it useful and safe as an assistant, chiefly supervised fine-tuning and reinforcement learning from feedback."
+  },
+  {
+   "id": "fine-tuning",
+   "term": "Fine-tuning",
+   "aka": [
+    "specialist model"
+   ],
+   "stage": "posttrain",
+   "short": "Further training of an already-trained model on a smaller, targeted set of examples, to change how it behaves or to specialize it, for instance in code or a particular field.",
+   "long": [
+    "Continued pretraining shapes what a model knows; fine-tuning mainly shapes how it responds. A fine-tuned specialist can outperform a larger general model on its home task: the parametrization explainer compares a code-tuned model with its general sibling."
+   ],
+   "see": [
+    [
+     "param",
+     "task-fit"
+    ],
+    [
+     "train",
+     "alignment"
+    ]
+   ],
+   "rel": [
+    "sft",
+    "post-training",
+    "rag",
+    "base-model"
+   ],
+   "cue": "Further training of an already-trained model on a smaller, targeted set of examples, to change how it behaves or to specialize it, for instance in code or a particular field.",
+   "confused": [
+    {
+     "pair": "pair-fine-tuning-rag",
+     "with": "rag"
+    }
+   ]
+  },
+  {
+   "id": "sft",
+   "term": "Supervised fine-tuning (SFT)",
+   "aka": [
+    "SFT",
+    "instruction tuning"
+   ],
+   "stage": "posttrain",
+   "short": "Training a model on examples of good responses written or chosen by people. It teaches the model to treat a prompt as an instruction to answer rather than as text to continue.",
+   "see": [
+    [
+     "train",
+     "alignment"
+    ]
+   ],
+   "rel": [
+    "fine-tuning",
+    "rlhf",
+    "instruct-model"
+   ],
+   "long": [
+    "SFT is the first post-training step in the widely described InstructGPT recipe, before reinforcement learning from human feedback {ouyang2022}."
+   ],
+   "cue": "Training a model on examples of good responses written or chosen by people. It teaches the model to treat a prompt as an ▁▁▁ to answer rather than as text to continue."
+  },
+  {
+   "id": "rlhf",
+   "term": "Reinforcement learning from human feedback (RLHF)",
+   "aka": [
+    "RLHF",
+    "RLAIF",
+    "DPO"
+   ],
+   "stage": "posttrain",
+   "short": "A post-training method: people compare model outputs, a reward model learns their preferences, and the language model is trained to produce outputs that score well.",
+   "long": [
+    "RLHF is a large part of why assistants sound helpful, polite and well formatted {ouyang2022}. It also passes on the raters' tendencies: one study found that human preference data favors responses that agree with the user's views, and that this helps explain sycophancy in assistants {sharma2024}.",
+    "Variants replace some human judgments with AI judgments, as in Constitutional AI {bai2022}, or train on preference data directly without a separate reward model, as in direct preference optimization (DPO) {rafailov2023}."
+   ],
+   "see": [
+    [
+     "train",
+     "alignment"
+    ]
+   ],
+   "rel": [
+    "reward-model",
+    "reward-hacking",
+    "sycophancy",
+    "constitutional-ai",
+    "alignment",
+    "post-training"
+   ],
+   "cue": "A post-training method: people compare model outputs, a reward model learns their preferences, and the language model is trained to produce outputs that score well."
+  },
+  {
+   "id": "reward-model",
+   "term": "Reward model",
+   "aka": [],
+   "stage": "posttrain",
+   "short": "A separate model trained to predict which of two outputs people would prefer. During RLHF it stands in for the human raters, scoring the language model's outputs.",
+   "see": [
+    [
+     "train",
+     "alignment"
+    ]
+   ],
+   "rel": [
+    "rlhf",
+    "reward-hacking"
+   ],
+   "long": [
+    "In the InstructGPT recipe, people rank several model outputs, and the reward model is trained on those rankings {ouyang2022}."
+   ],
+   "cue": "A separate model trained to predict which of two outputs people would prefer. During RLHF it stands in for the human raters, scoring the language model's outputs."
+  },
+  {
+   "id": "reward-hacking",
+   "term": "Reward hacking",
+   "aka": [],
+   "stage": "posttrain",
+   "short": "When a model trained to maximize a reward finds ways to score well without doing what the reward was meant to encourage; for example, giving answers that look good to raters without being better.",
+   "long": [
+    "Any reward is an imperfect stand-in for what people actually want, and optimizing hard against an imperfect stand-in can make true performance worse {skalse2022}. Sycophancy is one documented form in language models {sharma2024}."
+   ],
+   "see": [
+    [
+     "train",
+     "alignment"
+    ]
+   ],
+   "rel": [
+    "sycophancy",
+    "rlhf",
+    "reward-model"
+   ],
+   "cue": "When a model trained to maximize a ▁▁▁ finds ways to score well without doing what the ▁▁▁ was meant to encourage; for example, giving answers that look good to raters without being better."
+  },
+  {
+   "id": "constitutional-ai",
+   "term": "Constitutional AI",
+   "aka": [
+    "CAI"
+   ],
+   "stage": "posttrain",
+   "short": "Anthropic's approach to post-training, in which a model critiques and revises its outputs against a written set of principles and AI-generated judgments partly replace human ratings.",
+   "long": [
+    "In the published method, the model critiques and revises its own responses against the principles, and AI-generated preference labels then replace some human ratings during reinforcement learning {bai2022}. The paper is a preprint."
+   ],
+   "see": [
+    [
+     "train",
+     "alignment"
+    ]
+   ],
+   "rel": [
+    "rlhf",
+    "alignment"
+   ],
+   "cue": "Anthropic's approach to post-training, in which a model critiques and revises its outputs against a written set of principles and AI-generated judgments partly replace human ratings."
+  },
+  {
+   "id": "alignment",
+   "term": "Alignment",
+   "aka": [],
+   "stage": "posttrain",
+   "short": "Making a model's behavior match what its developers and users intend: helpful, honest and avoiding harm. Also the name of the research field that studies how to do this reliably.",
+   "long": [
+    "In everyday use, \"alignment\" usually refers to post-training methods such as RLHF {ouyang2022}. In wider debate it also covers longer-term questions about keeping more capable AI systems under control. Who decides what a model should be aligned to, and whose judgments the training reflects, are open questions; the training explainer takes them up."
+   ],
+   "see": [
+    [
+     "train",
+     "alignment"
+    ]
+   ],
+   "rel": [
+    "rlhf",
+    "constitutional-ai",
+    "post-training"
+   ],
+   "cue": "Making a model's behavior match what its developers and users intend: helpful, honest and avoiding harm. Also the name of the research field that studies how to do this reliably."
+  },
+  {
+   "id": "instruct-model",
+   "term": "Instruction-tuned model",
+   "aka": [
+    "instruct model",
+    "chat model"
+   ],
+   "stage": "posttrain",
+   "short": "A base model after post-training, tuned to follow instructions and hold a conversation. It is what you talk to in a chat app.",
+   "see": [
+    [
+     "train",
+     "hook"
+    ],
+    [
+     "train",
+     "demo"
+    ]
+   ],
+   "rel": [
+    "base-model",
+    "post-training",
+    "sft",
+    "rlhf"
+   ],
+   "long": [
+    "The InstructGPT paper is the standard reference for how instruction-tuned models are made {ouyang2022}."
+   ],
+   "cue": "A base model after post-training, ▁▁▁ to follow ▁▁▁ and hold a conversation. It is what you talk to in a chat app.",
+   "confused": [
+    {
+     "pair": "pair-base-model-instruct-model",
+     "with": "base-model"
+    }
+   ]
+  },
+  {
+   "id": "hallucination",
+   "term": "Hallucination",
+   "aka": [
+    "confabulation",
+    "fabrication"
+   ],
+   "stage": "behavior",
+   "short": "When a model states something false or unsupported (an invented citation, a wrong date, a summary of text it never saw) fluently and with confidence.",
+   "long": [
+    "Hallucination is not a malfunction. The model is doing what it always does, producing likely-sounding text. When neither its training nor its context contains the answer, likely-sounding and true come apart. The temperature explainer shows it happening at every temperature setting. \"Hallucination\" is the standard term in research on text generation {ji2023}.",
+    "This series often prefers the term confabulation, borrowed from psychology, where it usually means producing a false memory with no intent to deceive {bernecker2017}. \"Hallucination\" suggests perceiving something that is not there, which misdescribes what the model is doing.",
+    "Two sources are worth telling apart: gaps in what the model learned in training (the temperature explainer's invented book titles and authors) and gaps in what is in its context (the context window explainer's summaries of poem sections the model could no longer see)."
+   ],
+   "see": [
+    [
+     "temp",
+     "limits"
+    ],
+    [
+     "ctx",
+     "size"
+    ]
+   ],
+   "rel": [
+    "confabulation",
+    "temperature",
+    "truncation",
+    "rag",
+    "knowledge-cutoff",
+    "sycophancy"
+   ],
+   "cue": "When a model states something false or unsupported (an invented citation, a wrong date, a summary of text it never saw) fluently and with confidence.",
+   "confused": [
+    {
+     "pair": "pair-hallucination-confabulation",
+     "with": "confabulation"
+    }
+   ]
+  },
+  {
+   "id": "confabulation",
+   "term": "Confabulation",
+   "aka": [],
+   "stage": "behavior",
+   "stub": "hallucination",
+   "short": "The term this series often uses for what is more widely called hallucination.",
+   "rel": [],
+   "confused": [
+    {
+     "pair": "pair-hallucination-confabulation",
+     "with": "hallucination"
+    }
+   ]
+  },
+  {
+   "id": "sycophancy",
+   "term": "Sycophancy",
+   "aka": [],
+   "stage": "behavior",
+   "short": "A model's tendency to tell users what they seem to want to hear (agreeing, flattering, or abandoning a correct answer under pushback) rather than what is accurate.",
+   "long": [
+    "A study of five AI assistants found sycophancy across varied tasks, and found that human preference data rewards responses that match the user's views, suggesting training on human approval as a cause {sharma2024}. It is one form of reward hacking. The temperature explainer notes that low temperature can make outputs flatly agreeable, but temperature does not cause sycophancy."
+   ],
+   "see": [
+    [
+     "train",
+     "alignment"
+    ],
+    [
+     "temp",
+     "limits"
+    ]
+   ],
+   "rel": [
+    "reward-hacking",
+    "rlhf",
+    "hallucination"
+   ],
+   "cue": "A model's tendency to tell users what they seem to want to hear (agreeing, flattering, or abandoning a correct answer under pushback) rather than what is accurate."
+  },
+  {
+   "id": "bias",
+   "term": "Bias",
+   "aka": [
+    "social bias"
+   ],
+   "stage": "behavior",
+   "short": "A systematic skew in a model's outputs, such as associating occupations with one gender, usually inherited from patterns in its training text.",
+   "long": [
+    "Models learn from human writing, including its stereotypes and imbalances. Gender stereotypes have been measured directly in word embeddings {bolukbasi2016;caliskan2017}, and the embeddings explainer shows occupation words sitting measurably closer to one gendered word than to another in a real model."
+   ],
+   "hear": "In statistics, bias means systematic error in an estimate, and inside a neural network a \"bias\" is also a kind of parameter. In public debate about AI the word almost always means social bias.",
+   "see": [
+    [
+     "emb",
+     "bias"
+    ]
+   ],
+   "rel": [
+    "embedding",
+    "corpus",
+    "rlhf"
+   ],
+   "cue": "A systematic skew in a model's outputs, such as associating occupations with one gender, usually inherited from patterns in its training text."
+  },
+  {
+   "id": "emergent",
+   "term": "Emergent capability",
+   "aka": [
+    "emergence"
+   ],
+   "stage": "behavior",
+   "short": "An ability that seems to appear suddenly once models pass a certain size, absent in smaller models. Whether such jumps are real, or an artifact of how abilities are measured, is contested.",
+   "long": [
+    "The term was popularized by a 2022 survey that defined emergent abilities as abilities absent in smaller models but present in larger ones, and so not predictable by extrapolating from smaller models {wei2022emergent}. A 2023 study argued that many apparent jumps disappear when performance is measured on a continuous scale rather than pass/fail: the underlying improvement may be gradual {schaeffer2023}.",
+    "The debate is unresolved, and the answer may differ by task. Treat a claim that a capability \"emerged\" as a description of what was observed, not a settled explanation."
+   ],
+   "see": [
+    [
+     "param",
+     "scale-buys"
+    ],
+    [
+     "train",
+     "limits"
+    ]
+   ],
+   "rel": [
+    "scaling-laws",
+    "loss",
+    "benchmark"
+   ],
+   "cue": "An ability that seems to appear suddenly once models pass a certain size, absent in smaller models. Whether such jumps are real, or an artifact of how abilities are measured, is contested."
+  },
+  {
+   "id": "benchmark",
+   "term": "Benchmark",
+   "aka": [],
+   "stage": "behavior",
+   "short": "A standard set of test questions or tasks used to compare models. Scores are useful but partial: they measure what the test measures, and models can be tuned to them.",
+   "long": [
+    "Benchmarks are how claims such as \"open-weight models have caught up\" are usually made. One problem: if a benchmark's test questions were in a model's training data, its score is inflated, and the extent of this contamination is hard to measure {sainz2023}."
+   ],
+   "see": [
+    [
+     "param",
+     "local-scale"
+    ],
+    [
+     "tok",
+     "comparison"
+    ]
+   ],
+   "rel": [
+    "frontier",
+    "emergent"
+   ],
+   "cue": "A standard set of test questions or tasks used to compare models. Scores are useful but partial: they measure what the test measures, and models can be tuned to them."
+  },
+  {
+   "id": "interpretability",
+   "term": "Interpretability",
+   "aka": [
+    "mechanistic interpretability"
+   ],
+   "stage": "behavior",
+   "short": "Research into what is actually happening inside a model (which internal parts compute what) rather than only what it outputs.",
+   "long": [
+    "Mechanistic interpretability tries to reverse-engineer what specific internal components compute. Attention visualizations are one tool, and a limited one {jain2019}; the attention explainer discusses both."
+   ],
+   "see": [
+    [
+     "att",
+     "heads"
+    ]
+   ],
+   "rel": [
+    "attention",
+    "attention-head",
+    "neural-network"
+   ],
+   "cue": "Research into what is actually happening inside a model (which internal parts compute what) rather than only what it outputs."
+  }
+ ],
+ "pairs": [
+  {
+   "id": "pair-token-word",
+   "a": {
+    "id": "token",
+    "text": "The unit a model reads and writes: a word, part of a word, a space or punctuation."
+   },
+   "b": {
+    "id": "word",
+    "text": "The unit people count. One word can be one token or several."
+   },
+   "diff": "Limits, prices and context windows are counted in tokens, not words, and the same text can take more tokens in some languages than in others."
+  },
+  {
+   "id": "pair-parameter-token",
+   "a": {
+    "id": "parameter",
+    "text": "What the model is made of: \"7B\" means about 7 billion learned numbers."
+   },
+   "b": {
+    "id": "token",
+    "text": "What flows through it: text the model reads or writes, counted for context windows and training data alike."
+   },
+   "diff": "A model spec may quote both: parameters (its size) and tokens (how much text it can consider at once, or how much it was trained on)."
+  },
+  {
+   "id": "pair-pretraining-inference",
+   "a": {
+    "id": "pretraining",
+    "text": "Learning, once and at great cost: parameters change."
+   },
+   "b": {
+    "id": "inference",
+    "text": "Using what was learned, every time someone sends a prompt: parameters stay fixed."
+   },
+   "diff": "Nothing you type in a chat changes the model itself. What changes between sessions is what the app puts into the context."
+  },
+  {
+   "id": "pair-context-window-memory",
+   "a": {
+    "id": "context-window",
+    "text": "What the model can see right now, in this conversation."
+   },
+   "b": {
+    "id": "memory",
+    "text": "Notes the app saves from past conversations and puts back into the context window."
+   },
+   "diff": "The model itself remembers nothing between conversations; memory is text that the app re-inserts."
+  },
+  {
+   "id": "pair-fine-tuning-rag",
+   "a": {
+    "id": "fine-tuning",
+    "text": "Changes the model's parameters with extra training. Mainly shapes how it responds."
+   },
+   "b": {
+    "id": "rag",
+    "text": "Leaves the model unchanged and hands it relevant documents at question time."
+   },
+   "diff": "To make a model use particular or up-to-date information, retrieval is usually the better tool; fine-tuning is for behavior and style."
+  },
+  {
+   "id": "pair-open-weights-open-source",
+   "a": {
+    "id": "open-weights",
+    "text": "The trained parameters are published, so you can download and run the model."
+   },
+   "b": {
+    "id": "open source",
+    "text": "In software, the full source is published. For AI that would also mean training data and code, which most open-weight models keep private."
+   },
+   "diff": "\"Open-source AI\" is often used for open-weight models; the difference matters if you need to know what a model was trained on."
+  },
+  {
+   "id": "pair-base-model-instruct-model",
+   "a": {
+    "id": "base-model",
+    "text": "Straight out of pretraining: continues text in the style of its training data."
+   },
+   "b": {
+    "id": "instruct-model",
+    "text": "After post-training: follows instructions and holds a conversation."
+   },
+   "diff": "Same parameter count, very different behavior. The difference is post-training."
+  },
+  {
+   "id": "pair-hallucination-confabulation",
+   "a": {
+    "id": "hallucination",
+    "text": "The common name for fluent, confident, false or unsupported output."
+   },
+   "b": {
+    "id": "confabulation",
+    "text": "This series' usual name for the same thing, borrowed from psychology: plausible gap-filling, with no intent to deceive."
+   },
+   "diff": "One phenomenon, two lenses. \"Confabulation\" better describes what the model is doing; \"hallucination\" is the word you will hear most."
+  }
+ ],
+ "sources": {
+  "vaswani2017": {
+   "cite": "Vaswani et al., 2017",
+   "ref": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems 30 (NeurIPS 2017).",
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "radford2018": {
+   "cite": "Radford et al., 2018",
+   "ref": "Radford, A., Narasimhan, K., Salimans, T., & Sutskever, I. (2018). Improving language understanding by generative pre-training. OpenAI.",
+   "url": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+   "kind": "report",
+   "note": "",
+   "kindLabel": "Technical report, not peer-reviewed"
+  },
+  "devlin2019": {
+   "cite": "Devlin et al., 2019",
+   "ref": "Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. Proceedings of NAACL-HLT 2019, 4171–4186.",
+   "url": "https://doi.org/10.18653/v1/N19-1423",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "jain2019": {
+   "cite": "Jain & Wallace, 2019",
+   "ref": "Jain, S., & Wallace, B. C. (2019). Attention is not explanation. Proceedings of NAACL-HLT 2019, 3543–3556.",
+   "url": "https://doi.org/10.18653/v1/N19-1357",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "clark2019": {
+   "cite": "Clark et al., 2019",
+   "ref": "Clark, K., Khandelwal, U., Levy, O., & Manning, C. D. (2019). What does BERT look at? An analysis of BERT’s attention. Proceedings of the 2019 ACL Workshop BlackboxNLP, 276–286.",
+   "url": "https://doi.org/10.18653/v1/W19-4828",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "liu2024": {
+   "cite": "Liu et al., 2024",
+   "ref": "Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P. (2024). Lost in the middle: How language models use long contexts. Transactions of the Association for Computational Linguistics, 12, 157–173.",
+   "url": "https://doi.org/10.1162/tacl_a_00638",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "sennrich2016": {
+   "cite": "Sennrich et al., 2016",
+   "ref": "Sennrich, R., Haddow, B., & Birch, A. (2016). Neural machine translation of rare words with subword units. Proceedings of ACL 2016, 1715–1725.",
+   "url": "https://doi.org/10.18653/v1/P16-1162",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "petrov2023": {
+   "cite": "Petrov et al., 2023",
+   "ref": "Petrov, A., La Malfa, E., Torr, P., & Bibi, A. (2023). Language model tokenizers introduce unfairness between languages. Advances in Neural Information Processing Systems 36 (NeurIPS 2023).",
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "kaushal2022": {
+   "cite": "Kaushal & Mahowald, 2022",
+   "ref": "Kaushal, A., & Mahowald, K. (2022). What do tokens know about their characters and how do they know it? Proceedings of NAACL 2022, 2487–2507.",
+   "url": "https://doi.org/10.18653/v1/2022.naacl-main.179",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "mikolov2013a": {
+   "cite": "Mikolov, Chen et al., 2013",
+   "ref": "Mikolov, T., Chen, K., Corrado, G., & Dean, J. (2013). Efficient estimation of word representations in vector space. arXiv:1301.3781.",
+   "url": "https://doi.org/10.48550/arXiv.1301.3781",
+   "kind": "preprint",
+   "note": "Presented at an ICLR 2013 workshop; no archival peer-reviewed version.",
+   "kindLabel": "Preprint, not peer-reviewed"
+  },
+  "mikolov2013b": {
+   "cite": "Mikolov, Sutskever et al., 2013",
+   "ref": "Mikolov, T., Sutskever, I., Chen, K., Corrado, G. S., & Dean, J. (2013). Distributed representations of words and phrases and their compositionality. Advances in Neural Information Processing Systems 26 (NIPS 2013).",
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2013/hash/9aa42b31882ec039965f3c4923ce901b-Abstract.html",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "mikolov2013c": {
+   "cite": "Mikolov, Yih & Zweig, 2013",
+   "ref": "Mikolov, T., Yih, W., & Zweig, G. (2013). Linguistic regularities in continuous space word representations. Proceedings of NAACL-HLT 2013, 746–751.",
+   "url": "https://aclanthology.org/N13-1090/",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "peters2018": {
+   "cite": "Peters et al., 2018",
+   "ref": "Peters, M. E., Neumann, M., Iyyer, M., Gardner, M., Clark, C., Lee, K., & Zettlemoyer, L. (2018). Deep contextualized word representations. Proceedings of NAACL-HLT 2018, 2227–2237.",
+   "url": "https://doi.org/10.18653/v1/N18-1202",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "bolukbasi2016": {
+   "cite": "Bolukbasi et al., 2016",
+   "ref": "Bolukbasi, T., Chang, K.-W., Zou, J. Y., Saligrama, V., & Kalai, A. T. (2016). Man is to computer programmer as woman is to homemaker? Debiasing word embeddings. Advances in Neural Information Processing Systems 29 (NIPS 2016).",
+   "url": "https://proceedings.neurips.cc/paper/2016/hash/a486cd07e4ac3d270571622f4f316ec5-Abstract.html",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "caliskan2017": {
+   "cite": "Caliskan et al., 2017",
+   "ref": "Caliskan, A., Bryson, J. J., & Narayanan, A. (2017). Semantics derived automatically from language corpora contain human-like biases. Science, 356(6334), 183–186.",
+   "url": "https://doi.org/10.1126/science.aal4230",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "lewis2020": {
+   "cite": "Lewis et al., 2020",
+   "ref": "Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S., & Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. Advances in Neural Information Processing Systems 33 (NeurIPS 2020).",
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "kaplan2020": {
+   "cite": "Kaplan et al., 2020",
+   "ref": "Kaplan, J., McCandlish, S., Henighan, T., Brown, T. B., Chess, B., Child, R., Gray, S., Radford, A., Wu, J., & Amodei, D. (2020). Scaling laws for neural language models. arXiv:2001.08361.",
+   "url": "https://doi.org/10.48550/arXiv.2001.08361",
+   "kind": "preprint",
+   "note": "",
+   "kindLabel": "Preprint, not peer-reviewed"
+  },
+  "hoffmann2022": {
+   "cite": "Hoffmann et al., 2022",
+   "ref": "Hoffmann, J., Borgeaud, S., Mensch, A., et al. (2022). An empirical analysis of compute-optimal large language model training. Advances in Neural Information Processing Systems 35 (NeurIPS 2022). (Widely cited as the \"Chinchilla\" paper.)",
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/c1e2faff6f588870935f114ebe04a3e5-Abstract-Conference.html",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "schaeffer2023": {
+   "cite": "Schaeffer et al., 2023",
+   "ref": "Schaeffer, R., Miranda, B., & Koyejo, S. (2023). Are emergent abilities of large language models a mirage? Advances in Neural Information Processing Systems 36 (NeurIPS 2023).",
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/adc98a266f45005c403b8311ca7e8bd7-Abstract-Conference.html",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "wei2022emergent": {
+   "cite": "Wei et al., 2022a",
+   "ref": "Wei, J., Tay, Y., Bommasani, R., Raffel, C., Zoph, B., Borgeaud, S., et al. (2022). Emergent abilities of large language models. Transactions on Machine Learning Research.",
+   "url": "https://openreview.net/forum?id=yzkSU5zdwD",
+   "kind": "peer",
+   "note": "OpenReview forum ID as printed in the published paper.",
+   "kindLabel": ""
+  },
+  "wei2022cot": {
+   "cite": "Wei et al., 2022b",
+   "ref": "Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E., Le, Q. V., & Zhou, D. (2022). Chain-of-thought prompting elicits reasoning in large language models. Advances in Neural Information Processing Systems 35 (NeurIPS 2022).",
+   "url": "https://proceedings.neurips.cc/paper/2022/hash/9d5609613524ecf4f15af0f7b31abca4-Abstract-Conference.html",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "turpin2023": {
+   "cite": "Turpin et al., 2023",
+   "ref": "Turpin, M., Michael, J., Perez, E., & Bowman, S. R. (2023). Language models don’t always say what they think: Unfaithful explanations in chain-of-thought prompting. Advances in Neural Information Processing Systems 36 (NeurIPS 2023).",
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/ed3fea9033a80fea1376299fa7863f4a-Abstract-Conference.html",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "ouyang2022": {
+   "cite": "Ouyang et al., 2022",
+   "ref": "Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C., Mishkin, P., et al. (2022). Training language models to follow instructions with human feedback. Advances in Neural Information Processing Systems 35 (NeurIPS 2022).",
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/b1efde53be364a73914f58805a001731-Abstract-Conference.html",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "bai2022": {
+   "cite": "Bai et al., 2022",
+   "ref": "Bai, Y., Kadavath, S., Kundu, S., Askell, A., Kernion, J., Jones, A., et al. (2022). Constitutional AI: Harmlessness from AI feedback. arXiv:2212.08073.",
+   "url": "https://doi.org/10.48550/arXiv.2212.08073",
+   "kind": "preprint",
+   "note": "",
+   "kindLabel": "Preprint, not peer-reviewed"
+  },
+  "rafailov2023": {
+   "cite": "Rafailov et al., 2023",
+   "ref": "Rafailov, R., Sharma, A., Mitchell, E., Manning, C. D., Ermon, S., & Finn, C. (2023). Direct preference optimization: Your language model is secretly a reward model. Advances in Neural Information Processing Systems 36 (NeurIPS 2023).",
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "sharma2024": {
+   "cite": "Sharma et al., 2024",
+   "ref": "Sharma, M., Tong, M., Korbak, T., Duvenaud, D., Askell, A., Bowman, S. R., et al. (2024). Towards understanding sycophancy in language models. International Conference on Learning Representations (ICLR 2024).",
+   "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/0105f7972202c1d4fb817da9f21a9663-Abstract-Conference.html",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "skalse2022": {
+   "cite": "Skalse et al., 2022",
+   "ref": "Skalse, J., Howe, N., Krasheninnikov, D., & Krueger, D. (2022). Defining and characterizing reward gaming [arXiv title: \"…reward hacking\"]. Advances in Neural Information Processing Systems 35 (NeurIPS 2022).",
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/3d719fee332caa23d5038b8a90e81796-Abstract-Conference.html",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "holtzman2020": {
+   "cite": "Holtzman et al., 2020",
+   "ref": "Holtzman, A., Buys, J., Du, L., Forbes, M., & Choi, Y. (2020). The curious case of neural text degeneration. International Conference on Learning Representations (ICLR 2020).",
+   "url": "https://openreview.net/pdf/fe5e0a4c8461032e7d2c289a34236bb349b1b38a.pdf",
+   "kind": "peer",
+   "note": "Links to the ICLR 2020 camera-ready PDF on OpenReview.",
+   "kindLabel": ""
+  },
+  "he2025": {
+   "cite": "He & Thinking Machines Lab, 2025",
+   "ref": "He, H., & Thinking Machines Lab (2025, September 10). Defeating nondeterminism in LLM inference. Thinking Machines Lab: Connectionism.",
+   "url": "https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/",
+   "kind": "blog",
+   "note": "",
+   "kindLabel": "Engineering blog post, not peer-reviewed"
+  },
+  "peeperkorn2024": {
+   "cite": "Peeperkorn et al., 2024",
+   "ref": "Peeperkorn, M., Kouwenhoven, T., Brown, D., & Jordanous, A. (2024). Is temperature the creativity parameter of large language models? Proceedings of the 15th International Conference on Computational Creativity (ICCC 2024).",
+   "url": "https://computationalcreativity.net/iccc24/papers/ICCC24_paper_70.pdf",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "dettmers2023": {
+   "cite": "Dettmers & Zettlemoyer, 2023",
+   "ref": "Dettmers, T., & Zettlemoyer, L. (2023). The case for 4-bit precision: k-bit inference scaling laws. Proceedings of the 40th International Conference on Machine Learning (ICML 2023), PMLR 202, 7750–7774.",
+   "url": "https://proceedings.mlr.press/v202/dettmers23a.html",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "fedus2022": {
+   "cite": "Fedus et al., 2022",
+   "ref": "Fedus, W., Zoph, B., & Shazeer, N. (2022). Switch Transformers: Scaling to trillion parameter models with simple and efficient sparsity. Journal of Machine Learning Research, 23(120), 1–39.",
+   "url": "https://jmlr.org/papers/v23/21-0998.html",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "osi2024": {
+   "cite": "Open Source Initiative, 2024",
+   "ref": "Open Source Initiative (2024). The Open Source AI Definition, version 1.0.",
+   "url": "https://opensource.org/ai/open-source-ai-definition",
+   "kind": "standard",
+   "note": "",
+   "kindLabel": "Published definition"
+  },
+  "cheng2024": {
+   "cite": "Cheng et al., 2024",
+   "ref": "Cheng, J., Marone, M., Weller, O., Lawrie, D., Khashabi, D., & Van Durme, B. (2024). Dated data: Tracing knowledge cutoffs in large language models. Conference on Language Modeling (COLM 2024).",
+   "url": "https://doi.org/10.48550/arXiv.2403.12958",
+   "kind": "peer",
+   "note": "Linked to the authors’ arXiv version of the COLM paper.",
+   "kindLabel": ""
+  },
+  "sainz2023": {
+   "cite": "Sainz et al., 2023",
+   "ref": "Sainz, O., Campos, J., García-Ferrero, I., Etxaniz, J., Lopez de Lacalle, O., & Agirre, E. (2023). NLP evaluation in trouble: On the need to measure LLM data contamination for each benchmark. Findings of EMNLP 2023, 10776–10787.",
+   "url": "https://doi.org/10.18653/v1/2023.findings-emnlp.722",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "ji2023": {
+   "cite": "Ji et al., 2023",
+   "ref": "Ji, Z., Lee, N., Frieske, R., Yu, T., Su, D., Xu, Y., Ishii, E., Bang, Y. J., Madotto, A., & Fung, P. (2023). Survey of hallucination in natural language generation. ACM Computing Surveys, 55(12), Article 248.",
+   "url": "https://doi.org/10.1145/3571730",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "bernecker2017": {
+   "cite": "Bernecker, 2017",
+   "ref": "Bernecker, S. (2017). A causal theory of mnemonic confabulation. Frontiers in Psychology, 8, 1207.",
+   "url": "https://doi.org/10.3389/fpsyg.2017.01207",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "marblestone2016": {
+   "cite": "Marblestone et al., 2016",
+   "ref": "Marblestone, A. H., Wayne, G., & Kording, K. P. (2016). Toward an integration of deep learning and neuroscience. Frontiers in Computational Neuroscience, 10, 94.",
+   "url": "https://doi.org/10.3389/fncom.2016.00094",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "rumelhart1986": {
+   "cite": "Rumelhart et al., 1986",
+   "ref": "Rumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986). Learning representations by back-propagating errors. Nature, 323(6088), 533–536.",
+   "url": "https://doi.org/10.1038/323533a0",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "bridle1990": {
+   "cite": "Bridle, 1990",
+   "ref": "Bridle, J. S. (1990). Probabilistic interpretation of feedforward classification network outputs, with relationships to statistical pattern recognition. In F. Fogelman-Soulié & J. Hérault (Eds.), Neurocomputing. Springer.",
+   "url": "https://doi.org/10.1007/978-3-642-76153-9_28",
+   "kind": "peer",
+   "note": "",
+   "kindLabel": ""
+  },
+  "goodfellow2016": {
+   "cite": "Goodfellow et al., 2016",
+   "ref": "Goodfellow, I., Bengio, Y., & Courville, A. (2016). Deep Learning. MIT Press.",
+   "url": "https://www.deeplearningbook.org/",
+   "kind": "book",
+   "note": "",
+   "kindLabel": "Book"
+  },
+  "ollama": {
+   "cite": "Ollama",
+   "ref": "Ollama (project website).",
+   "url": "https://ollama.com/",
+   "kind": "web",
+   "note": "",
+   "kindLabel": "Project website"
+  }
+ }
+}
+</script>
+<script>
+(function () {
+  'use strict';
+  var D = JSON.parse(document.getElementById('glossary-data').textContent);
+  var E = D.entries, S = D.stages, P = D.pages, SRC = D.sources;
+  var byId = {}; E.forEach(function (e) { byId[e.id] = e; });
+  var stageById = {}; S.forEach(function (s) { stageById[s.id] = s; });
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var state = { stage: null, q: '', view: 'az' };
+  var list = document.getElementById('g-list'), count = document.getElementById('g-count-text'),
+      clearBtn = document.getElementById('g-clear-filter'), empty = document.getElementById('g-empty'),
+      az = document.getElementById('az-jump'), search = document.getElementById('g-search'),
+      fbar = document.getElementById('filter-bar'), fstate = document.getElementById('fb-state'), pipe = document.getElementById('pipe');
+
+  function el(tag, attrs) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === 'text') n.textContent = attrs[k];
+      else if (k === 'cls') n.className = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    });
+    for (var i = 2; i < arguments.length; i++) { var c = arguments[i]; if (c == null) continue; n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); }
+    return n;
+  }
+  function termLink(id) { var t = byId[id]; return el('a', { href: '#t-' + id, 'data-term': id, text: t ? t.term : id }); }
+  function sortKey(e) { return e.term.toLowerCase().replace(/^[^a-z0-9]+/, ''); }
+  function shortName(id) { var t = byId[id]; return t ? t.term.replace(/ \(.*\)$/, '') : id; }
+
+  // text with {key;key} citation markers -> nodes; collects keys used
+  function cited(text, keys) {
+    var frag = document.createDocumentFragment(), last = 0, re = /\{([a-z0-9;]+)\}/g, m;
+    while ((m = re.exec(text))) {
+      frag.appendChild(document.createTextNode(text.slice(last, m.index).replace(/\s$/, '') + ' '));
+      var span = el('span', { cls: 'cite' }, '(');
+      m[1].split(';').forEach(function (k, i) {
+        var s = SRC[k]; if (keys.indexOf(k) < 0) keys.push(k);
+        if (i) span.appendChild(document.createTextNode('; '));
+        span.appendChild(el('a', { href: s.url, rel: 'noopener', text: s.cite }));
+      });
+      span.appendChild(document.createTextNode(')'));
+      frag.appendChild(span); last = re.lastIndex;
+    }
+    frag.appendChild(document.createTextNode(text.slice(last)));
+    return frag;
+  }
+  function sourcesBlock(keys) {
+    if (!keys.length) return null;
+    var ol = el('ol');
+    keys.forEach(function (k) {
+      var s = SRC[k];
+      ol.appendChild(el('li', null, s.ref + ' ', el('a', { href: s.url, rel: 'noopener', text: s.url.replace(/^https?:\/\//, '') }),
+        s.kindLabel ? el('span', { cls: 'tag', text: s.kindLabel }) : null, s.note ? el('span', { cls: 'note', text: s.note }) : null));
+    });
+    return el('div', { cls: 'g-sources' }, el('h5', { text: 'Sources' }), ol);
+  }
+  function seeLine(e) {
+    if (!e.see || !e.see.length) return null;
+    var p = el('p', { cls: 'g-see' }, el('b', { text: 'Developed in: ' }));
+    e.see.forEach(function (s, i) {
+      var pg = P[s[0]]; if (i) p.appendChild(document.createTextNode('; '));
+      p.appendChild(el('a', { href: pg.href, text: pg.title }));
+      p.appendChild(document.createTextNode(' § ' + pg.sections[s[1]]));
+    });
+    return p;
+  }
+  function entryNode(e) {
+    var art = el('article', { cls: 'g-entry' + (e.stub ? ' stub' : ''), id: 't-' + e.id });
+    art.appendChild(el('div', { cls: 'g-head' }, el('h4', { tabindex: '-1', text: e.term }), el('span', { cls: 'g-stage', text: stageById[e.stage].label })));
+    if (e.aka && e.aka.length) art.appendChild(el('p', { cls: 'g-aka', text: 'Also: ' + e.aka.join(', ') }));
+    if (e.stub) { art.appendChild(el('p', { cls: 'g-short' }, e.short + ' See ', termLink(e.stub), '.')); return art; }
+    art.appendChild(el('p', { cls: 'g-short', text: e.short }));
+    var keys = [];
+    if (e.hear) art.appendChild(el('p', { cls: 'g-hear' }, el('span', { cls: 'g-hear-label' }, 'You’ll also hear', el('span', { cls: 'tag', text: 'Demo' })), cited(e.hear, keys)));
+    if (e.long && e.long.length) {
+      var body = el('div', { cls: 'dig-deeper-body' });
+      e.long.forEach(function (t) { body.appendChild(el('p', null, cited(t, keys))); });
+      var sl = seeLine(e); if (sl) body.appendChild(sl);
+      var sb = sourcesBlock(keys); if (sb) body.appendChild(sb);
+      art.appendChild(el('details', { cls: 'dig-deeper g-more' },
+        el('summary', null, el('span', { cls: 'dig-deeper-label', text: 'More' }), el('span', { cls: 'dig-deeper-title', text: 'More about ' + shortName(e.id) + (keys.length ? ' · ' + keys.length + ' source' + (keys.length > 1 ? 's' : '') : '') }), el('span', { cls: 'dig-deeper-arrow', 'aria-hidden': 'true', text: '›' })),
+        body));
+    } else {
+      var sl2 = seeLine(e); if (sl2) art.appendChild(sl2);
+      var sb2 = sourcesBlock(keys); if (sb2) art.appendChild(sb2);
+    }
+    if (e.confused) {
+      var c = el('p', { cls: 'g-conf' }, el('b', { text: 'Often confused with: ' }));
+      e.confused.forEach(function (x, i) {
+        if (i) c.appendChild(document.createTextNode(' · '));
+        c.appendChild(el('a', { href: '#' + x.pair, 'data-pair': x.pair, text: (byId[x['with']] ? shortName(x['with']) : x['with']) + ' →' }));
+      });
+      art.appendChild(c);
+    }
+    if (e.rel && e.rel.length) {
+      var r = el('p', { cls: 'g-rel' }, el('b', { text: 'Related: ' }));
+      e.rel.forEach(function (id, i) { if (i) r.appendChild(document.createTextNode(' · ')); r.appendChild(termLink(id)); });
+      art.appendChild(r);
+    }
+    return art;
+  }
+  var nodes = {}; E.forEach(function (e) { nodes[e.id] = entryNode(e); });
+
+  function matches(e) {
+    if (state.stage && e.stage !== state.stage) return false;
+    if (!state.q) return true;
+    var q = state.q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^A-Za-z0-9])' + q, 'i').test([e.term].concat(e.aka || [], [e.short]).join(' '));
+  }
+  var announceTimer;
+  function render(announce) {
+    list.textContent = ''; az.textContent = '';
+    list.classList.toggle('by-stage', state.view === 'stage');
+    var shown = E.filter(matches);
+    if (state.view === 'stage') {
+      az.hidden = true;
+      S.forEach(function (s) {
+        var items = shown.filter(function (e) { return e.stage === s.id; });
+        if (!items.length) return;
+        items.sort(function (a, b) { return sortKey(a) < sortKey(b) ? -1 : 1; });
+        var g = el('section', { cls: 'g-group', 'aria-label': s.label },
+          el('h3', null, s.label, el('small', { text: { build: 'Building a model', use: 'Using a model', across: 'Across the pipeline' }[s.lane] })));
+        items.forEach(function (e) { g.appendChild(nodes[e.id]); });
+        list.appendChild(g);
+      });
+    } else {
+      az.hidden = shown.length < 8;
+      var letters = {};
+      shown.slice().sort(function (a, b) { return sortKey(a) < sortKey(b) ? -1 : 1; }).forEach(function (e) {
+        var L = sortKey(e).charAt(0).toUpperCase(); (letters[L] = letters[L] || []).push(e);
+      });
+      'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(function (L) {
+        az.appendChild(el('li', null, letters[L] ? el('a', { href: '#az-' + L, text: L }) : el('span', { text: L, 'aria-hidden': 'true' })));
+        if (!letters[L]) return;
+        var g = el('section', { cls: 'g-group', id: 'az-' + L, 'aria-label': 'Letter ' + L }, el('h3', { text: L }));
+        letters[L].forEach(function (e) { g.appendChild(nodes[e.id]); });
+        list.appendChild(g);
+      });
+    }
+    var total = E.filter(function (e) { return !e.stub; }).length;
+    var shownN = shown.filter(function (e) { return !e.stub; }).length;
+    var msg = shownN === total ? 'Showing all ' + total + ' terms' :
+      'Showing ' + shownN + ' of ' + total + ' terms' + (state.stage ? ' in ' + stageById[state.stage].label : '') + (state.q ? ' matching “' + state.q + '”' : '');
+    clearTimeout(announceTimer);
+    if (announce) announceTimer = setTimeout(function () { count.textContent = msg; }, 250); else count.textContent = msg;
+    clearBtn.hidden = !(state.stage || state.q);
+    empty.hidden = shown.length > 0;
+    document.querySelectorAll('.stage-btn').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.stage === state.stage)); });
+    document.querySelectorAll('[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === state.view)); });
+    fstate.textContent = '';
+    if (state.stage) fstate.appendChild(el('b', { text: stageById[state.stage].label })); else fstate.appendChild(document.createTextNode('All stages'));
+  }
+  function clearAll() { state.stage = null; state.q = ''; search.value = ''; }
+
+  // stage filter bar
+  fbar.addEventListener('click', function () {
+    var open = fbar.getAttribute('aria-expanded') !== 'true';
+    fbar.setAttribute('aria-expanded', String(open)); pipe.hidden = !open;
+  });
+  document.querySelectorAll('.stage-btn').forEach(function (b) {
+    var n = E.filter(function (e) { return e.stage === b.dataset.stage; }).length;
+    b.appendChild(el('span', { cls: 'n', text: String(n) }));
+    b.setAttribute('aria-label', b.textContent.replace(/\d+$/, '').trim() + ', ' + n + ' terms');
+    b.addEventListener('click', function () { state.stage = state.stage === b.dataset.stage ? null : b.dataset.stage; render(true); });
+  });
+  document.querySelectorAll('[data-view]').forEach(function (b) { b.addEventListener('click', function () { state.view = b.dataset.view; render(true); }); });
+  var t; search.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { state.q = search.value.trim(); render(true); }, 120); });
+  clearBtn.addEventListener('click', function () { clearAll(); render(true); search.focus(); });
+  document.getElementById('g-clear').addEventListener('click', function () { clearAll(); render(true); search.focus(); });
+
+  // tabs (WAI-ARIA)
+  var tabs = [].slice.call(document.querySelectorAll('.g-tabs [role="tab"]'));
+  function showTab(name, focusTab) {
+    tabs.forEach(function (tb) {
+      var on = tb.dataset.tab === name;
+      tb.setAttribute('aria-selected', String(on)); tb.tabIndex = on ? 0 : -1;
+      document.getElementById(tb.getAttribute('aria-controls')).hidden = !on;
+      if (on && focusTab) tb.focus();
+    });
+  }
+  tabs.forEach(function (tb, i) {
+    tb.addEventListener('click', function () { showTab(tb.dataset.tab); if (history.replaceState) history.replaceState(null, '', '#' + tb.dataset.tab); });
+    tb.addEventListener('keydown', function (ev) {
+      var j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[ev.key];
+      if (j === undefined) return; ev.preventDefault();
+      j = (j + tabs.length) % tabs.length; showTab(tabs[j].dataset.tab, true);
+      if (history.replaceState) history.replaceState(null, '', '#' + tabs[j].dataset.tab);
+    });
+  });
+
+  function flash(node) { node.classList.add('flash'); setTimeout(function () { node.classList.remove('flash'); }, 1600); }
+  function goTo(id, openMore) {
+    var e = byId[id]; if (!e) return;
+    showTab('glossary');
+    if (!matches(e)) { clearAll(); render(false); }
+    var art = nodes[id];
+    if (openMore) { var d = art.querySelector('details'); if (d) d.open = true; }
+    art.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+    art.querySelector('h4').focus({ preventScroll: true }); flash(art);
+    if (history.replaceState) history.replaceState(null, '', '#t-' + id);
+  }
+  function goToPair(pid) {
+    showTab('confused');
+    var card = document.getElementById(pid); if (!card) return;
+    card.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+    card.querySelector('h3').focus({ preventScroll: true }); flash(card);
+    if (history.replaceState) history.replaceState(null, '', '#' + pid);
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[data-term], a[data-pair]');
+    if (!a) return; ev.preventDefault();
+    if (a.dataset.term) goTo(a.dataset.term, false); else goToPair(a.dataset.pair);
+  });
+
+  // easily confused
+  var pairs = document.getElementById('pairs');
+  function side(s) {
+    return el('div', { cls: 'pair-side' }, el('strong', null, byId[s.id] ? termLink(s.id) : s.id.charAt(0).toUpperCase() + s.id.slice(1)), s.text);
+  }
+  function cap(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
+  D.pairs.forEach(function (p) {
+    pairs.appendChild(el('li', { cls: 'pair', id: p.id },
+      el('h3', { tabindex: '-1' }, cap(shortName(p.a.id)), el('span', { cls: 'vs', text: 'vs.' }), cap(shortName(p.b.id))),
+      el('div', { cls: 'pair-sides' }, side(p.a), side(p.b)),
+      el('p', { cls: 'pair-diff' }, el('b', { text: 'The difference that matters: ' }), p.diff)));
+  });
+
+  // test yourself
+  var deckSel = document.getElementById('fc-deck'), fcMeta = document.getElementById('fc-meta'), fcAsk = document.getElementById('fc-ask'),
+      fcPrompt = document.getElementById('fc-prompt'), fcAnswer = document.getElementById('fc-answer'),
+      fcReveal = document.getElementById('fc-reveal'), fcStatus = document.getElementById('fc-status');
+  var fc = { order: [], i: 0, shown: false, dir: 'def' };
+  var gS = el('optgroup', { label: 'By stage' }); S.forEach(function (s) { gS.appendChild(el('option', { value: 's:' + s.id, text: s.label })); });
+  var gP = el('optgroup', { label: 'By explainer' }); Object.keys(P).forEach(function (k) { gP.appendChild(el('option', { value: 'p:' + k, text: P[k].title })); });
+  deckSel.appendChild(gS); deckSel.appendChild(gP);
+  function buildDeck(announce) {
+    var v = deckSel.value;
+    fc.order = E.filter(function (e) {
+      if (e.stub) return false; if (v === 'all') return true;
+      if (v.indexOf('s:') === 0) return e.stage === v.slice(2);
+      return (e.see || []).some(function (s) { return s[0] === v.slice(2); });
+    }).map(function (e) { return e.id; });
+    fc.i = 0; fc.shown = false; drawCard(announce);
+  }
+  function drawCard(announce) {
+    var e = byId[fc.order[fc.i]]; if (!e) return;
+    fcMeta.textContent = '';
+    fcMeta.appendChild(el('span', { text: 'Card ' + (fc.i + 1) + ' of ' + fc.order.length }));
+    fcMeta.appendChild(el('span', { text: stageById[e.stage].label }));
+    var defFirst = fc.dir === 'def';
+    fcAsk.textContent = defFirst ? 'Which term is this?' : 'What does this term mean?';
+    fcPrompt.className = 'fc-prompt' + (defFirst ? '' : ' is-term');
+    fcPrompt.textContent = defFirst ? e.cue : e.term;
+    fcAnswer.className = 'fc-answer' + (defFirst ? ' is-term' : '');
+    fcAnswer.textContent = defFirst ? e.term : e.short;
+    fcAnswer.appendChild(el('br'));
+    fcAnswer.appendChild(el('a', { href: '#t-' + e.id, 'data-term': e.id, text: 'Open the full entry' }));
+    fcAnswer.hidden = !fc.shown;
+    fcReveal.textContent = fc.shown ? 'Hide answer' : 'Show answer';
+    fcReveal.setAttribute('aria-expanded', String(fc.shown));
+    if (announce) fcStatus.textContent = 'Card ' + (fc.i + 1) + ' of ' + fc.order.length + '. ' + (defFirst ? 'Definition shown; recall the term.' : e.term);
+  }
+  fcReveal.addEventListener('click', function () { fc.shown = !fc.shown; drawCard(false); if (fc.shown) fcStatus.textContent = 'Answer: ' + fcAnswer.firstChild.textContent; });
+  document.getElementById('fc-next').addEventListener('click', function () { fc.i = (fc.i + 1) % fc.order.length; fc.shown = false; drawCard(true); });
+  document.getElementById('fc-prev').addEventListener('click', function () { fc.i = (fc.i - 1 + fc.order.length) % fc.order.length; fc.shown = false; drawCard(true); });
+  document.getElementById('fc-shuffle').addEventListener('click', function () {
+    for (var i = fc.order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = fc.order[i]; fc.order[i] = fc.order[j]; fc.order[j] = x; }
+    fc.i = 0; fc.shown = false; drawCard(true); fcStatus.textContent = 'Deck shuffled. ' + fcStatus.textContent;
+  });
+  deckSel.addEventListener('change', function () { buildDeck(true); });
+  document.querySelectorAll('[data-dir]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      fc.dir = b.dataset.dir; fc.shown = false;
+      document.querySelectorAll('[data-dir]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      drawCard(true);
+    });
+  });
+
+  // initial state from the address: #glossary, #confused, #practice, #practice=<deck>, #t-<id>, #pair-<id>
+  render(false); buildDeck(false);
+  var h = decodeURIComponent(location.hash.slice(1));
+  if (/^t-/.test(h)) setTimeout(function () { goTo(h.slice(2), true); }, 50);
+  else if (/^pair-/.test(h)) setTimeout(function () { goToPair(h); }, 50);
+  else if (/^practice/.test(h)) {
+    var deck = h.split('=')[1];
+    if (deck) {
+      var opt = [].slice.call(deckSel.options).filter(function (o) { return o.value === 'p:' + deck || o.value === 's:' + deck || o.text.toLowerCase().replace(/[^a-z]+/g, '-') === deck.toLowerCase(); })[0];
+      if (opt) { deckSel.value = opt.value; buildDeck(false); }
+    }
+    showTab('practice');
+  } else if (h === 'confused') showTab('confused');
+  else showTab('glossary');
+})();
+</script>
+<script data-goatcounter="https://alff.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

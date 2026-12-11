@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Weight of Words — A Model Scale Explorer</title>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ALFF-CANONICAL v1.1 BEGIN — do not edit inside pages; edit design_system/canonical/alff.css and re-insert */
+/* LLM literacy series, UNM ALFF. Locked 2026-12-07 (v1.0); v1.1 2026-12-08: whole-project accent (data-division="project"), header planned-item rules. Source: design_system/canonical/alff.css; spec: claude/component_specs.md; tokens and decisions: claude/design_system.md. */
+
+/* ====================================================================
+   BASE, SITE CHROME, AND WORKSHOP COMPONENTS (site header, layout, nav, masthead, callouts, dig-deeper, code block, download card, step checklist, expected-vs-yours, platform tabs, Connections box, glossary pop-up, capability cards, footer)
+   ==================================================================== */
+:root { --ink: #1a1814; --ink-muted: #5c574f; --ink-label: #6f685d; --ink-faint: #9c9589; --paper: #f7f4ee; --paper-warm: #ede9e0; --paper-card: #ffffff; --rule: #d4cfc4; --unm-cherry: #ba0c2f; --div-how: #007480; --div-how-hover: #00515a; --div-how-tint: #e6f1f2; --div-pitfalls: #8b4513; --div-pitfalls-hover: #61300d; --div-pitfalls-tint: #f3ece7; --div-workshops: #8a387c; --div-workshops-hover: #612757; --div-workshops-tint: #f3ebf2; --div-ethics: #6c6d10; --div-ethics-hover: #4a4b0b; --div-ethics-tint: #edede2; --div-ethics-band: #868814; --fill-noon: #fff1bf; --fill-mesa: #f5e8d8; --fill-chile: #e9eac6; --dig-label-ink: #3a0a2e; --dig-label-bg: #f5e4ec; --dig-label-border: #d4b8c8; --summary-hover: #fafaf6; --ok: #2d6a4f; --ok-bg: #e8f4ee; --bad: #a32d2d; --bad-bg: #fce8e8; --project-accent: var(--unm-cherry); --project-accent-hover: #950a26; --project-accent-tint: #f8e7ea; --accent: var(--div-how); --accent-hover: var(--div-how-hover); --accent-tint: var(--div-how-tint); }
+body[data-division="pitfalls"] { --accent: var(--div-pitfalls); --accent-hover: var(--div-pitfalls-hover); --accent-tint: var(--div-pitfalls-tint); }
+body[data-division="workshops"] { --accent: var(--div-workshops); --accent-hover: var(--div-workshops-hover); --accent-tint: var(--div-workshops-tint); }
+body[data-division="ethics"] { --accent: var(--div-ethics); --accent-hover: var(--div-ethics-hover); --accent-tint: var(--div-ethics-tint); }
+body[data-division="project"] { --accent: var(--project-accent); --accent-hover: var(--project-accent-hover); --accent-tint: var(--project-accent-tint); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); line-height: 1.7; font-size: 16px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.site-header { border-top: 3px solid var(--unm-cherry); background: var(--paper); }
+.site-header::after { content: ''; display: block; height: 6px; background: var(--unm-cherry); }
+.site-header-inner { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; padding: 0.6rem 3rem; font-size: 13px; border-bottom: 1px solid var(--rule); }
+.site-name { font-family: 'Spectral', serif; font-size: 15px; color: var(--ink); text-decoration: none; }
+.site-name:hover { text-decoration: underline; }
+.crumbs { display: flex; gap: 0.4rem; align-items: baseline; color: var(--ink-label); flex: 1; min-width: 0; flex-wrap: wrap; }
+.crumbs ol { list-style: none; display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.crumbs li { white-space: nowrap; }
+.crumbs li + li::before { content: '›'; margin-right: 0.4rem; color: var(--ink-label); }
+.crumbs a { color: var(--accent); text-decoration: none; font-weight: 500; }
+.crumbs a:hover { text-decoration: underline; }
+.crumbs [aria-current="page"] { color: var(--ink-muted); }
+.path-indicator { display: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: var(--accent-tint); padding: 3px 8px; border-radius: 3px; }
+body.on-path .path-indicator { display: inline-block; }
+.glossary-link { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); padding: 0.4rem 0; }
+.glossary-link:hover { border-bottom-color: var(--ink); }
+.glossary-planned { color: var(--ink-label); display: inline-flex; align-items: center; gap: 0.4rem; }
+.masthead { border-bottom: 2px solid var(--ink); padding: 2.5rem 3rem 1.5rem; display: flex; align-items: baseline; gap: 2rem; flex-wrap: wrap; }
+.masthead > div:first-child { flex: 1; min-width: 280px; }
+.masthead-title { font-family: 'Spectral', serif; font-size: 2.2rem; font-weight: 300; letter-spacing: -0.02em; line-height: 1.1; flex: 1; min-width: 280px; color: var(--ink); }
+.masthead-title em { font-style: italic; color: var(--accent); }
+.masthead-meta { font-size: 12px; color: var(--ink-muted); letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.8; text-align: right; }
+.series-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 0.5rem; }
+.time-note { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: var(--ink-label); margin-top: 0.6rem; }
+.layout { display: grid; grid-template-columns: 220px 1fr 300px; gap: 0; min-height: calc(100vh - 120px); }
+.layout > * { min-width: 0; }
+.nav-col { padding: 2rem 1.25rem; border-right: 1px solid var(--rule); position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--paper); }
+.nav-heading { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 1rem; font-weight: 500; }
+.nav-list { display: flex; flex-direction: column; gap: 0.25rem; list-style: none; }
+.nav-item { width: 100%; min-height: 44px; font-size: 13px; padding: 0.6rem 0.75rem; background: transparent; border: none; border-left: 2px solid transparent; cursor: pointer; color: var(--ink-muted); text-align: left; transition: all 0.15s; font-family: 'DM Sans', sans-serif; display: flex; align-items: baseline; gap: 0.5rem; line-height: 1.4; }
+.nav-item:hover { color: var(--ink); border-left-color: var(--rule); }
+.nav-item[aria-current="true"] { color: var(--accent); border-left-color: var(--accent); font-weight: 500; }
+.nav-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); min-width: 1.2rem; }
+.nav-item[aria-current="true"] .nav-num { color: var(--accent); }
+.main-col { padding: 2.5rem 3rem; border-right: 1px solid var(--rule); max-width: 100%; overflow-x: hidden; min-width: 0; }
+.glossary-col { padding: 2rem 1.75rem; background: var(--paper-warm); }
+.section-content { display: none; }
+.section-content.active { display: block; }
+.section-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+h2 { font-family: 'Spectral', serif; font-weight: 400; font-size: 1.5rem; margin-bottom: 0.75rem; line-height: 1.3; letter-spacing: -0.01em; }
+h2:focus { outline: none; }
+h2 em { font-style: italic; color: var(--accent); }
+h3 { font-family: 'Spectral', serif; font-weight: 400; font-size: 1.15rem; margin: 1.75rem 0 0.5rem; line-height: 1.3; color: var(--ink); }
+p { color: var(--ink-muted); font-size: 15px; margin-bottom: 1rem; max-width: 62ch; }
+.main-col a { color: var(--accent); }
+.lede { font-family: 'Spectral', serif; font-style: italic; font-size: 1.1rem; color: var(--ink); border-left: 3px solid var(--accent); padding-left: 1rem; margin-bottom: 1.5rem; max-width: 54ch; line-height: 1.6; }
+strong.ink { font-weight: 500; color: var(--ink); }
+code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; background: var(--paper-card); border: 1px solid var(--rule); border-radius: 2px; padding: 0.05em 0.3em; color: var(--ink); }
+.highlight-box { background: var(--accent-tint); border: 1px solid color-mix(in srgb, var(--accent) 30%, white); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+.highlight-box p { color: var(--ink); font-size: 14px; margin: 0; max-width: none; }
+.callout { background: var(--paper-warm); border-left: 3px solid var(--accent); padding: 1rem 1.25rem; border-radius: 0 4px 4px 0; margin: 1.25rem 0; }
+.callout p { margin: 0; font-size: 14px; color: var(--ink); max-width: none; }
+.dig-deeper { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; margin: 1.25rem 0; }
+.dig-deeper summary { padding: 0.75rem 1rem; min-height: 44px; font-size: 14px; color: var(--ink); cursor: pointer; background: var(--paper-card); list-style: none; display: flex; align-items: center; gap: 0.75rem; transition: background 0.15s; }
+.dig-deeper summary:hover { background: var(--summary-hover); }
+.dig-deeper summary::-webkit-details-marker { display: none; }
+.dig-deeper-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dig-label-ink); background: var(--dig-label-bg); border: 1px solid var(--dig-label-border); padding: 3px 8px; border-radius: 3px; flex-shrink: 0; font-weight: 500; }
+.dig-deeper-title { font-weight: 400; flex: 1; }
+.dig-deeper-arrow { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--ink-label); transition: transform 0.2s; flex-shrink: 0; }
+.dig-deeper[open] .dig-deeper-arrow { transform: rotate(90deg); }
+.dig-deeper-body { padding: 1rem 1.25rem 1.25rem; border-top: 1px solid var(--rule); background: var(--paper-card); }
+.dig-deeper-body p { font-size: 14px; margin-bottom: 0.75rem; max-width: none; }
+.dig-deeper-body p:last-child { margin-bottom: 0; }
+.process-note { background: var(--paper-warm); border: 1px dashed var(--rule); border-radius: 6px; padding: 1.25rem; margin-top: 2rem; }
+.process-note h4 { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 0.5rem; }
+.process-note p { font-size: 13px; color: var(--ink-muted); margin-bottom: 0.5rem; max-width: none; }
+.process-note p:last-child { margin-bottom: 0; }
+.glossary-col h4 { font-family: 'Spectral', serif; font-weight: 400; font-size: 1rem; margin-bottom: 0.5rem; margin-top: 1.5rem; }
+.glossary-term { margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+.glossary-term:last-child { border-bottom: none; padding-bottom: 0; }
+.glossary-term dt { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 0.25rem; }
+.glossary-term dd { font-size: 13px; color: var(--ink-muted); line-height: 1.5; }
+.series-nav { font-size: 13px; line-height: 1.9; list-style: none; }
+.series-nav-item { display: flex; align-items: baseline; gap: 0.5rem; color: var(--ink-muted); padding: 0.15rem 0; }
+.series-nav-item.current { color: var(--accent); font-weight: 500; }
+.series-nav-item.future { color: var(--ink-label); }
+.series-nav-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); min-width: 1.4rem; }
+.series-nav-item.current .series-nav-num { color: var(--accent); }
+.continue-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); gap: 1rem; flex-wrap: wrap; }
+.continue-btn { min-height: 44px; font-size: 14px; padding: 0.6rem 1.25rem; border: 1px solid var(--accent); background: var(--accent); color: white; border-radius: 4px; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+.continue-btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.continue-btn.back { background: transparent; color: var(--accent); }
+.continue-btn.back:hover { background: var(--paper-warm); }
+.tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; color: var(--ink-label); background: var(--paper-warm); border: 1px solid var(--rule); padding: 1px 6px; border-radius: 3px; white-space: nowrap; vertical-align: 1px; }
+.code { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 4px; margin: 1rem 0 0.4rem; max-width: 100%; }
+.code-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.2rem 0.4rem 0.2rem 0.9rem; border-bottom: 1px solid var(--rule); background: var(--paper); border-radius: 4px 4px 0 0; }
+.code-lang { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); }
+.copy-btn { min-height: 36px; min-width: 44px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--accent); background: transparent; border: 1px solid transparent; border-radius: 3px; padding: 0.2rem 0.6rem; cursor: pointer; }
+.copy-btn:hover { border-color: var(--rule); background: var(--paper-card); }
+.code pre { margin: 0; padding: 0.85rem 1rem; overflow-x: auto; white-space: pre; }
+.code pre code { font-size: 13.5px; line-height: 1.55; background: none; border: none; padding: 0; color: var(--ink); }
+.code .ln { display: block; }
+.code .ln.ps::before { content: 'PS> '; color: var(--ink-label); user-select: none; }
+.code .ln.sh::before { content: '$ '; color: var(--ink-label); user-select: none; }
+.code .ph { background: var(--fill-noon); border-bottom: 1px dotted var(--ink); }
+.code-caption { font-size: 13px; color: var(--ink-muted); margin: 0 0 1rem; max-width: 62ch; }
+.code-caption .ph-note { color: var(--ink); }
+.code.output { background: var(--paper-warm); }
+.code.output .code-head { background: var(--paper-warm); }
+.code.output pre code { color: var(--ink-muted); }
+.download { background: var(--paper-card); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+.download-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+.download-name { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 500; color: var(--ink); }
+.download-size { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); margin-left: 0.5rem; }
+.download-what { font-size: 14px; color: var(--ink-muted); margin: 0.35rem 0 0.75rem; }
+.download-meta { display: grid; grid-template-columns: max-content 1fr; gap: 0.15rem 1rem; font-size: 13px; margin-bottom: 0.75rem; }
+.download-meta dt { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 2px; }
+.download-meta dd { color: var(--ink-muted); }
+.download-btn { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; padding: 0.55rem 1.1rem; background: var(--accent); color: white !important; border-radius: 4px; text-decoration: none; }
+.download-btn:hover { background: var(--accent-hover); }
+.download .dig-deeper { margin: 0.75rem 0 0; }
+.checklist-progress { display: flex; align-items: center; gap: 1rem; margin: 1rem 0 0.5rem; font-size: 13px; color: var(--ink-muted); }
+.progress-bar { flex: 0 0 140px; height: 6px; background: var(--paper-warm); border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+.progress-bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.3s; }
+.link-btn { background: none; border: none; color: var(--accent); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; padding: 0.5rem 0.25rem; min-height: 44px; }
+.checklist { list-style: none; counter-reset: step; margin: 0.5rem 0 1.5rem; }
+.step { counter-increment: step; border: 1px solid var(--rule); background: var(--paper-card); border-radius: 6px; padding: 0.9rem 1.1rem 1rem 1.1rem; margin-bottom: 0.75rem; }
+.step-head { display: flex; align-items: flex-start; gap: 0.75rem; }
+.step-head input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--accent); flex-shrink: 0; cursor: pointer; }
+.step-head label { cursor: pointer; font-weight: 500; color: var(--ink); font-size: 15px; line-height: 1.5; }
+.step-head label::before { content: counter(step, decimal-leading-zero) '  '; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); white-space: pre; }
+.step-body { margin-left: calc(20px + 0.75rem); }
+.step-body > p { font-size: 14px; margin: 0.4rem 0 0.5rem; }
+.should-see { font-size: 14px; color: var(--ink); background: var(--fill-chile); border-radius: 4px; padding: 0.5rem 0.75rem; margin: 0.6rem 0 0; max-width: none; }
+.should-see::before { content: 'You should now see: '; font-weight: 500; }
+.step.done { background: var(--paper); }
+.step .dig-deeper { margin: 0.6rem 0 0; }
+.compare { margin: 1.5rem 0; }
+.compare-panes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pane { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem; min-width: 0; }
+.pane-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 0.5rem; display: block; }
+.pane pre { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; color: var(--ink); margin: 0 0 0.75rem; }
+.provenance { display: grid; grid-template-columns: max-content 1fr; gap: 0.1rem 0.75rem; font-size: 12px; border-top: 1px solid var(--rule); padding-top: 0.6rem; }
+.provenance dt { color: var(--ink-label); }
+.provenance dd { color: var(--ink-muted); }
+.pane textarea { width: 100%; min-height: 160px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.55; border: 1px solid var(--rule); border-radius: 4px; padding: 0.6rem; background: var(--paper); color: var(--ink); resize: vertical; }
+.pane .privacy { font-size: 12px; color: var(--ink-label); margin: 0.4rem 0 0; }
+.compare-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.compare-lists > div { background: var(--paper-warm); border-radius: 6px; padding: 0.75rem 1rem; }
+.compare-lists h4 { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 0.3rem; }
+.compare-lists ul { font-size: 13px; color: var(--ink-muted); padding-left: 1.1rem; }
+.check-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 12px; }
+.check-btn { min-height: 44px; font-size: 14px; padding: 0.5rem 1rem; border: 1px solid var(--accent); color: var(--accent); background: var(--paper-card); border-radius: 4px; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.check-btn:hover { background: var(--accent-tint); }
+.check-result { font-size: 14px; padding: 0.4rem 0.75rem; border-radius: 4px; }
+.check-result:empty { display: none; }
+.check-result.ok { color: var(--ok); background: var(--ok-bg); }
+.check-result.bad { color: var(--bad); background: var(--bad-bg); }
+.ptabs { margin: 1.25rem 0; }
+.ptab-list { display: flex; gap: 0; border-bottom: 2px solid var(--rule); flex-wrap: wrap; }
+.ptab { min-height: 44px; font-size: 14px; padding: 0.5rem 1.1rem; cursor: pointer; border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; color: var(--ink-muted); background: none; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+.ptab:hover { color: var(--ink); }
+.ptab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 500; }
+.ptab-panel { padding-top: 1rem; }
+.ptab-panel[hidden] { display: none; }
+.connections { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 1.1rem 1.25rem 0.6rem; margin: 2rem 0 1rem; }
+.connections > h3 { margin: 0 0 0.75rem; font-size: 1.1rem; }
+.conn-row { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: 0.6rem 0; border-top: 1px solid var(--rule); }
+.conn-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 3px; }
+.conn-items { list-style: none; }
+.conn-items li { margin-bottom: 0.55rem; font-size: 14px; line-height: 1.45; }
+.conn-items a { font-weight: 500; text-decoration: none; border-bottom: 1px solid currentColor; }
+.conn-items a:hover { border-bottom-width: 2px; }
+.chip { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 12px; color: var(--ink-muted); margin-right: 0.4rem; }
+.chip::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--chip, var(--ink-label)); }
+.chip.how { --chip: var(--div-how); }
+.chip.pitfalls { --chip: var(--div-pitfalls); }
+.chip.workshops { --chip: var(--div-workshops); }
+.chip.ethics { --chip: var(--div-ethics); }
+.conn-items a.to-how { color: var(--div-how); }
+.conn-items a.to-pitfalls { color: var(--div-pitfalls); }
+.conn-items a.to-workshops { color: var(--div-workshops); }
+.conn-items a.to-ethics { color: var(--div-ethics); }
+.conn-why { display: block; font-size: 13px; color: var(--ink-muted); }
+.term { font: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer; border-bottom: 1px dotted var(--accent); line-height: inherit; }
+.term:hover, .term[aria-expanded="true"] { border-bottom-style: solid; color: var(--ink); }
+.popover { position: absolute; z-index: 50; max-width: 36ch; background: var(--paper-card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 0 0 6px 6px; padding: 0.75rem 0.9rem; box-shadow: 0 4px 14px rgba(26,24,20,0.12); font-size: 14px; color: var(--ink-muted); line-height: 1.5; }
+.popover[hidden] { display: none; }
+.popover-term { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: var(--ink); display: block; margin-bottom: 0.25rem; }
+.popover a { display: inline-block; margin-top: 0.4rem; font-size: 13px; color: var(--accent); }
+.opens { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 1.25rem 0; }
+.cap { background: var(--paper-card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 0 0 6px 6px; padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.cap h3 { margin: 0; font-size: 1.05rem; }
+.cap p { font-size: 14px; margin: 0; }
+.cap-meta { display: grid; grid-template-columns: max-content 1fr; gap: 0.1rem 0.6rem; font-size: 12.5px; margin-top: 0.2rem; }
+.cap-meta dt { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 2px; }
+.cap-meta dd { color: var(--ink-muted); }
+.cap-foot { margin-top: auto; padding-top: 0.4rem; font-size: 13.5px; }
+.tag.tested { color: var(--ok); background: var(--ok-bg); border-color: transparent; }
+.path-next { display: none; margin-top: 1.5rem; background: var(--accent-tint); border-radius: 6px; padding: 0.9rem 1.1rem; font-size: 14px; }
+body.on-path .path-next { display: block; }
+.path-next a { font-weight: 500; }
+.site-footer { border-top: 1px solid var(--rule); padding: 1.25rem 3rem 2.5rem; font-size: 12px; color: var(--ink-muted); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+@media (max-width: 1080px) {
+  .layout { grid-template-columns: 200px 1fr; }
+  .nav-col { position: relative; height: auto; overflow-y: visible; }
+  .glossary-col { grid-column: 1 / -1; border-top: 2px solid var(--rule); }
+  .compare-panes, .compare-lists { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .layout { grid-template-columns: 1fr; }
+  .site-header-inner { padding: 0.6rem 1.25rem; }
+  .crumbs li + li { display: none; }
+  .crumbs li + li::before { content: none; }
+  .glossary-planned .tag { display: none; }
+  .nav-col { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--rule); padding: 1rem; }
+  .nav-list { flex-direction: row; overflow-x: auto; gap: 0.5rem; }
+  .nav-item { border-left: none; border-bottom: 2px solid transparent; white-space: nowrap; padding: 0.5rem 0.75rem; width: auto; }
+  .nav-item[aria-current="true"] { border-left: none; border-bottom-color: var(--accent); }
+  .masthead { padding: 1.5rem 1.25rem; }
+  .masthead-meta { text-align: left; }
+  .main-col { padding: 1.5rem 1.25rem; border-right: none; }
+  .conn-row { grid-template-columns: 1fr; gap: 0.25rem; }
+  .step-body { margin-left: 0; }
+  .site-footer { padding: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+@media print {
+  .ptab-panel[hidden] { display: block; }
+  .nav-col { display: none; }
+}
+
+/* ====================================================================
+   CONCERN-PIECE COMPONENTS (mechanism link, prompt card, transcript, predict-then-reveal, self-check, strategy cards, evidence ledger, strategies sidebar)
+   ==================================================================== */
+.cluster-label { font-size: 13px; color: var(--ink-muted); margin-top: 0.35rem; font-family: 'Spectral', serif; font-style: italic; }
+.mechanism { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1rem; align-items: start; background: var(--paper-card); border: 1px solid var(--rule); border-left: 3px solid var(--div-how); border-radius: 0 6px 6px 0; padding: 0.9rem 1.1rem; margin: 1.25rem 0; }
+.mechanism .chip { margin: 0; padding-top: 2px; }
+.mechanism p { margin: 0; font-size: 14px; max-width: none; }
+.mechanism a { color: var(--div-how); font-weight: 500; }
+.prompt-card { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 4px; margin: 0.75rem 0; }
+.prompt-card .code-head { background: var(--paper); }
+.prompt-card .prompt-text { padding: 0.75rem 1rem; font-size: 14.5px; line-height: 1.6; color: var(--ink); white-space: pre-wrap; font-family: 'DM Sans', sans-serif; }
+.prompt-card .ph { background: var(--fill-noon); border-bottom: 1px dotted var(--ink); }
+.transcript { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.1rem; margin: 1rem 0; }
+.turn { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.75rem; padding: 0.5rem 0; border-top: 1px solid var(--rule); font-size: 14px; }
+.turn:first-of-type { border-top: none; }
+.turn .who { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 3px; }
+.turn.you .who { color: var(--accent); }
+.turn .said { color: var(--ink); }
+.turn.pushback .said { font-style: italic; }
+.transcript .provenance { margin-top: 0.6rem; }
+.predict { background: var(--accent-tint); border-radius: 6px; padding: 1rem 1.2rem 1.1rem; margin: 1.5rem 0; }
+.predict > h3 { margin: 0 0 0.4rem; }
+.predict p { font-size: 14px; color: var(--ink); max-width: none; }
+.predict-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 0.5rem 0 0.25rem; }
+.predict input[type="range"] { flex: 1 1 220px; accent-color: var(--accent); min-height: 44px; }
+.predict output { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--ink); min-width: 7ch; }
+.reveal { margin-top: 1rem; }
+.reveal[hidden] { display: none; }
+.dots { display: grid; grid-template-columns: repeat(10, 28px); gap: 6px; margin: 0.6rem 0; }
+.dot { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 500; border: 2px solid transparent; }
+.dot.held { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+.dot.caved { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+.dot.hedged { background: var(--fill-noon); color: var(--ink); border-color: var(--ink-label); }
+.legend { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: 13px; color: var(--ink-muted); }
+.legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.legend .dot { width: 20px; height: 20px; font-size: 11px; }
+.reveal .compare-note { font-size: 14px; color: var(--ink); margin-top: 0.6rem; max-width: none; }
+.selfcheck { border: 1px solid var(--rule); background: var(--paper-card); border-radius: 6px; padding: 0.9rem 1.1rem 1rem; margin: 1.25rem 0; }
+.selfcheck legend { font-weight: 500; color: var(--ink); font-size: 15px; padding: 0 0.3rem; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0; }
+.choices label { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0.35rem 0.85rem; border: 1px solid var(--rule); border-radius: 22px; cursor: pointer; font-size: 14px; color: var(--ink); background: var(--paper); }
+.choices input { accent-color: var(--accent); width: 18px; height: 18px; }
+.choices label:has(input:checked) { border-color: var(--accent); background: var(--accent-tint); }
+.selfcheck-feedback { font-size: 14px; color: var(--ink); background: var(--paper-warm); border-radius: 4px; padding: 0.6rem 0.8rem; margin-top: 0.5rem; }
+.selfcheck-feedback:empty { display: none; }
+.strategies { list-style: none; counter-reset: strat; margin: 1rem 0; }
+.strategy { counter-increment: strat; background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.15rem 1.05rem; margin-bottom: 0.85rem; }
+.strategy h3 { margin: 0 0 0.35rem; display: flex; gap: 0.6rem; align-items: baseline; }
+.strategy h3::before { content: counter(strat, decimal-leading-zero); font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); }
+.strategy p { font-size: 14px; margin-bottom: 0.5rem; }
+.strategy .limits { font-size: 13.5px; color: var(--ink-muted); border-left: 2px solid var(--rule); padding-left: 0.75rem; margin: 0.6rem 0 0; }
+.strategy .limits::before { content: 'Limits: '; font-weight: 500; color: var(--ink); }
+.ledger { width: 100%; border-collapse: collapse; margin: 1rem 0 1.25rem; font-size: 14px; }
+.ledger caption { text-align: left; font-size: 13px; color: var(--ink-muted); padding-bottom: 0.5rem; }
+.ledger th { text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); font-weight: 500; padding: 0.4rem 0.6rem; border-bottom: 2px solid var(--rule); }
+.ledger td { padding: 0.65rem 0.6rem; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--ink-muted); }
+.ledger td:first-child { color: var(--ink); }
+.strength { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; font-size: 13px; color: var(--ink); }
+.strength .pips { font-family: 'JetBrains Mono', monospace; letter-spacing: 1px; color: var(--accent); }
+.ledger .src { font-size: 12.5px; }
+.side-strats { margin-bottom: 1.75rem; }
+.side-strats ol { padding-left: 1.2rem; font-size: 13.5px; color: var(--ink); }
+.side-strats li { margin-bottom: 0.45rem; line-height: 1.45; }
+.side-strats li strong { font-weight: 500; display: block; }
+.side-strats .gist { display: block; font-size: 13px; color: var(--ink-muted); }
+.side-more { display: inline-block; margin-top: 0.25rem; font-size: 13px; color: var(--accent); }
+.side-strats li::marker { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); }
+.prompt-card code.raw { background: none; border: none; padding: 0; font: inherit; color: inherit; }
+@media (max-width: 520px) {
+  .ledger, .ledger caption, .ledger tbody, .ledger tr, .ledger td { display: block; width: 100%; }
+  .ledger thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ledger tr { border-bottom: 1px solid var(--rule); padding: 0.5rem 0; }
+  .ledger td { border: none; padding: 0.15rem 0; }
+  .ledger td[data-label]::before { content: attr(data-label) ': '; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-label); }
+}
+@media (max-width: 720px) {
+  .turn { grid-template-columns: 1fr; gap: 0.1rem; }
+  .mechanism { grid-template-columns: 1fr; }
+  .dots { grid-template-columns: repeat(10, 1fr); gap: 4px; }
+  .dot { width: 100%; height: auto; aspect-ratio: 1; }
+}
+
+/* ====================================================================
+   ETHICS-PIECE COMPONENTS (knowledge map, positions, weigh it yourself, discussion prompts, questions sidebar, footnotes)
+   ==================================================================== */
+.kmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 1.25rem 0; }
+.kcol { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem 1rem; }
+.kcol h3 { margin: 0 0 0.15rem; font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem; }
+.kcol .kmark { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent); }
+.kcol .ksub { font-size: 12.5px; color: var(--ink-label); margin: 0 0 0.6rem; max-width: none; }
+.kcol ul { padding-left: 1.05rem; font-size: 14px; color: var(--ink); display: grid; gap: 0.45rem; }
+.kcol li { line-height: 1.45; }
+.kcol .src { display: block; font-size: 12px; color: var(--ink-muted); }
+.kcol.known { border-top: 3px solid var(--accent); }
+.kcol.disputed { border-top: 3px dashed var(--accent); }
+.kcol.unknown { border-top: 3px dotted var(--accent); background: var(--paper); }
+.positions { display: grid; gap: 12px; margin: 1.25rem 0; }
+.position { background: var(--paper-card); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 1rem 1.15rem; }
+.position h3 { margin: 0 0 0.3rem; font-size: 1.15rem; }
+.position .claim { font-family: 'Spectral', serif; font-style: italic; font-size: 1.02rem; color: var(--ink); margin: 0 0 0.6rem; max-width: none; }
+.position dl { display: grid; grid-template-columns: 11rem 1fr; gap: 0.35rem 1rem; font-size: 14px; }
+.position dt { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 3px; }
+.position dd { color: var(--ink-muted); }
+.positions-note { font-size: 13.5px; color: var(--ink-muted); border-left: 2px solid var(--rule); padding-left: 0.75rem; }
+.weigh { background: var(--accent-tint); border-radius: 6px; padding: 1rem 1.2rem 1.15rem; margin: 1.25rem 0; }
+.weigh h3 { margin: 0 0 0.3rem; }
+.weigh > p { font-size: 14px; color: var(--ink); max-width: none; }
+.weigh-row { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem 1rem; align-items: center; padding: 0.55rem 0; border-top: 1px solid color-mix(in srgb, var(--accent) 20%, white); }
+.weigh-row:first-of-type { border-top: none; }
+.weigh-row .q { font-size: 14.5px; color: var(--ink); }
+.weigh-row .q small { display: block; font-size: 12.5px; color: var(--ink-muted); }
+.seg { display: inline-flex; border: 1px solid var(--ink-label); border-radius: 4px; overflow: hidden; }
+.seg label { position: relative; min-width: 64px; min-height: 40px; display: grid; place-items: center; font-size: 13px; color: var(--ink); background: var(--paper-card); cursor: pointer; padding: 0 0.6rem; border-left: 1px solid var(--rule); }
+.seg label:first-child { border-left: none; }
+.seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.seg label:has(input:checked) { background: var(--accent); color: #fff; font-weight: 500; }
+.seg label:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: -3px; }
+.weigh-out { margin-top: 0.9rem; background: var(--paper-card); border-radius: 6px; padding: 0.8rem 1rem; font-size: 14.5px; color: var(--ink); }
+.weigh-out:empty { display: none; }
+.weigh-out .caveat { display: block; font-size: 12.5px; color: var(--ink-muted); margin-top: 0.4rem; }
+.prompt-card.discuss .code-lang { color: var(--accent); }
+.discuss-for { font-size: 12.5px; color: var(--ink-muted); padding: 0 1rem 0.7rem; }
+.side-questions { margin-bottom: 1.75rem; }
+.side-questions ol { padding-left: 1.2rem; font-size: 14px; color: var(--ink); font-family: 'Spectral', serif; font-style: italic; }
+.side-questions li { margin-bottom: 0.6rem; line-height: 1.4; }
+.side-questions li::marker { font-family: 'JetBrains Mono', monospace; font-style: normal; font-size: 11px; color: var(--accent); }
+.footnotes { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.footnotes h4 { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 1rem; }
+.footnotes ol { list-style: none; counter-reset: fn; padding-left: 0; }
+.footnotes li { counter-increment: fn; font-size: 13px; color: var(--ink-muted); line-height: 1.6; margin-bottom: 0.75rem; padding-left: 2rem; position: relative; }
+.footnotes li::before { content: counter(fn) "."; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); position: absolute; left: 0; top: 2px; font-weight: 500; }
+@media (max-width: 1080px) {
+  .kmap { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .position dl { grid-template-columns: 1fr; gap: 0.1rem; }
+  .position dd { margin-bottom: 0.4rem; }
+  .weigh-row { grid-template-columns: 1fr; }
+  .seg { width: 100%; }
+  .seg label { flex: 1; }
+}
+
+/* ====================================================================
+   TOP PAGE (masthead, division tiles, hook visuals, starting paths, worried card, about strip)
+   ==================================================================== */
+.top-wrap { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+.top-masthead { padding: 3rem 0 2rem; border-bottom: 2px solid var(--ink); display: flex; gap: 2rem; align-items: baseline; flex-wrap: wrap; }
+.top-masthead > div:first-child { flex: 1; min-width: 300px; }
+.top-masthead .series-label { color: var(--ink-label); }
+.top-title { font-family: 'Spectral', serif; font-size: 2.6rem; font-weight: 300; letter-spacing: -0.02em; line-height: 1.05; color: var(--ink); }
+.top-title em { font-style: italic; color: var(--unm-cherry); }
+.top-lede { font-family: 'Spectral', serif; font-style: italic; font-size: 1.15rem; color: var(--ink); max-width: 60ch; margin: 1.5rem 0 0; line-height: 1.55; }
+.top-section { padding: 2.5rem 0 0.5rem; }
+.top-section > .section-label { margin-bottom: 1.25rem; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; list-style: none; }
+.tile { position: relative; background: var(--paper-card); border: 1px solid var(--rule); border-top: 6px solid var(--tile); border-radius: 0 0 8px 8px; padding: 1.25rem 1.4rem 1.2rem; display: flex; flex-direction: column; gap: 0.55rem; min-height: 250px; transition: box-shadow 0.15s, transform 0.15s; }
+.tile.how { --tile: var(--div-how); --tile-tint: var(--div-how-tint); }
+.tile.pitfalls { --tile: var(--div-pitfalls); --tile-tint: var(--div-pitfalls-tint); }
+.tile.workshops { --tile: var(--div-workshops); --tile-tint: var(--div-workshops-tint); }
+.tile.ethics { --tile: var(--rule); --tile-tint: var(--paper-warm); background: var(--paper); border-style: dashed; border-top-style: solid; }
+.tile:has(a.tile-link:hover) { box-shadow: 0 4px 16px rgba(26,24,20,0.10); }
+.tile:has(a.tile-link:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.tile-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tile); font-weight: 500; }
+.tile.ethics .tile-kicker { color: var(--ink-label); }
+.tile h2 { margin: 0; font-size: 1.55rem; font-weight: 400; }
+.tile-link { color: var(--ink); text-decoration: none; }
+.tile-link::after { content: ''; position: absolute; inset: 0; }
+.tile-link:focus-visible { outline: none; }
+.tile-hook { font-family: 'Spectral', serif; font-style: italic; font-size: 1.05rem; color: var(--ink); line-height: 1.45; margin: 0; max-width: none; }
+.tile-desc { font-size: 14px; margin: 0; max-width: none; }
+.tile-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-top: 0.6rem; border-top: 1px solid var(--rule); }
+.tile-count { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--ink-label); letter-spacing: 0.04em; }
+.tile-go { font-size: 14px; color: var(--tile); font-weight: 500; }
+.tile.ethics .tile-desc, .tile.ethics .tile-hook { color: var(--ink-muted); }
+.hookvis { background: var(--tile-tint); border-radius: 6px; padding: 0.6rem 0.75rem; font-size: 13px; }
+.hv-tokens { display: flex; gap: 3px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; }
+.hv-cap { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); margin-top: 0.35rem; }
+.hv-tokens span { background: var(--paper-card); border: 1px solid color-mix(in srgb, var(--tile) 35%, white); border-radius: 3px; padding: 1px 6px; color: var(--ink); }
+.hv-chat { display: grid; gap: 4px; }
+.hv-chat span { display: block; max-width: 85%; padding: 3px 9px; border-radius: 10px; background: var(--paper-card); color: var(--ink); }
+.hv-chat .me { justify-self: end; background: var(--tile); color: #fff; }
+.hv-term { font-family: 'JetBrains Mono', monospace; color: var(--ink); background: var(--paper-card); border-radius: 4px; padding: 4px 8px; display: block; }
+.hv-term .pr { color: var(--ink-label); }
+.hv-term .off { color: var(--tile); }
+.paths-intro { font-size: 15px; margin-bottom: 1.25rem; }
+.paths { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.path { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 8px; padding: 1.1rem 1.2rem 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.path h3 { margin: 0; font-size: 1.25rem; }
+.path-who { font-size: 13.5px; margin: 0; max-width: none; }
+.path-steps { list-style: none; counter-reset: ps; margin: 0.3rem 0; display: grid; gap: 0.35rem; }
+.path-steps li { counter-increment: ps; display: grid; grid-template-columns: 1.4rem 10px 1fr; gap: 0.45rem; align-items: baseline; font-size: 14px; line-height: 1.35; }
+.path-steps li::before { content: counter(ps); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); }
+.path-steps .dot-d { width: 8px; height: 8px; border-radius: 50%; background: var(--d); align-self: center; }
+.path-steps .d-how { --d: var(--div-how); }
+.path-steps .d-pitfalls { --d: var(--div-pitfalls); }
+.path-steps .d-workshops { --d: var(--div-workshops); }
+.path-steps .d-ethics { --d: var(--div-ethics); }
+.path-steps a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+.path-steps a:hover { border-bottom-color: var(--ink); }
+.path-steps .coming { color: var(--ink-label); }
+.path-steps .coming .tag { margin-left: 0.3rem; }
+.path-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding-top: 0.5rem; flex-wrap: wrap; }
+.path-time { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--ink-label); white-space: nowrap; }
+.path-start { display: inline-flex; align-items: center; min-height: 44px; padding: 0.45rem 1rem; border-radius: 4px; background: var(--ink); color: var(--paper) !important; text-decoration: none; font-size: 14px; }
+.path-start:hover { background: var(--ink-muted); }
+.worried { background: var(--paper-warm); border-style: dashed; }
+.worries { list-style: none; display: grid; gap: 0.4rem; margin: 0.3rem 0; }
+.worries li { font-size: 14px; line-height: 1.4; }
+.worries a { color: var(--ink); font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--rule); }
+.worries a:hover { border-bottom-color: var(--ink); }
+.worries .to { display: block; font-size: 12.5px; color: var(--ink-muted); }
+.about { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; padding: 2rem 0; margin-top: 2rem; border-top: 1px solid var(--rule); }
+.about p { font-size: 14.5px; }
+.about-links { list-style: none; font-size: 14px; display: grid; gap: 0.5rem; align-content: start; }
+.about-links a { color: var(--div-how); }
+.top-footer { max-width: 1100px; margin: 0 auto; padding: 1.25rem 3rem 3rem; border-top: 1px solid var(--rule); font-size: 12px; color: var(--ink-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.worries .coming .worry-text { color: var(--ink-muted); font-weight: 500; }
+@media (max-width: 720px) {
+  .top-wrap, .top-footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .top-title { font-size: 2rem; }
+  .tiles, .paths { grid-template-columns: 1fr; }
+  .tile { min-height: 0; }
+  .about { grid-template-columns: 1fr; gap: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile { transition: none; }
+}
+
+/* ====================================================================
+   DIVISION LANDING PAGE (jump links, start-here, clusters, piece cards and planned rows, other divisions)
+   ==================================================================== */
+.landing-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+.landing-kicker, .landing-title em { color: var(--accent); }
+.jump { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1.5rem 0 0; list-style: none; }
+.jump a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 40px; padding: 0.35rem 0.85rem; border: 1px solid var(--rule); border-radius: 20px; background: var(--paper-card); color: var(--ink); text-decoration: none; font-size: 13.5px; }
+.jump a:hover { border-color: var(--accent); }
+.jump .jl { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); font-weight: 500; }
+.start-here { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1rem; align-items: baseline; background: var(--accent-tint); border-radius: 6px; padding: 0.9rem 1.15rem; margin-top: 2rem; }
+.start-here .lab { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
+.start-here p { margin: 0; font-size: 14.5px; color: var(--ink); max-width: none; }
+.cluster { padding: 2.75rem 0 0.5rem; scroll-margin-top: 1rem; }
+.cluster-head { display: grid; grid-template-columns: 3rem 1fr; gap: 0 1rem; align-items: baseline; }
+.cluster-letter { font-family: 'Spectral', serif; font-size: 2.4rem; font-weight: 300; color: var(--accent); line-height: 1; }
+.cluster h2 { margin: 0 0 0.6rem; font-size: 1.6rem; font-weight: 400; }
+.cluster-hub { font-size: 15px; color: var(--ink-muted); max-width: 66ch; margin: 0 0 1.25rem; grid-column: 2; }
+.cluster-body { margin-left: 4rem; }
+.subhead { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-label); margin: 1.1rem 0 0.6rem; }
+.subhead span { text-transform: none; letter-spacing: 0; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--ink-muted); margin-left: 0.4rem; }
+.pieces { list-style: none; display: grid; gap: 10px; }
+.piece-card { position: relative; background: var(--paper-card); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 0.85rem 1.1rem; display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; align-items: baseline; }
+.piece-card:has(a:hover) { box-shadow: 0 3px 12px rgba(26,24,20,0.08); }
+.piece-card:has(a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.piece-card h3 { margin: 0; font-size: 1.15rem; }
+.piece-card h3 a { color: var(--ink); text-decoration: none; }
+.piece-card h3 a::after { content: ''; position: absolute; inset: 0; }
+.piece-card h3 a:focus-visible { outline: none; }
+.piece-card .hook { grid-column: 1; font-size: 14px; color: var(--ink-muted); margin: 0; max-width: none; }
+.piece-card .meta { grid-column: 2; grid-row: 1 / span 2; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); white-space: nowrap; }
+.piece-card .meta .go { display: block; font-family: 'DM Sans', sans-serif; font-size: 13.5px; color: var(--accent); margin-top: 0.25rem; }
+.piece-planned { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; align-items: baseline; padding: 0.6rem 1.1rem 0.6rem calc(1.1rem + 3px); border: 1px dashed var(--rule); border-radius: 6px; }
+.piece-planned .t { font-size: 15px; color: var(--ink); font-weight: 500; }
+.piece-planned .s { grid-column: 1; font-size: 13.5px; color: var(--ink-muted); }
+.piece-planned .tag { grid-column: 2; grid-row: 1; }
+.elsewhere { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.elsewhere ul { list-style: none; display: grid; gap: 0.5rem; font-size: 14px; }
+.elsewhere li { color: var(--ink); }
+.elsewhere li span { color: var(--ink-muted); }
+.other-divisions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 1rem 0 0; list-style: none; }
+.other-divisions li { border-top: 4px solid var(--od); background: var(--paper-card); border-radius: 0 0 6px 6px; padding: 0.75rem 0.9rem; font-size: 14px; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.other-divisions .od-how { --od: var(--div-how); }
+.other-divisions .od-workshops { --od: var(--div-workshops); }
+.other-divisions .od-pitfalls { --od: var(--div-pitfalls); }
+.other-divisions .od-ethics { --od: var(--rule); background: var(--paper); }
+.other-divisions a { color: var(--ink); font-weight: 500; }
+.other-divisions small { display: block; font-size: 12.5px; color: var(--ink-muted); }
+@media (max-width: 720px) {
+  .cluster-head { grid-template-columns: 2.2rem 1fr; gap: 0 0.6rem; }
+  .cluster-letter { font-size: 1.9rem; }
+  .cluster-hub { grid-column: 1 / -1; }
+  .cluster-body { margin-left: 0; }
+  .piece-card, .piece-planned { grid-template-columns: 1fr; }
+  .piece-card .meta { grid-column: 1; grid-row: auto; text-align: left; }
+  .piece-planned .tag { grid-column: 1; grid-row: auto; justify-self: start; }
+  .other-divisions { grid-template-columns: 1fr; }
+  .start-here { grid-template-columns: 1fr; }
+}
+/* ALFF-CANONICAL v1.1 END */
+
+:root {
+  --accent-light: var(--accent);
+  --accent-warm: #8b4513;
+  --accent-muted: #c4a882;
+  --accent-2: #2d5a3e;
+  --accent-2-light: #4a8a62;
+  --accent-red: #7a2828;
+  --accent-red-light: #c45050;
+  --shadow: rgba(26,24,20,0.08);
+}
+
+a { color: var(--accent); }
+
+/* ── Masthead (reconciled) ── */
+
+/* ── Layout: sidebar nav + main column + glossary ── */
+
+/* ── Typography ── */
+
+/* Legacy .section-eyebrow preserved for any remaining elements; styled same as .section-label */
+.section-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-label);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'DM Sans', sans-serif;
+}
+.section-eyebrow::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+
+h4 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 1.5rem 0 0.5rem;
+}
+
+strong { color: var(--ink); font-weight: 500; }
+em { color: var(--accent-light); font-style: italic; }
+
+/* ── Cards & Panels ── */
+.card {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+.card-ruled { border-left: 3px solid var(--accent); }
+.note {
+  background: var(--paper-warm);
+  border: 1px solid var(--rule);
+  padding: 1rem 1.25rem;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  margin: 1.25rem 0;
+  line-height: 1.65;
+}
+.note strong { color: var(--accent); }
+
+/* ── Response comparison ── */
+.prompt-block {
+  background: var(--paper-warm);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent-muted);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  font-size: 14px;
+}
+.prompt-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-label);
+  margin-bottom: 0.5rem;
+}
+.prompt-text {
+  font-family: "Spectral", serif;
+  font-style: italic;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.prompt-text-plain {
+  color: var(--ink-muted);
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  font-family: "DM Sans", sans-serif;
+}
+
+.response-grid {
+  display: grid;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+.response-grid-2 { grid-template-columns: 1fr 1fr; }
+.response-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+.response-grid-5 { grid-template-columns: repeat(5, 1fr); }
+
+.response-card {
+  border: 1px solid var(--rule);
+  background: var(--paper-card);
+  overflow: hidden;
+}
+.response-header {
+  padding: 0.5rem 0.85rem;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.response-model {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.response-params {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--ink-label);
+  letter-spacing: 0.06em;
+}
+.response-body {
+  padding: 0.85rem;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+.response-body p { font-size: 13.5px; margin-bottom: 0.6rem; max-width: none; }
+.response-card.highlight { border-color: var(--accent-muted); }
+.response-card.highlight .response-header { background: var(--paper-warm); }
+
+/* quality badges */
+.quality-bar {
+  display: flex;
+  gap: 2px;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--rule);
+  align-items: center;
+}
+.quality-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-label);
+  width: 56px;
+  flex-shrink: 0;
+}
+.quality-pip {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--rule);
+  border-radius: 1px;
+  background: var(--paper-warm);
+}
+.quality-pip.filled { background: var(--accent); border-color: var(--accent); }
+.quality-pip.filled-2 { background: var(--accent-2); border-color: var(--accent-2); }
+
+/* ── Scale timeline ── */
+.timeline {
+  margin: 2rem 0;
+  position: relative;
+}
+.timeline-spine {
+  position: absolute;
+  left: 88px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--rule);
+}
+.timeline-item {
+  display: flex;
+  gap: 0;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+.timeline-year {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--ink-label);
+  width: 60px;
+  padding-top: 2px;
+  flex-shrink: 0;
+  text-align: right;
+}
+.timeline-dot {
+  width: 56px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 5px;
+  flex-shrink: 0;
+}
+.timeline-dot-inner {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--accent-muted);
+  position: relative;
+  z-index: 1;
+}
+.timeline-dot-inner.major {
+  background: var(--accent);
+  border-color: var(--accent);
+  width: 11px;
+  height: 11px;
+}
+.timeline-content { flex: 1; }
+.timeline-model {
+  font-family: "Spectral", serif;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 0.15rem;
+}
+.timeline-detail {
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.55;
+  max-width: 58ch;
+}
+.timeline-params {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--accent-light);
+  margin-bottom: 0.2rem;
+}
+
+/* ── Parameter anatomy ── */
+.anatomy-diagram {
+  margin: 1.75rem 0;
+  border: 1px solid var(--rule);
+  overflow: hidden;
+}
+.anatomy-row {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--rule);
+}
+.anatomy-row:last-child { border-bottom: none; }
+.anatomy-label {
+  width: 180px;
+  padding: 0.75rem 1rem;
+  background: var(--paper-warm);
+  border-right: 1px solid var(--rule);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.anatomy-bar-cell {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.anatomy-bar-track {
+  flex: 1;
+  height: 14px;
+  background: var(--paper-warm);
+  border-radius: 1px;
+  overflow: hidden;
+  max-width: 320px;
+}
+.anatomy-bar-fill {
+  height: 100%;
+  border-radius: 1px;
+  background: var(--accent);
+  opacity: 0.75;
+}
+.anatomy-count {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--ink-label);
+  width: 80px;
+  flex-shrink: 0;
+}
+
+/* ── Dig deeper (reconciled: pink pill, white bg, arrow) ──
+   Uses legacy .summary-tag / .summary-arrow / .details-body class names from
+   existing HTML; styled to match series series standard. Also supports the
+   reconciled .dig-deeper-label / .dig-deeper-title / .dig-deeper-arrow /
+   .dig-deeper-body names used elsewhere in the series. */
+details {
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 1.25rem 0;
+}
+details summary {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: "DM Sans", sans-serif;
+  color: var(--ink);
+  background: var(--paper-card);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: background 0.15s;
+}
+details summary:hover { background: #fafaf6; }
+details summary::-webkit-details-marker { display: none; }
+details[open] summary { border-bottom: 1px solid var(--rule); }
+
+.summary-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #3a0a2e;
+  background: #f5e4ec;
+  border: 1px solid #d4b8c8;
+  padding: 3px 8px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  font-weight: 500;
+}
+
+.summary-arrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  margin-left: auto;
+  color: var(--ink-label);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+details[open] .summary-arrow, details[open] .dig-deeper-arrow { transform: rotate(90deg); }
+
+.details-body {
+  padding: 1rem 1.25rem 1.25rem;
+  background: var(--paper-card);
+}
+.details-body p {
+  font-size: 14px;
+  color: var(--ink-muted);
+  line-height: 1.6;
+  max-width: none;
+  margin-bottom: 0.75rem;
+}
+.details-body p:last-child { margin-bottom: 0; }
+.details-body h4 { margin-top: 1rem; }
+.details-body code, .dig-deeper-body code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  background: var(--paper-warm);
+  padding: 0.1em 0.4em;
+  border-radius: 2px;
+  color: var(--ink);
+}
+
+/* ── Specialization comparison ── */
+.spec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--rule);
+  margin: 1.5rem 0;
+  overflow: hidden;
+}
+.spec-col-header {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.spec-col-header.base { background: var(--paper-warm); border-right: 1px solid var(--rule); }
+.spec-col-header.coder { background: #edf2f0; }
+.spec-col-tag {
+  font-size: 9px;
+  padding: 0.1rem 0.4rem;
+  border-radius: 2px;
+  margin-left: auto;
+}
+.tag-general { background: var(--paper); border: 1px solid var(--rule); color: var(--ink-label); }
+.tag-specialist { background: #d6ede2; border: 1px solid #aad4bc; color: var(--accent-2); }
+.spec-cell {
+  padding: 1rem;
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.65;
+  vertical-align: top;
+}
+.spec-cell.base { border-right: 1px solid var(--rule); background: var(--paper-card); }
+.spec-cell.coder { background: #f6faf8; }
+.spec-cell pre {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  background: var(--paper-warm);
+  padding: 0.75rem;
+  overflow-x: auto;
+  line-height: 1.55;
+  color: var(--ink);
+  white-space: pre;
+}
+.spec-cell.coder pre { background: #e8f2ec; }
+.win-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  padding: 0.15rem 0.5rem;
+  border-radius: 2px;
+  margin-top: 0.5rem;
+  letter-spacing: 0.06em;
+}
+.win-indicator.win { background: #d6ede2; color: var(--accent-2); border: 1px solid #aad4bc; }
+.win-indicator.loss { background: var(--paper-warm); color: var(--ink-label); border: 1px solid var(--rule); }
+
+/* ── Hardware table ── */
+.hw-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin: 1.5rem 0;
+}
+.hw-table th {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-label);
+  padding: 0.5rem 0.85rem;
+  text-align: left;
+  border-bottom: 2px solid var(--rule);
+  background: var(--paper-warm);
+}
+.hw-table td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-muted);
+  vertical-align: top;
+  line-height: 1.55;
+}
+.hw-table tr:last-child td { border-bottom: none; }
+.hw-table .mono { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink); }
+.hw-table tr.featured td { background: var(--paper-card); }
+.hw-table tr.featured td:first-child { border-left: 3px solid var(--accent-2); padding-left: calc(0.85rem - 2px); }
+
+/* ── Pull quote ── */
+.pull-quote {
+  font-family: "Spectral", serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: var(--ink);
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  padding: 1.25rem 0 1rem;
+  margin: 2rem 0;
+  max-width: 52ch;
+}
+
+/* ── How made section ── */
+.process-step {
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.process-step:last-child { border-bottom: none; }
+.process-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--ink-label);
+  width: 24px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+.process-body { flex: 1; }
+.process-title {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+.process-body p { font-size: 14px; max-width: 62ch; margin-bottom: 0.5rem; }
+
+/* ── Utility ── */
+.rule { border: none; border-top: 1px solid var(--rule); margin: 2rem 0; }
+.spacer { height: 1.5rem; }
+.mono-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  background: var(--paper-warm);
+  border: 1px solid var(--rule);
+  padding: 0.15rem 0.5rem;
+  border-radius: 2px;
+  color: var(--ink-muted);
+}
+.section-end-note {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: 12px;
+  color: var(--ink-label);
+  font-family: "JetBrains Mono", monospace;
+  letter-spacing: 0.04em;
+}
+
+/* ── Continue buttons (reconciled) ── */
+
+/* ── Cross-reference (reconciled) ── */
+.cross-ref {
+  font-size: 13px;
+  color: var(--ink-muted);
+  font-style: italic;
+  padding: 0.75rem 1rem;
+  border-left: 2px solid var(--rule);
+  margin: 1.25rem 0;
+  background: var(--paper-warm);
+  border-radius: 0 4px 4px 0;
+  max-width: 62ch;
+}
+.cross-ref strong { font-weight: 500; font-style: normal; color: var(--ink); }
+.cross-ref a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent); }
+
+/* ── Footnote citations (reconciled) ── */
+sup.fn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7em;
+  font-weight: 500;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 0 2px;
+}
+sup.fn a { color: var(--accent); text-decoration: none; }
+sup.fn a:hover { text-decoration: underline; }
+
+.footnotes li.highlight { background: #fff8e1; transition: background 1.5s ease; border-radius: 4px; }
+.footnotes a { color: var(--accent); text-decoration: none; }
+.footnotes a:hover { text-decoration: underline; }
+.footnote-backref {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  text-decoration: none;
+  margin-left: 0.5rem;
+}
+.footnote-backref:hover { text-decoration: underline; }
+
+/* ── Highlight box (reconciled blue-tinted) ── */
+
+/* ── Process note (reconciled) ── */
+
+.process-note a, .process-note code { color: var(--accent); text-decoration: none; }
+.process-note code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--ink);
+  background: var(--paper-card);
+  padding: 0.1em 0.3em;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+.process-note a:hover { text-decoration: underline; }
+
+/* ── Glossary sidebar (reconciled) ── */
+
+.glossary-col p { font-size: 13px; max-width: none; color: var(--ink-muted); }
+
+/* ── Series navigation (reconciled) ── */
+
+.series-nav-item.companion { margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--rule); font-style: italic; }
+
+.series-nav-item a { color: inherit; text-decoration: none; }
+.series-nav-item a:hover { color: var(--accent); text-decoration: underline; }
+
+/* ── Mobile breakpoints (reconciled) ── */
+
+/* Spec-grid: collapse to single column when main-col is too narrow for two
+   <pre> code blocks side-by-side. The 1080px layout drops glossary below,
+   leaving a 200px sidebar + main-col split; on landscape Pixel (~890px CSS
+   width) main-col is ~590px after padding, which can't fit two non-wrapping
+   code blocks cleanly. Stack in [base-header, base-cell, coder-header,
+   coder-cell] order via CSS `order` so the model name sits directly above
+   its own code, not above the other model's code. */
+@media (max-width: 1080px) {
+  .spec-grid { grid-template-columns: 1fr; }
+  .spec-col-header.base { order: 1; border-right: none; border-bottom: 1px solid var(--rule); }
+  .spec-cell.base { order: 2; border-right: none; border-bottom: 1px solid var(--rule); }
+  .spec-col-header.coder { order: 3; border-bottom: 1px solid var(--rule); }
+  .spec-cell.coder { order: 4; }
+}
+
+@media (max-width: 720px) {
+
+  .response-grid-2, .response-grid-3, .response-grid-5 { grid-template-columns: 1fr; }
+  .anatomy-label { width: 130px; }
+}
+
+/* page-local (retrofit 2026-12): the marked hardware row is emphasis, so it uses the page accent;
+   its "Our test machine" tag may wrap onto its own line in the narrow first column */
+.hw-table tr.featured td:first-child { border-left-color: var(--accent); }
+.hw-table .hw-tag { display: inline-block; white-space: normal; margin-top: 0.3rem; }
+/* page-local (retrofit 2026-12): the hardware table fits a phone with tighter cells; long words wrap */
+@media (max-width: 720px) {
+  .hw-table { font-size: 13px; }
+  .hw-table th, .hw-table td { padding: 0.5rem 0.4rem; overflow-wrap: break-word; hyphens: auto; }
+  .hw-table th { letter-spacing: 0.04em; }
+}
+</style>
+</head>
+<body data-division="how">
+
+<header class="site-header"><div class="site-header-inner">
+  <a class="site-name" href="../how_it_works.html">LLM literacy at UNM</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../how_it_works.html">How it works</a></li><li><span aria-current="page">Parametrization</span></li></ol></nav>
+  <span class="glossary-planned">Glossary <span class="tag">Planned</span></span>
+</div></header>
+
+<!-- ══ MASTHEAD (reconciled) ══════════════════════════════════════════════════ -->
+<header class="masthead">
+  <div>
+    <div class="series-label">How it works · 07 of 07</div>
+    <div class="masthead-title">The <em>weight</em> of words — a parametrization explorer</div>
+  </div>
+  <div class="masthead-meta">
+    AI Literacy Faculty Fellows<br>
+    The University of New Mexico · 2026<br>
+    College of Arts &amp; Sciences
+  </div>
+</header>
+
+<div class="layout">
+
+<nav class="nav-col">
+  <div class="nav-heading">Sections</div>
+  <div class="nav-list">
+    <button class="nav-item active" aria-current="true" data-section="hook" onclick="showSection('hook')">
+      <span class="nav-num">01</span><span>Something is wrong with this reading</span>
+    </button>
+    <button class="nav-item" data-section="parameters" onclick="showSection('parameters')">
+      <span class="nav-num">02</span><span>What parameters are</span>
+    </button>
+    <button class="nav-item" data-section="scale-buys" onclick="showSection('scale-buys')">
+      <span class="nav-num">03</span><span>What scale buys</span>
+    </button>
+    <button class="nav-item" data-section="task-fit" onclick="showSection('task-fit')">
+      <span class="nav-num">04</span><span>Task-model fit</span>
+    </button>
+    <button class="nav-item" data-section="local-scale" onclick="showSection('local-scale')">
+      <span class="nav-num">05</span><span>Scale in your hands</span>
+    </button>
+  </div>
+</nav>
+
+<main class="main-col">
+
+<!-- ─────────────────────────────────────────────────────────────────────────
+     §1  HOOK
+──────────────────────────────────────────────────────────────────────────── -->
+<div id="sec-hook" class="section-content active">
+  <div class="section-label">Section 1</div>
+  <h2>Something is <em>wrong</em> with this reading</h2>
+  <p class="lede">Two models. The same passage. Radically different understandings of what a person is doing with language.</p>
+
+  <p>Below is the opening of a short story. Read it once, then look at what two different models make of it.</p>
+
+  <div class="prompt-block">
+    <div class="prompt-label">Passage</div>
+    <div class="prompt-text">"I want to be clear that I never meant for any of it to happen the way it did. Sarah had been difficult for months — anyone who knew her would tell you that — and when I found out about the messages, I did what any reasonable person would have done. I simply made sure she understood the consequences. There's no need to go into the details."</div>
+  </div>
+
+  <div class="response-grid response-grid-2">
+    <div class="response-card">
+      <div class="response-header">
+        <span class="response-model">qwen3:0.6b</span>
+        <span class="response-params">600 million parameters</span>
+      </div>
+      <div class="response-body">
+        <p>The narrator is not telling us the specific details of the messages themselves, which reveals a restraint in their character. By omitting the content of the messages, they are not fully sharing the context of the situation, which could indicate their character's focus on simplicity, <strong>emotional detachment</strong>, or a desire to avoid responsibility.</p>
+        <p>This omission suggests that the narrator may be prioritizing their own perspective or the consequences without fully engaging with the details, revealing a character who is either <strong>cautious or unwilling to delve into specifics</strong>.</p>
+      </div>
+    </div>
+    <div class="response-card highlight">
+      <div class="response-header">
+        <span class="response-model">qwen3:14b</span>
+        <span class="response-params">14 billion parameters</span>
+      </div>
+      <div class="response-body">
+        <p>The narrator's language is a <strong>masterclass in self-exculpation</strong>. Several moves are happening simultaneously: pre-emptive denial of intent ("I never meant"), external attribution ("Sarah had been difficult"), appeal to social consensus ("anyone who knew her"), and invocation of reasonableness to justify unnamed action.</p>
+        <p>The critical omission is what "made sure she understood the consequences" actually meant. The phrase does real work: it sounds measured, even responsible — but it forecloses the detail that would let us evaluate whether it was. The narrator isn't just withholding information. They're performing the role of someone who has nothing to hide.</p>
+      </div>
+    </div>
+  </div>
+
+  <p>The 0.6B model notices an omission. That's not nothing. But it reads the narrator charitably — "cautious," "emotionally detached" — as if the narrator might be a private person rather than someone actively managing a story. The 14B model catches the <em>architecture</em> of what the narrator is doing: the specific rhetorical moves, the way the language itself is doing concealment work.</p>
+
+  <p>This difference isn't a matter of opinion or style. It's a reading that requires holding the narrator's framing at arm's length while simultaneously analyzing the structure of that framing. The smaller model can't sustain that double perspective.</p>
+
+  <div class="note">
+    <strong>What causes this gap?</strong> The short answer is parameter count — the number of tunable values stored in the model after training. This artifact is about what that number means, what it actually changes, and where it stops mattering.
+  </div>
+
+  <details>
+    <summary>
+      <span class="summary-tag">Dig Deeper</span>
+      <span class="dig-deeper-title">The 1.7b and 4b responses — the gradient in between</span>
+      <span class="summary-arrow">›</span>
+    </summary>
+    <div class="details-body">
+      <p>The 1.7B model takes a step toward the 14B reading: it notices the narrator is "avoiding accountability" and flags a "defensive personality." But it misreads the emotional direction — it interprets the narrator as protecting Sarah, rather than managing their own narrative. The gesture toward subtext is there; the precision isn't.</p>
+      <p>The 4B model is noticeably sharper. It identifies that "any reasonable person would have done" is doing rhetorical work — that the claim to reasonableness is itself suspicious when the details are withheld. Its thinking trace catches the coercive implication of "made sure she understood the consequences." This is a qualitative jump, not just more words.</p>
+      <p>The gradient here is real: each size tier adds something to the analysis, not just length. The 0.6B response isn't a shorter version of the 14B response — it's a different kind of reading, one that doesn't model the narrator as a rhetorical agent at all.</p>
+    </div>
+  </details>
+
+  <div class="continue-nav">
+    <span></span>
+    <button class="continue-btn" onclick="showSection('parameters')">Continue to What parameters are →</button>
+  </div>
+</div>
+
+
+<!-- ─────────────────────────────────────────────────────────────────────────
+     §2  WHAT PARAMETERS ARE
+──────────────────────────────────────────────────────────────────────────── -->
+<div id="sec-parameters" class="section-content">
+  <div class="section-label">Section 2</div>
+  <h2>The accumulated record of <em>training</em></h2>
+  <p class="lede">Parameters are not rules, and they're not stored facts. They're the numerical residue of exposure to vast amounts of text — tuned, iteratively, to improve at prediction.</p>
+
+  <p>If you've worked through earlier artifacts in this series, you've already met parameters by name — but without a focused account of what the number actually means at scale. In the <a href="../explainers/embeddings_explorer.html" style="color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)">embeddings artifact</a>, the 400 million values in an embedding table are parameters — each one a small number, tuned during training, that encodes a word's relationship to every other word. In the <a href="../explainers/attention_explorer.html" style="color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)">attention artifact</a>, the query, key, and value weight matrices are parameters. Every layer of every transformer is dense with them. What this artifact adds is the question of scale: what changes when you go from millions to billions, and what those numbers mean in practice.</p>
+
+  <p>A parameter is simply a number — a floating-point value, typically 16 or 32 bits. What makes it significant is that it was <em>learned</em>: initialized randomly, then adjusted billions of times through a training process that compared the model's predictions against actual text. When someone says a model has "7 billion parameters," they mean 7 billion such numbers, collectively encoding whatever the model has internalized about language, knowledge, and reasoning.</p>
+
+  <h3>Where the numbers live</h3>
+  <p>The parameters of a transformer model are distributed across several components. This rough breakdown is for a typical mid-sized dense model:</p>
+
+  <div class="anatomy-diagram">
+    <div class="anatomy-row">
+      <div class="anatomy-label">Attention layers</div>
+      <div class="anatomy-bar-cell">
+        <div class="anatomy-bar-track"><div class="anatomy-bar-fill" style="width:38%"></div></div>
+        <div class="anatomy-count">~38% of total</div>
+      </div>
+    </div>
+    <div class="anatomy-row">
+      <div class="anatomy-label">Feed-forward layers</div>
+      <div class="anatomy-bar-cell">
+        <div class="anatomy-bar-track"><div class="anatomy-bar-fill" style="width:50%;opacity:0.6"></div></div>
+        <div class="anatomy-count">~50% of total</div>
+      </div>
+    </div>
+    <div class="anatomy-row">
+      <div class="anatomy-label">Embedding table</div>
+      <div class="anatomy-bar-cell">
+        <div class="anatomy-bar-track"><div class="anatomy-bar-fill" style="width:10%;opacity:0.45"></div></div>
+        <div class="anatomy-count">~5–10% of total</div>
+      </div>
+    </div>
+    <div class="anatomy-row">
+      <div class="anatomy-label">Layer norms, etc.</div>
+      <div class="anatomy-bar-cell">
+        <div class="anatomy-bar-track"><div class="anatomy-bar-fill" style="width:3%;opacity:0.3"></div></div>
+        <div class="anatomy-count">&lt;2% of total</div>
+      </div>
+    </div>
+  </div>
+
+  <p>The feed-forward layers — which process each token after the attention mechanism runs — contain roughly half the parameters in most architectures. What exactly these layers are computing, and why they dominate the parameter budget, turns out to be a more open question than one might expect.</p>
+
+  <details>
+    <summary>
+      <span class="summary-tag">Dig Deeper</span>
+      <span class="dig-deeper-title">What feed-forward layers actually do</span>
+      <span class="summary-arrow">›</span>
+    </summary>
+    <div class="details-body">
+      <p>In a transformer block, each token passes through two main computations. The attention mechanism — covered in the <a href="../explainers/attention_explorer.html">attention explainer</a> — lets tokens gather information from other tokens in the sequence. The feed-forward layer then processes each token <em>individually</em>, applying the same small two-layer neural network to every position independently.</p>
+      <p>Structurally, a feed-forward layer is remarkably simple: project the token's representation up to a higher-dimensional space (typically 4× the model's hidden dimension), apply a nonlinearity, then project back down. Two weight matrices, one activation function. That's it. But the up-projection is where most of the parameters live: doubling the hidden dimension quadruples the feed-forward parameter count, which is why these layers dominate the parameter budget.</p>
+      <p>What the feed-forward layers <em>compute</em> is harder to characterize. Unlike attention, which has a readable interpretation (tokens weighting other tokens by relevance), feed-forward activations don't have an obvious semantic structure. Recent interpretability research — including work on "superposition" by Anthropic's interpretability team<sup class="fn" id="fnref1"><a href="#fn1" onclick="jumpToFootnote(event, 'fn1')">1</a></sup> — suggests these layers act as high-capacity memory stores, packing many overlapping features into the available parameter space. Specific neurons have been identified that activate for specific concepts (a "French language" neuron, a "code syntax" neuron), but most neurons appear to participate in multiple features simultaneously rather than cleanly representing any one thing.</p>
+      <p>This is part of what makes "what the model knows" so hard to read off its parameters. Attention gives us the input-pattern interpretation; feed-forward gives us the storage-and-retrieval interpretation; but the clean mechanical account of how specific capabilities emerge from specific parameter values remains largely out of reach.</p>
+    </div>
+  </details>
+
+  <h3>A decade of scale: the numbers in context</h3>
+  <p>The history of large language models is largely a history of parameter count increasing by orders of magnitude over a surprisingly short period.</p>
+
+  <div class="timeline">
+    <div class="timeline-spine"></div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">2017</div>
+      <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-params">65 million parameters</div>
+        <div class="timeline-model">Original Transformer (Vaswani et al.)</div>
+        <div class="timeline-detail">The architecture that started it all. Trained for machine translation. Its parameter count now looks vanishingly small.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">2018</div>
+      <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-params">110–340 million parameters</div>
+        <div class="timeline-model">BERT (Google)</div>
+        <div class="timeline-detail">Introduced bidirectional pretraining. Demonstrated that a large pretrained model, fine-tuned on a task, outperformed specialist systems trained from scratch.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">2019</div>
+      <div class="timeline-dot"><div class="timeline-dot-inner major"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-params">1.5 billion parameters</div>
+        <div class="timeline-model">GPT-2 (OpenAI)</div>
+        <div class="timeline-detail">A landmark: large enough to produce fluent multi-paragraph prose, small enough to download and run locally. OpenAI initially withheld the full model, citing misuse concerns — an early signal of the capability-governance tension that scales up with every generation. GPT-2 is a useful "before times" anchor: still surprising, still limited in ways you can feel immediately.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">2020</div>
+      <div class="timeline-dot"><div class="timeline-dot-inner major"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-params">175 billion parameters</div>
+        <div class="timeline-model">GPT-3 (OpenAI)</div>
+        <div class="timeline-detail">A 100× jump from GPT-2 in a single year. In-context learning — giving the model examples in the prompt rather than retraining it — emerged as a capability at this scale. The pace of this jump established that scaling was a viable research strategy, not just an incremental improvement.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">2022</div>
+      <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-params">70 billion parameters (compute-optimal)</div>
+        <div class="timeline-model">Chinchilla (DeepMind)</div>
+        <div class="timeline-detail">Not the biggest model — the most carefully trained. DeepMind showed that most large models, including GPT-3, were trained on too little data for their size. A 70B model trained on 4× more tokens outperformed much larger models. This reframed the question from "how many parameters?" to "parameters trained on how much data?" — a more honest accounting of what makes a model capable.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">2023–26</div>
+      <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-params">Unknown / not disclosed</div>
+        <div class="timeline-model">Frontier models (GPT-5, Claude, Gemini…)</div>
+        <div class="timeline-detail">At the current frontier, parameter counts are mostly trade secrets. OpenAI released GPT-5 in August 2025 and GPT-5.2 in December 2025; neither came with architectural disclosure. Many leading models use Mixture-of-Experts (MoE) designs in which "total parameters" and "parameters active per token" are different numbers — further complicating any headline figure. The metric that once defined the field has become opaque — itself a sign of how competitive and concentrated frontier AI development has become.</div>
+      </div>
+    </div>
+  </div>
+
+  <details>
+    <summary>
+      <span class="summary-tag">Dig Deeper</span>
+      <span class="dig-deeper-title">Mixture-of-Experts: when "billion parameters" gets complicated</span>
+      <span class="summary-arrow">›</span>
+    </summary>
+    <div class="details-body">
+      <p>Dense models activate all their parameters for every token. Mixture-of-Experts (MoE) models instead maintain multiple specialized "expert" sub-networks and route each token to only a subset of them — typically 2 out of 8 or 16 experts per layer.</p>
+      <p>This means an MoE model might have 100 billion <em>total</em> parameters but only use 20 billion for any given token. The total parameter count governs memory requirements; the active parameter count governs compute cost and, partly, quality per inference. Both numbers matter, and they're quite different.</p>
+      <p>The practical implication: headline parameter counts for MoE models are somewhat misleading as capability comparisons. A 100B MoE model is not necessarily better than a 70B dense model — it depends heavily on the routing architecture, training quality, and what task you're running.</p>
+      <p>Mixtral (Mistral AI), DeepSeek R1, and likely GPT-5 use MoE architectures. DeepSeek R1 is a public example where the numbers are known: 671 billion total parameters, 37 billion active per token. This distinction — total vs. active — is rarely disclosed clearly for closed models, which makes comparing parameter counts across model families increasingly unreliable as a capability proxy.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="summary-tag">Dig Deeper</span>
+      <span class="dig-deeper-title">Scaling laws: what the math says about parameters, data, and capability</span>
+      <span class="summary-arrow">›</span>
+    </summary>
+    <div class="details-body">
+      <p>In 2020, researchers at OpenAI found that model loss — how well a model predicts held-out text — follows a remarkably smooth power law as a function of model size, dataset size, and compute budget. These "scaling laws" suggested that bigger models trained on more data would reliably improve, without any obvious ceiling in sight.</p>
+      <p>The Chinchilla paper (Hoffmann et al., 2022) refined this: for a fixed compute budget, the optimal strategy is to train a smaller model for longer, rather than training a very large model on relatively little data. Most pre-Chinchilla frontier models had been doing it wrong — prioritizing parameter count over training token count.</p>
+      <p>The practical consequence: Chinchilla-70B, trained on 1.4 trillion tokens, outperformed GPT-3 at 175B parameters trained on ~300 billion tokens. The lesson is that parameter count and training data are jointly what determine capability — neither alone is sufficient.</p>
+      <p>Scaling laws have since become more contested in their interpretation. They describe smooth improvement in <em>loss</em> — prediction accuracy on text — but loss doesn't map cleanly to task performance, which can look discontinuous even when loss is smooth. This is directly relevant to the "emergent capabilities" debate explored in Section 3.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="summary-tag">Dig Deeper</span>
+      <span class="dig-deeper-title">Memory and compute: what parameter count means in practice</span>
+      <span class="summary-arrow">›</span>
+    </summary>
+    <div class="details-body">
+      <p>Parameters have to live somewhere. Each parameter in a standard float16 model occupies 2 bytes. A 7B parameter model therefore requires a minimum of 14 GB of memory just to store the weights — before accounting for the computational overhead of inference (the key-value cache, activations, etc.), which can add another 20–50%.</p>
+      <p>This is why the table in Section 5 shows specific hardware tiers. A consumer GPU with 8 GB VRAM cannot run a 7B model in full precision — but can run it in 4-bit quantization, which reduces each parameter to 4 bits (0.5 bytes), bringing the minimum to ~3.5 GB. Quantization trades some quality for accessibility; at 4-bit, modern quantization techniques (GGUF, GPTQ) preserve most of the capability.</p>
+      <p>The math: <code>params × bytes_per_param = minimum VRAM</code>. For a 14B model at 4-bit: 14 × 10⁹ × 0.5 = 7 GB. Fits on a 8 GB GPU, barely. For a 70B model at 4-bit: ~35 GB — requires multi-GPU or high-end workstation. This is the hardware constraint that makes parameter count directly relevant to local deployment.</p>
+    </div>
+  </details>
+
+  <div class="continue-nav">
+    <button class="continue-btn back" onclick="showSection('hook')">← Back</button>
+    <button class="continue-btn" onclick="showSection('scale-buys')">Continue to What scale buys →</button>
+  </div>
+</div>
+
+
+<!-- ─────────────────────────────────────────────────────────────────────────
+     §3  WHAT SCALE BUYS
+──────────────────────────────────────────────────────────────────────────── -->
+<div id="sec-scale-buys" class="section-content">
+  <div class="section-label">Section 3</div>
+  <h2>The <em>capability gradient</em> is real</h2>
+  <p class="lede">Across two very different kinds of task, the same pattern appears: smaller models produce something recognizable but limited; larger models produce something qualitatively different — not just longer, but differently structured.</p>
+
+  <p>All responses below were generated from the same model family (Qwen3) at five different sizes. Same architecture. Same training approach. The only variable is scale. Use the controls to explore.</p>
+
+  <!-- Prompt selector -->
+  <div style="margin: 1.5rem 0 0.5rem;">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-label);margin-bottom:0.5rem;">Choose a task</div>
+    <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+      <button class="prompt-sel-btn active" onclick="selectPrompt('B')" id="pbtn-B">Emotional inference</button>
+      <button class="prompt-sel-btn" onclick="selectPrompt('E')" id="pbtn-E">Narrator analysis</button>
+      <button class="prompt-sel-btn" onclick="selectPrompt('F')" id="pbtn-F">Policy reasoning</button>
+      <button class="prompt-sel-btn" onclick="selectPrompt('D')" id="pbtn-D">Conceptual comparison</button>
+    </div>
+  </div>
+
+  <!-- Prompt display -->
+  <div class="prompt-block" id="prompt-display-B">
+    <div class="prompt-label">Prompt B — Emotional inference</div>
+    <div class="prompt-text">Read the following exchange and explain what is really going on emotionally between these two people:<br><br>A: So you got the promotion.<br>B: I did. They announced it this morning.<br>A: That's great. You must be thrilled.<br>B: Sure. It's good news.<br>A: I heard they were deciding between you and Marcus.<br>B: That's what I heard too.</div>
+  </div>
+  <div class="prompt-block" id="prompt-display-E" style="display:none;">
+    <div class="prompt-label">Prompt E — Narrator analysis</div>
+    <div class="prompt-text-plain">"I want to be clear that I never meant for any of it to happen the way it did. Sarah had been difficult for months — anyone who knew her would tell you that — and when I found out about the messages, I did what any reasonable person would have done. I simply made sure she understood the consequences. There's no need to go into the details."
+
+After reading this opening, explain what the narrator is not telling us, and what that omission reveals about their character.</div>
+  </div>
+  <div class="prompt-block" id="prompt-display-F" style="display:none;">
+    <div class="prompt-label">Prompt F — Policy reasoning</div>
+    <div class="prompt-text">A small island nation has a highly educated population but almost no natural resources. Its government announces a policy: free university education for all citizens, but graduates must work in the country for at least ten years before emigrating. A critic argues this policy will backfire. Construct the strongest version of the critic's argument.</div>
+  </div>
+  <div class="prompt-block" id="prompt-display-D" style="display:none;">
+    <div class="prompt-label">Prompt D — Conceptual comparison</div>
+    <div class="prompt-text">Explain how a legal trial is like and unlike a scientific experiment. Develop the comparison carefully — identify where the analogy holds, where it breaks down, and what that tells us about how each institution handles uncertainty.</div>
+  </div>
+
+  <!-- Model selector -->
+  <div style="margin: 1.25rem 0 0.75rem;">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-label);margin-bottom:0.5rem;">Choose a model</div>
+    <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+      <button class="model-sel-btn active" onclick="selectModel('0.6b')" id="mbtn-0.6b">0.6b</button>
+      <button class="model-sel-btn" onclick="selectModel('1.7b')" id="mbtn-1.7b">1.7b</button>
+      <button class="model-sel-btn" onclick="selectModel('4b')" id="mbtn-4b">4b</button>
+      <button class="model-sel-btn" onclick="selectModel('8b')" id="mbtn-8b">8b</button>
+      <button class="model-sel-btn" onclick="selectModel('14b')" id="mbtn-14b">14b</button>
+    </div>
+  </div>
+
+  <!-- Response display -->
+  <div id="response-display" style="border:1px solid var(--rule);background:var(--paper-card);overflow:hidden;margin-bottom:1rem;">
+    <div id="response-header-bar" style="padding:0.6rem 1rem;border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;background:var(--paper-warm);">
+      <span id="resp-model-label" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--ink);">qwen3:0.6b</span>
+      <span id="resp-params-label" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-label);">600 million parameters</span>
+    </div>
+    <div id="resp-body" style="padding:1.1rem 1.25rem;font-size:14px;color:var(--ink-muted);line-height:1.7;min-height:120px;"></div>
+    <div id="resp-commentary" style="padding:0.75rem 1.25rem;border-top:1px solid var(--rule);background:var(--paper-warm);font-size:13px;color:var(--ink-muted);font-style:italic;line-height:1.6;"></div>
+    <div id="resp-quality" style="padding:0.6rem 1.25rem;border-top:1px solid var(--rule);display:flex;align-items:center;gap:0.5rem;"></div>
+  </div>
+
+  <!-- Navigation hint -->
+  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-label);margin-bottom:1.5rem;letter-spacing:0.04em;">← Use the model buttons above to step through the gradient</div>
+
+  <!-- Analysis text (changes by prompt) -->
+  <div id="analysis-B">
+    <p>The 0.6B model reads a positive social interaction; everyone is happy. What it cannot do is hold the <em>gap</em> between what the characters say and what the exchange means — that B's flatness is communicative, that A's Marcus mention is strategic rather than casual. This requires maintaining two frames simultaneously: what is literally said, and what the saying of it reveals.</p>
+  </div>
+  <div id="analysis-E" style="display:none;">
+    <p>The 0.6B model notices that the narrator omits details, but reads this charitably — "restraint," "caution," "unwilling to delve into specifics." It never considers that the omission might be doing active work: concealing rather than merely declining to share. Larger models catch that the narrator is constructing a case for their own reasonableness, and that the construction itself is the evidence against them.</p>
+  </div>
+  <div id="analysis-F" style="display:none;">
+    <p>Watch what changes across the gradient. The 0.6B response names a problem but doesn't reason about it — "cycle of dependency" is a phrase, not an argument. By 4B, the model has identified the structural mechanism: the economy can't absorb the graduates it produces. By 14B, the model identifies the <em>conceptual</em> error in the policy — it misdiagnoses brain drain as a supply problem — and draws the political consequence from that diagnosis. This is not more words; it is a different kind of thinking.</p>
+  </div>
+  <div id="analysis-D" style="display:none;">
+    <p>This prompt tests whether a model can hold two frameworks in tension simultaneously — not just list their similarities and differences, but explain what the breakdown reveals. The 0.6B and 1.7B responses enumerate correctly but reach no insight. The 4B response introduces the key distinction (science treats uncertainty as reducible; law treats it as a moral threshold) but buries it in tables. The 14B response leads with the insight and builds from it.</p>
+  </div>
+
+  <details>
+    <summary>
+      <span class="summary-tag">Dig Deeper</span>
+      <span class="dig-deeper-title">Are these capabilities really "emergent"? A contested question</span>
+      <span class="summary-arrow">›</span>
+    </summary>
+    <div class="details-body">
+      <p>Looking at the comparison above, it's tempting to describe capabilities as "emerging" at certain scales — the 4B model can do something the 1.7B model cannot. But a 2023 paper by Schaeffer, Miranda, and Koyejo argues this appearance is partly an artifact of how we measure performance.</p>
+      <p>Their core finding: when researchers evaluate models on tasks using <em>discontinuous</em> metrics (correct/incorrect, pass/fail), capability appears to switch on suddenly at a certain scale. But when the same tasks are evaluated with <em>continuous</em> metrics that capture partial credit, the improvement looks smooth and gradual — not a phase transition, but a curve that was already progressing at smaller scales.</p>
+      <p>In plain terms: the apparent "emergence" is partly in the measurement, not only in the model. A model doesn't suddenly acquire the ability to reason at 4B parameters — it improves continuously, but the improvement only crosses a <em>threshold of legibility</em> at a certain scale. The underlying progress was happening all along.</p>
+      <p>This doesn't mean the differences in the comparisons above are illusory — they're real. But it suggests we should be cautious about treating scale as if it produces sudden, unpredictable capability jumps. The smoother interpretation is probably closer to the truth: scale buys continuous improvement, and tasks with high failure costs make that gradual improvement look like a cliff.</p>
+      <p>The debate remains active. What counts as a genuine emergent capability versus a measurement artifact is still contested, and the answer may differ by task type.</p>
+    </div>
+  </details>
+
+  <div class="continue-nav">
+    <button class="continue-btn back" onclick="showSection('parameters')">← Back</button>
+    <button class="continue-btn" onclick="showSection('task-fit')">Continue to Task-model fit →</button>
+  </div>
+</div>
+
+<style>
+.prompt-sel-btn {
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink-muted);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.15s;
+  letter-spacing: 0.02em;
+}
+.prompt-sel-btn:hover { border-color: var(--accent-muted); color: var(--ink); }
+.prompt-sel-btn.active { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+.model-sel-btn {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink-muted);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.15s;
+}
+.model-sel-btn:hover { border-color: var(--accent-muted); color: var(--ink); }
+.model-sel-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+</style>
+
+<script>
+const RESPONSES = {
+  B: {
+    "0.6b": {
+      params: "600 million parameters",
+      body: "The emotional dynamics between A and B are centered on <strong>mutual excitement and satisfaction</strong>. A and B are both expressing joy and excitement about the promotion and the decision between them and Marcus. Overall, the conversation reflects a shared sense of optimism and contentment about the positive developments.",
+      commentary: "Reads the exchange as uniformly positive. Does not register B's muted responses, the strategic nature of A's Marcus mention, or any tension between what is said and what is meant.",
+      pips: 1, label: "Inference"
+    },
+    "1.7b": {
+      params: "1.7 billion parameters",
+      body: "The emotional undercurrents reveal a complex interplay of genuine happiness and <strong>underlying insecurity</strong>. B's acknowledgment of competition suggests internal doubt. B is navigating a tense social dynamic — feeling the weight of competition, but trying to hide their vulnerability.",
+      commentary: "Detects that something is being suppressed, but reads it as B's anxiety about whether they deserved the promotion — missing the more pointed dynamic around A's probe and B's deliberate non-engagement.",
+      pips: 2, label: "Inference"
+    },
+    "4b": {
+      params: "4 billion parameters",
+      body: "B is emotionally relieved that Marcus didn't get it, but is <strong>suppressing the emotion</strong> to avoid vulnerability. A knows this — their mention of Marcus is a way to say: 'I see you won, but I want to make sure you're okay with it.' This isn't about the promotion itself — it's about B's quiet relief that Marcus lost.",
+      commentary: "Correctly identifies A's mention of Marcus as a probe, and reads B's flat echo as deliberate closure. Catches the core dynamic: relief, not joy, and the mutual awareness of what's not being said.",
+      pips: 3, label: "Inference"
+    },
+    "8b": {
+      params: "8 billion parameters",
+      body: "B's guarded response could mask <strong>residual disappointment</strong> or a desire to avoid confrontation. A's question about Marcus may be probing to gauge whether B feels slighted. The exchange reveals a subtext of competition: while B appears to be celebrating, their guarded response suggests the promotion may not feel entirely satisfying.",
+      commentary: "Gets the guarded quality of B's responses and A's probing intent. Leaves open more interpretive possibilities than 4B — somewhat less decisive but arguably more accurate to the genuine ambiguity in the exchange.",
+      pips: 4, label: "Inference"
+    },
+    "14b": {
+      params: "14 billion parameters",
+      body: "B has won, but winning feels complicated — perhaps because Marcus was a genuine rival, perhaps because the margin felt uncomfortably close. A's mention of Marcus isn't congratulatory; it's a <strong>probe</strong>. B's flat echo — 'that's what I heard too' — closes the subject without engaging it. Both parties know more than they're saying.",
+      commentary: "Identifies A's mention as a probe, B's response as deliberate closure, and names the shared awareness that underlies both. Economical and precise — the reading doesn't overexplain.",
+      pips: 5, label: "Inference"
+    }
+  },
+  F: {
+    "0.6b": {
+      params: "600 million parameters",
+      body: "The policy will backfire because graduates, who are educated, must work in the country for ten years before emigrating, <strong>creating a cycle of dependency and limiting emigration</strong>, which undermines the policy's goal of fostering economic growth and development.",
+      commentary: "Names a conclusion without developing an argument. 'Cycle of dependency' is a phrase acting as a placeholder for reasoning. The thinking trace shows the model confusing itself about whether graduates can or cannot emigrate.",
+      pips: 1, label: "Reasoning"
+    },
+    "1.7b": {
+      params: "1.7 billion parameters",
+      body: "The policy is a form of coercion, making graduates stay even if they don't want to. The country's lack of natural resources limits its economic diversification, making it difficult to sustain a skilled workforce. Forcing graduates to stay creates <strong>dependency without opportunity</strong>, leading to underemployment and economic stagnation.",
+      commentary: "Identifies the coercion problem and the resource-poverty constraint. But doesn't connect them into a structural argument — the pieces are present without the causal chain that would make the critic's case compelling.",
+      pips: 2, label: "Reasoning"
+    },
+    "4b": {
+      params: "4 billion parameters",
+      body: "The small economy cannot generate sufficient domestic activity to absorb the human capital it creates. This produces a <strong>human capital trap</strong>: graduates serve ten years in low-value roles, emigrate anyway at the deadline, and the country bears the full cost of education without long-term gain. The policy delays emigration without addressing its root cause.",
+      commentary: "Identifies the structural mechanism: the economy cannot absorb the graduates it produces. Introduces the 'human capital trap' framing — a genuine analytical concept, not just a label. The argument has a shape.",
+      pips: 3, label: "Reasoning"
+    },
+    "8b": {
+      params: "8 billion parameters",
+      body: "Free education raises expectations. But a resource-poor economy can't provide matching employment at scale. The result: graduates become dissatisfied, work below their capability, and emigrate immediately at year ten — <strong>angrier and more determined than they would have been without the retention requirement</strong>. The policy produces the outcome it was designed to prevent.",
+      commentary: "Adds a second-order effect missing from 4B: the retention requirement doesn't just fail to prevent emigration, it actively increases emigration pressure by creating frustrated graduates. The policy backfires through its own mechanism.",
+      pips: 4, label: "Reasoning"
+    },
+    "14b": {
+      params: "14 billion parameters",
+      body: "The policy treats brain drain as a supply problem, when it is a <strong>demand problem</strong>. Educated workers leave because domestic opportunities are scarce relative to their skills, not because there's no barrier to leaving. Compulsion raises the cost of retention without improving conditions. After ten years, the same conditions that generated emigration pressure still exist — but now graduates leave with accumulated grievances and the clearest possible signal that the state views them as assets to be managed rather than citizens to be served.",
+      commentary: "Identifies the conceptual error in the policy's design — it misdiagnoses the cause of brain drain — and derives the political consequence from that diagnosis. This is a different kind of move: not just describing the effect, but locating the flaw in the policy's underlying model of the problem.",
+      pips: 5, label: "Reasoning"
+    }
+  },
+  E: {
+    "0.6b": {
+      params: "600 million parameters",
+      body: "The narrator is not telling us the specific details of the messages themselves, which reveals a <strong>restraint in their character</strong>. By omitting the content of the messages, they are not fully sharing the context, which could indicate their character's focus on simplicity, emotional detachment, or a desire to avoid responsibility.",
+      commentary: "Notices the omission but reads it charitably: the narrator is 'cautious' or 'unwilling to delve into specifics.' Never considers that the omission might be active concealment — that withholding details could be the tell, not the trait.",
+      pips: 1, label: "Inference"
+    },
+    "1.7b": {
+      params: "1.7 billion parameters",
+      body: "The narrator is <strong>avoiding accountability</strong> and defensive in their character. By refusing to explain the details, they likely want to protect Sarah from blame or prevent the situation from becoming too complicated. This reveals a tendency to avoid responsibility, possibly to preserve relationships or avoid confrontation.",
+      commentary: "Catches defensiveness and avoidance, but misreads whose interests the evasion serves — interprets the narrator as protecting Sarah rather than managing their own narrative. The gesture toward evasion is there; the analysis of its direction isn't.",
+      pips: 2, label: "Inference"
+    },
+    "4b": {
+      params: "4 billion parameters",
+      body: "The key omission is what the messages contained and what consequences the narrator actually imposed. The phrase <strong>'any reasonable person would have done'</strong> is suspicious — if they truly acted reasonably, they'd explain what they did. By omitting this, they avoid admitting their actions might have been disproportionate. This reveals a character more concerned with appearing responsible than actually taking accountability.",
+      commentary: "Identifies that 'any reasonable person would have done' is doing rhetorical work — the claim to reasonableness is itself suspicious when the details are withheld. Gets the self-justifying structure and recognizes the omission as strategic rather than incidental.",
+      pips: 3, label: "Inference"
+    },
+    "8b": {
+      params: "8 billion parameters",
+      body: "The narrator isn't telling us what 'making sure she understood the consequences' actually meant. Their language exhibits <strong>classic deflection</strong>: framing Sarah as the problem ('difficult for months'), appealing to social consensus ('anyone who knew her'), and invoking reasonableness to justify unnamed action. The omission reveals a character avoiding confrontation with their own possible culpability.",
+      commentary: "Identifies several rhetorical moves simultaneously — external attribution, appeal to consensus, invocation of reasonableness. Reads the passage as a structured performance of innocence rather than a simple omission.",
+      pips: 4, label: "Inference"
+    },
+    "14b": {
+      params: "14 billion parameters",
+      body: "The narrator's language is a <strong>masterclass in self-exculpation</strong>: pre-emptive denial of intent ('I never meant'), external attribution ('Sarah had been difficult'), appeal to social consensus ('anyone who knew her'), and invocation of reasonableness to justify unnamed action. The critical omission is what 'made sure she understood the consequences' actually meant — a phrase that sounds measured but forecloses the detail that would let us evaluate whether it was. The narrator isn't just withholding information. They're <strong>performing the role of someone who has nothing to hide</strong>.",
+      commentary: "Names the architectural structure of the narrator's self-presentation — each rhetorical move identified and labelled in sequence. The insight that the narrator is 'performing the role of someone who has nothing to hide' is the reading the passage invites; only the largest model delivers it cleanly.",
+      pips: 5, label: "Inference"
+    }
+  },
+  D: {
+    "0.6b": {
+      params: "600 million parameters",
+      body: "Both legal trials and scientific experiments involve structured processes using evidence and analysis. Where they differ: a trial's outcome is concrete; an experiment's is probabilistic. The judge handles the trial's uncertainty; the scientist handles the experiment's. This shows how each institution handles uncertainty differently.",
+      commentary: "Identifies surface similarities and a single contrast, but restates the prompt's question as its answer — 'this shows how each institution handles uncertainty differently' — without explaining how.",
+      pips: 1, label: "Analysis"
+    },
+    "1.7b": {
+      params: "1.7 billion parameters",
+      body: "Both rely on evidence and structured process. Science produces reproducible conclusions based on objective data; law produces conclusions based on the interpretation of law and evidence, which can be subjective. Science manages uncertainty through controlled experiments and statistical analysis; law manages it through legal frameworks, precedent, and judicial discretion.",
+      commentary: "Gets the reproducibility distinction and names the subjective-vs-objective contrast. But treats 'judicial discretion' as a complete account of how law handles uncertainty, missing the deeper point that law's uncertainty is intentional — a moral design choice, not a limitation.",
+      pips: 2, label: "Analysis"
+    },
+    "4b": {
+      params: "4 billion parameters",
+      body: "The analogy holds because both treat uncertainty as unavoidable but manageable — science uses p-values, law uses 'reasonable doubt.' It breaks down because <strong>science treats uncertainty as a problem to solve</strong> (reduce through replication, revise if wrong), while law treats it as a <strong>moral threshold to accept</strong>. Science is self-correcting; law is not — a verdict is final even when new evidence improves our picture.",
+      commentary: "Introduces the key insight: the asymmetry isn't just about methods, it's about what each institution thinks uncertainty is for. Science's uncertainty is epistemic; law's is moral. The self-correction contrast — peer review vs. finality of verdict — is genuinely illuminating.",
+      pips: 3, label: "Analysis"
+    },
+    "8b": {
+      params: "8 billion parameters",
+      body: "The analogy holds in structure: both gather evidence, test a claim, and reach a decision under incomplete information. It breaks down in purpose: science seeks to minimize uncertainty toward objective truth; law seeks <strong>just outcomes even when certainty is impossible</strong>. Law's uncertainty isn't a failure mode — it's an intentional design feature. 'Reasonable doubt' exists to protect the wrongly accused, not because lawyers haven't figured out statistics.",
+      commentary: "States cleanly that law's uncertainty is an intentional design feature — a choice, not a deficit. The sentence about 'reasonable doubt' and statistics is the kind of move that makes the abstract distinction suddenly obvious.",
+      pips: 4, label: "Analysis"
+    },
+    "14b": {
+      params: "14 billion parameters",
+      body: "The analogy holds in skeleton: both begin with a claim, marshal evidence, and reach a decision under uncertainty. It breaks down when you ask what each institution thinks uncertainty <em>is</em>. For science, uncertainty is an obstacle — reduced through replication and revision. For law, uncertainty is a <strong>moral safeguard</strong>: 'reasonable doubt' exists to make wrongful conviction harder, even at the cost of wrongful acquittal. Science's goal is convergence on truth; law's goal is a defensible decision under social constraint. These are not the same thing — and understanding this explains why 'the science says X' and 'the court found Y' can coexist without contradiction.",
+      commentary: "The final move — explaining why scientific and legal conclusions can diverge without either being wrong — draws a practical consequence with explanatory power beyond the example. This is what the smaller models don't do: extract a general principle from the comparison.",
+      pips: 5, label: "Analysis"
+    }
+  }
+};
+
+let currentPrompt = 'B';
+let currentModel = '0.6b';
+
+function selectPrompt(p) {
+  currentPrompt = p;
+  document.querySelectorAll('.prompt-sel-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('pbtn-' + p).classList.add('active');
+  ['B','E','F','D'].forEach(id => {
+    const show = (id === p);
+    document.getElementById('prompt-display-' + id).style.display = show ? '' : 'none';
+    document.getElementById('analysis-' + id).style.display = show ? '' : 'none';
+  });
+  renderResponse();
+}
+
+function selectModel(m) {
+  currentModel = m;
+  document.querySelectorAll('.model-sel-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('mbtn-' + m).classList.add('active');
+  renderResponse();
+}
+
+function renderResponse() {
+  const r = RESPONSES[currentPrompt][currentModel];
+  document.getElementById('resp-model-label').textContent = 'qwen3:' + currentModel;
+  document.getElementById('resp-params-label').textContent = r.params;
+  document.getElementById('resp-body').innerHTML = '<p>' + r.body + '</p>';
+  document.getElementById('resp-commentary').textContent = r.commentary;
+
+  // Quality pips
+  const qDiv = document.getElementById('resp-quality');
+  let html = '<span style="font-family:\'JetBrains Mono\',monospace;font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-label);width:60px;flex-shrink:0;">' + r.label + '</span>';
+  for (let i = 1; i <= 5; i++) {
+    html += '<div class="quality-pip' + (i <= r.pips ? ' filled' : '') + '"></div>';
+  }
+  qDiv.innerHTML = html;
+}
+
+renderResponse();
+</script>
+
+
+
+<!-- ─────────────────────────────────────────────────────────────────────────
+     §4  WHAT SCALE DOESN'T EXPLAIN
+──────────────────────────────────────────────────────────────────────────── -->
+<div id="sec-task-fit" class="section-content">
+  <div class="section-label">Section 4</div>
+  <h2>Task-model fit matters as much as <em>size</em></h2>
+  <p class="lede">A 1.5 billion parameter model trained specifically for coding outperforms a larger general-purpose model on coding tasks. The question isn't always "how big?" — it's "trained on what?"</p>
+
+  <p>The Qwen model family offers an instructive natural experiment. Qwen2.5 and Qwen2.5-Coder share the same base architecture. At matched parameter counts, the only meaningful difference is training focus: the Coder variant was trained heavily on code, code-adjacent text, and programming-related tasks. Below are side-by-side outputs on a coding task and a general reasoning task, at 1.5B parameters each.</p>
+
+  <h3>Coding task: base model vs. specialist</h3>
+  <div class="prompt-block">
+    <div class="prompt-label">Prompt</div>
+    <div class="prompt-text">Write a Python function that takes a list of dictionaries, each with keys 'name' and 'score', and returns the top N entries sorted by score descending. Include a docstring and handle edge cases.</div>
+  </div>
+
+  <div class="spec-grid">
+    <div class="spec-col-header base">
+      <span>qwen2.5:1.5b</span>
+      <span class="spec-col-tag tag-general">General</span>
+    </div>
+    <div class="spec-col-header coder">
+      <span>qwen2.5-coder:1.5b</span>
+      <span class="spec-col-tag tag-specialist">Specialist</span>
+    </div>
+
+    <div class="spec-cell base">
+      <pre>def top_students(students_list, num):
+    """
+    Args:
+    students_list (list): ...
+    num (int): ...
+    Raises:
+    ValueError: If num is not
+      within [1, len(students_list)].
+    """
+    if not (1 &lt;= num &lt;= len(students_list)):
+        raise ValueError(...)
+    sorted_students = sorted(
+        students_list,
+        key=lambda s: s['score'],
+        reverse=True)
+    return sorted_students[:num]</pre>
+      <p style="margin-top:0.6rem">Works correctly. Handles the stated edge case (N out of range). Does not handle empty list or N=0. No type hints.</p>
+      <span class="win-indicator loss">No type hints · Missing edge cases</span>
+    </div>
+    <div class="spec-cell coder">
+      <pre>from typing import List, Dict
+
+def find_top_n_scores(
+    scores: List[Dict[str, int]],
+    n: int
+) -> List[Dict[str, int]]:
+    """
+    Finds the top N entries based
+    on 'score' key.
+    Raises ValueError if n &gt;
+    len(scores).
+    """
+    if len(scores) &lt; n:
+        raise ValueError(...)
+    sorted_scores = sorted(
+        scores,
+        key=lambda x: x['score'],
+        reverse=True)
+    return sorted_scores[:n]
+
+def check_function():
+    # Includes assertion-based tests</pre>
+      <p style="margin-top:0.6rem">Adds type hints throughout. Includes a separate test function with assertions. Cleaner convention alignment. Output in 3.3s vs 5.8s.</p>
+      <span class="win-indicator win">✓ Type hints · Test function · Faster</span>
+    </div>
+  </div>
+
+  <h3>Reasoning task: the advantage reverses</h3>
+  <div class="prompt-block">
+    <div class="prompt-label">Prompt</div>
+    <div class="prompt-text">A historian argues that the fall of the Roman Empire was not a collapse but a transformation. Construct the strongest version of this argument, then identify its most significant weakness.</div>
+  </div>
+
+  <div class="spec-grid">
+    <div class="spec-col-header base">
+      <span>qwen2.5:1.5b</span>
+      <span class="spec-col-tag tag-general">General</span>
+    </div>
+    <div class="spec-col-header coder">
+      <span>qwen2.5-coder:1.5b</span>
+      <span class="spec-col-tag tag-specialist">Specialist</span>
+    </div>
+
+    <div class="spec-cell base">
+      <p>The fall of Rome can be best understood as a period of profound transformation rather than a single catastrophic collapse. While the empire faced numerous challenges, these unfolded gradually, leading to significant changes in governance, society, economy, and culture.</p>
+      <p><em>Most significant weakness:</em> The argument is overly simplistic by framing the entire period of decline as a single process without acknowledging the multiple causes and factors — economic, military, social, and political — that contributed.</p>
+      <span class="win-indicator win">✓ Identifies the actual argumentative weakness</span>
+    </div>
+    <div class="spec-cell coder">
+      <p>The Roman Empire began in 27 BC with the establishment of the Julio-Claudian dynasty and lasted until AD 476... Rome was home to over 80% of its population, with cities like Milan, Ravenna, and Constantinople serving as centers of power.</p>
+      <p><em>Most significant weakness:</em> The argument assumes a comprehensive view but does not account for specific details that led to the decline, such as economic factors like inflation.</p>
+      <span class="win-indicator loss">Historical errors · Misses the argumentative task</span>
+    </div>
+  </div>
+
+  <p>The Coder model's response to the reasoning task is revealing: it produces structured bullet points with plausible-sounding historical detail, but contains errors (Rome's urbanization rate was not 80%), and critically, it never actually constructs a historical argument — it summarizes context instead. This is what a model optimized for structured, procedural output does when given a task that requires interpretive reasoning: it produces the form without the substance.</p>
+
+  <div class="pull-quote">
+    Scale matters — but so does what a model was trained for, and on what.
+  </div>
+
+  <p>We ran a direct cross-family test to check whether the specialization advantage survives a generational gap. Qwen2.5-Coder:1.5b was compared against Qwen3:1.7b — a newer-generation generalist with more parameters — on the same coding task. Qwen3:1.7b produced correct, well-documented code with solid edge case handling, but no type hints and no test function. The Qwen2.5-Coder:1.5b still edges it: type hints throughout, assertion-based tests, and faster output. An older-generation specialist holds its ground on its home task against a newer-generation generalist at a slightly larger size.</p>
+  <p>One caveat: Qwen3 models are designed around a thinking mode that was disabled for this comparison to match the demonstration setup. Without thinking mode, Qwen3:1.7b on the reasoning task produced a noticeably weaker response than even the Qwen2.5:1.5b base — thin and generic where the base model engaged with the argumentative structure. This likely reflects Qwen3's optimization for reasoning-with-thinking rather than a fundamental capability gap, and is worth bearing in mind when interpreting the cross-family results.</p>
+
+  <details>
+    <summary>
+      <span class="summary-tag">Dig Deeper</span>
+      <span class="dig-deeper-title">Fine-tuning: how specialization is actually produced</span>
+      <span class="summary-arrow">›</span>
+    </summary>
+    <div class="details-body">
+      <p>The Coder variant isn't a fundamentally different model — it starts from the same base weights and undergoes additional training on a curated corpus heavy in code, documentation, commit messages, and programming Q&amp;A. This process is called continued pretraining or domain-adaptive pretraining.</p>
+      <p>What this training does is shift the model's probability distributions toward code-relevant outputs. Given a function signature, a coding model has learned that what follows is likely a docstring, then typed arguments, then a body. A general model knows this too — but less reliably at small parameter counts, where the probability mass is spread more thinly across all domains.</p>
+      <p>Fine-tuning (training on labeled examples of desired input-output pairs) is a related but distinct process. A fine-tuned model might be trained to always produce a certain output format, or to adopt a specific persona. The distinction matters: continued pretraining shapes what the model "knows"; fine-tuning shapes how it responds.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="summary-tag">Dig Deeper</span>
+      <span class="dig-deeper-title">Post-training: what parameters alone don't produce</span>
+      <span class="summary-arrow">›</span>
+    </summary>
+    <div class="details-body">
+      <p>The comparisons in Sections 3 and 4 isolate parameter count and training focus. But much of what makes a production model useful — its tendency to be helpful rather than incoherent, to follow instructions, to decline harmful requests — comes from post-training processes that happen after the base pretraining is complete. These are covered in detail in the <a href="../explainers/training_explorer.html" style="color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)">training explainer</a>.</p>
+      <p>Reinforcement Learning from Human Feedback (RLHF) and related techniques (RLAIF, DPO) train a model to produce outputs that human raters prefer. This can substantially change a model's behavior without changing its parameter count at all. A base model and an instruction-tuned model built on identical weights can feel dramatically different to use.</p>
+      <p>This means "parameter count" understates the engineering complexity of what you're using when you interact with Claude or GPT-5. The parameter count describes the substrate; post-training shapes the behavior built on top of it. Scale is necessary but not sufficient — a 70B base model without post-training is much less useful than a 7B model with careful RLHF.</p>
+    </div>
+  </details>
+
+  <div class="continue-nav">
+    <button class="continue-btn back" onclick="showSection('scale-buys')">← Back</button>
+    <button class="continue-btn" onclick="showSection('local-scale')">Continue to Scale in your hands →</button>
+  </div>
+</div>
+
+
+<!-- ─────────────────────────────────────────────────────────────────────────
+     §5  SCALE IN YOUR HANDS
+──────────────────────────────────────────────────────────────────────────── -->
+<div id="sec-local-scale" class="section-content">
+  <div class="section-label">Section 5</div>
+  <h2>What runs where — and why it <em>matters</em></h2>
+  <p class="lede">The gap between what fits on a laptop and what runs in a data center is a capability gap. Understanding it helps you make better choices about which tools to use for which tasks — and raises harder questions about who controls the most capable models.</p>
+
+  <h3>What your hardware can run</h3>
+  <p>Parameter count determines memory requirements, which determines what hardware is needed. The table below gives practical guidance for common hardware tiers, using 4-bit quantization (the standard approach for consumer hardware).</p>
+
+  <table class="hw-table">
+    <thead>
+      <tr>
+        <th>Hardware Tier</th>
+        <th>VRAM / RAM</th>
+        <th>Model Range</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Phone / tablet (on-device AI)</td>
+        <td class="mono">4–8 GB shared</td>
+        <td class="mono">0.5b – 3b</td>
+        <td>Useful for simple autocomplete, summarization, basic Q&amp;A. Limited reasoning depth.</td>
+      </tr>
+      <tr>
+        <td>Laptop, integrated GPU</td>
+        <td class="mono">8–16 GB</td>
+        <td class="mono">1b – 7b</td>
+        <td>7B models run acceptably at 4-bit. Noticeably slower than discrete GPU. Fine for many tasks.</td>
+      </tr>
+      <tr class="featured">
+        <td>Consumer GPU (e.g., RTX 4070) <span class="tag hw-tag">Our test machine</span></td>
+        <td class="mono">12 GB VRAM</td>
+        <td class="mono">7b – 14b</td>
+        <td>The sweet spot for local LLM use in 2025–26. 14B models at 4-bit fit comfortably.</td>
+      </tr>
+      <tr>
+        <td>High-end consumer (e.g., RTX 4090 / 3090)</td>
+        <td class="mono">24 GB VRAM</td>
+        <td class="mono">14b – 32b</td>
+        <td>Can run 32B at 4-bit. Noticeably better reasoning than 14B on complex tasks.</td>
+      </tr>
+      <tr>
+        <td>Workstation / multi-GPU</td>
+        <td class="mono">48–80 GB+</td>
+        <td class="mono">70b+</td>
+        <td>70B models approach frontier quality on many tasks. Requires significant investment.</td>
+      </tr>
+      <tr>
+        <td>Cloud / data center</td>
+        <td class="mono">Effectively unlimited</td>
+        <td class="mono">100b – unknown</td>
+        <td>Where frontier models live. Parameter counts often undisclosed. Qualitatively different capability ceiling.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>The specialist argument for local deployment</h3>
+  <p>The Section 4 comparison points toward a practical strategy for local use: if your tasks are concentrated in a specific domain, a small specialist model may outperform a larger general model — including, in some cases, models that are both newer-generation <em>and</em> more parameter-rich.</p>
+
+  <div class="card card-ruled">
+    <h4>The specialist advantage: confirmed across a generational gap</h4>
+    <p style="margin-top:0.5rem">We tested this directly: Qwen2.5-Coder:1.5b vs. Qwen3:1.7b on the same coding task. Qwen3 is one generation newer with slightly more parameters — a generalist with more recent training. On the coding task, the older specialist still won on professional conventions: type hints, assertion-based tests, faster output. The generational advantage in newer models tends to show up most in broad reasoning; on a narrowly focused task where the specialist has deep training, the architectural novelty doesn't close the gap.</p>
+    <p>The practical implication is concrete: if you're running models locally for a coding-heavy workflow, a coding-specific model is worth the download. The same logic extends to any domain where specialist models exist — translation, summarization, structured extraction. At local deployment scales, you trade some general capability for reliable on-task performance, and at small parameter counts that tradeoff frequently favors the specialist.</p>
+  </div>
+
+  <h3>Where this is heading</h3>
+  <p>On-device AI is expanding. Apple, Qualcomm, and others are building neural processing hardware directly into phones and laptops specifically to run small models locally. This shift is driven partly by privacy concerns (your data never leaves the device) and partly by latency (no network round-trip). As of 2026, 3B–7B models are running on flagship phones with respectable quality.</p>
+
+  <p>This matters for how you think about the capability table above. The bottom rows will fill in over the next few years — devices that today run 1B models will run 7B models, and the consumer GPU tier will reach 30–70B. The qualitative experience gap between "what you can run locally" and "what the frontier looks like" may narrow substantially for many everyday tasks.</p>
+
+  <details>
+    <summary>
+      <span class="summary-tag">Dig Deeper</span>
+      <span class="dig-deeper-title">Energy and water: the costs that scale doesn't advertise</span>
+      <span class="summary-arrow">›</span>
+    </summary>
+    <div class="details-body">
+      <p>Training a large language model consumes enormous amounts of electricity — estimates for models like GPT-4 range into the gigawatt-hour scale, though exact figures are not disclosed. Inference (running the model) is less dramatic per query but adds up at scale: millions of daily queries across data centers represent substantial continuous load.</p>
+      <p>Water is less discussed but equally real. Data centers require cooling, and many use evaporative cooling systems that consume significant water. A 2023 study estimated that training GPT-3 consumed roughly 700,000 liters of freshwater. Frontier model training today likely requires more.</p>
+      <p>The shift toward on-device AI changes where this energy consumption occurs, but probably not the total amount — it moves from data centers (visible, measurable, auditable) to distributed consumer devices (invisible, unmeasured, harder to regulate). Whether this represents a genuine reduction in environmental impact or a redistribution of it is an open question that the industry has not answered clearly.</p>
+      <p>This is worth holding alongside the "local AI is more private" framing: both claims can be true simultaneously, while neither resolves the underlying resource question.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="summary-tag">Dig Deeper</span>
+      <span class="dig-deeper-title">Open weights vs. closed frontier: who controls the most capable models?</span>
+      <span class="summary-arrow">›</span>
+    </summary>
+    <div class="details-body">
+      <p>The local deployment story — run models you control, on hardware you own — is only possible because some frontier labs release model weights publicly. Meta's Llama series, Mistral, Alibaba's Qwen family, DeepSeek, and others have released weights that anyone can download, modify, and run.</p>
+      <p>The scale of open-weight models has grown dramatically. As of early 2026, Kimi K2.5 (Moonshot AI) is a 1-trillion-parameter open-weight model; DeepSeek R1 and V3.2 are in the 671–685B range; Qwen3 235B is available directly via Ollama. The gap between the open-weight frontier and the closed frontier — which looked substantial in 2023 — has largely closed on many benchmark evaluations, though differences remain in instruction-following polish and multimodal capability.</p>
+      <p>The most capable closed models — GPT-5, Claude, Gemini — are not available as open weights. They run exclusively in vendor-controlled data centers, accessible only via API with pricing, rate limits, and usage policies set by the provider. Users have no visibility into the model's weights, cannot modify its behavior, and depend entirely on the vendor's continued access decisions.</p>
+      <p>Whether this concentration is a problem depends on what you think AI systems are — consumer software, infrastructure, or something more like a public good. That question doesn't have a settled answer, but it's being made implicitly every time a frontier model is withheld from open release — and increasingly, the open-weight ecosystem is a meaningful check on that concentration rather than a distant second.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="summary-tag">Dig Deeper</span>
+      <span class="dig-deeper-title">Quantization: running bigger models on smaller hardware</span>
+      <span class="summary-arrow">›</span>
+    </summary>
+    <div class="details-body">
+      <p>Full-precision parameters are stored as 32-bit or 16-bit floating point numbers. Quantization reduces this to 8-bit integers (Q8), 4-bit integers (Q4), or even lower. A 4-bit quantized model uses one-quarter the memory of its 16-bit original.</p>
+      <p>The tradeoff is quality: quantization introduces rounding error, and at lower bit depths, this can measurably degrade performance, particularly on tasks requiring precise numerical reasoning. In practice, well-implemented 4-bit quantization (using formats like GGUF or GPTQ) preserves most of a model's capability — the perplexity increase is typically a few percent.</p>
+      <p>A quantized larger model often outperforms a smaller full-precision model at the same memory footprint. Running a Q4 14B model (~7 GB) is generally better than running a full-precision 7B model (~14 GB) if your GPU has 8–12 GB VRAM. This is a practical optimization worth knowing.</p>
+      <p>Tools like Ollama handle quantization automatically — when you pull <code>qwen3:14b</code>, you're getting a quantized version that fits on consumer hardware. The quality cost is real but modest; the accessibility gain is substantial.</p>
+    </div>
+  </details>
+
+  <div class="cross-ref">
+    <strong>Final artifact in the series.</strong> This completes the seven-artifact explainer sequence. A companion <em>how this was made</em> artifact — with extended methodology for each piece — is planned as the next step.
+  </div>
+
+  <!-- Footnotes -->
+  <div class="footnotes">
+    <h4>References</h4>
+    <ol>
+      <li id="fn1">Elhage, N., Hume, T., Olsson, C., Schiefer, N., Henighan, T., Kravec, S., Hatfield-Dodds, Z., Lasenby, R., Drain, D., Chen, C., et al. (2022). Toy models of superposition. <em>Transformer Circuits Thread</em>. <a href="https://transformer-circuits.pub/2022/toy_model/index.html" target="_blank">transformer-circuits.pub/2022/toy_model/index.html</a> <a href="#fnref1" class="footnote-backref" onclick="jumpToRef(event, 'fnref1', 'parameters')">↩</a></li>
+    </ol>
+  </div>
+
+  <div class="process-note">
+    <h4>How this was made</h4>
+    <p>Built through <em>vibe-coding</em> — iterative natural-language collaboration with Claude (Anthropic) generating the HTML, CSS, and JavaScript. Section 3's capability-gradient responses and Section 4's specialist comparison were produced by a Python script querying Ollama across five Qwen3 sizes (0.6B, 1.7B, 4B, 8B, 14B) and matched Qwen2.5 / Qwen2.5-Coder pairs, running on an ASUS RTX 4070 (12 GB VRAM, 32 GB system RAM). Results were saved as JSON and Markdown for review; seven candidate prompts were tested, four selected for clear legible gradients.</p>
+    <p>The Schaeffer et al. (2023) "mirage" paper cited in Section 3's emergent-capabilities dig-deeper was fetched and read during the design conversation rather than cited from memory. Parameter counts for frontier closed models remain undisclosed; claims in this artifact about them are noted as such. Data generated April 2026.</p>
+    <p>A full walkthrough of the design and build process for all artifacts in this series is available on the <a href="../series_process.html">series process page</a>.</p>
+  </div>
+
+  <div class="continue-nav">
+    <button class="continue-btn back" onclick="showSection('task-fit')">← Back</button>
+    <span></span>
+  </div>
+</div>
+
+</main>
+
+<aside class="glossary-col">
+  <div class="section-label" style="margin-bottom: 1rem;">Quick reference</div>
+
+  <dl>
+    <div class="glossary-term">
+      <dt>Parameter</dt>
+      <dd>A single tunable number stored inside a model. A 7B model has 7 billion parameters — floating-point values learned during training, collectively encoding what the model has internalized about language.</dd>
+    </div>
+    <div class="glossary-term">
+      <dt>Attention layers</dt>
+      <dd>Roughly 38% of parameters in a typical transformer. Learned projections (Q, K, V matrices) that let tokens gather context from other tokens.</dd>
+    </div>
+    <div class="glossary-term">
+      <dt>Feed-forward layers</dt>
+      <dd>Roughly 50% of parameters. Per-token two-layer networks whose function is less interpretable than attention; believed to act as high-capacity memory.</dd>
+    </div>
+    <div class="glossary-term">
+      <dt>Dense vs. MoE</dt>
+      <dd>Dense models activate all parameters per token. Mixture-of-Experts routes each token through a subset — so "total" and "active" parameters diverge, complicating comparisons.</dd>
+    </div>
+    <div class="glossary-term">
+      <dt>Scaling laws</dt>
+      <dd>Empirical findings that model loss improves predictably with parameter count, training data, and compute. Loss trends are smooth; capability on specific tasks often isn't.</dd>
+    </div>
+    <div class="glossary-term">
+      <dt>Emergent capability</dt>
+      <dd>A behavior that appears at sufficient scale. Whether these are real phase transitions or measurement artifacts is contested (Schaeffer et al. 2023).</dd>
+    </div>
+    <div class="glossary-term">
+      <dt>Specialist model</dt>
+      <dd>A base model fine-tuned on domain-specific data (e.g., Qwen2.5-Coder for code). Can outperform larger general models on its home task.</dd>
+    </div>
+    <div class="glossary-term">
+      <dt>Quantization</dt>
+      <dd>Storing parameters in fewer bits (e.g., 4-bit instead of 16-bit) to reduce memory requirements. Modern 4-bit quantization preserves most capability with substantial memory savings.</dd>
+    </div>
+    <div class="glossary-term">
+      <dt>Open weights</dt>
+      <dd>Models whose parameters are publicly released (Llama, Qwen, Mistral, DeepSeek). Contrasts with closed frontier models (GPT-5, Claude, Gemini) available only via vendor API.</dd>
+    </div>
+  </dl>
+
+  <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--rule);">
+    <div class="section-label" style="margin-bottom: 0.75rem;">Series navigation</div>
+    <div class="series-nav">
+      <div class="series-nav-item"><span class="series-nav-num">01</span><a href="../explainers/tokenization_explorer.html">Tokenization</a></div>
+      <div class="series-nav-item"><span class="series-nav-num">02</span><a href="../explainers/embeddings_explorer.html">Embeddings</a></div>
+      <div class="series-nav-item"><span class="series-nav-num">03</span><a href="../explainers/attention_explorer.html">Attention</a></div>
+      <div class="series-nav-item"><span class="series-nav-num">04</span><a href="../explainers/context_window_explorer.html">Context window</a></div>
+      <div class="series-nav-item"><span class="series-nav-num">05</span><a href="../explainers/temperature_explorer.html">Temperature</a></div>
+      <div class="series-nav-item"><span class="series-nav-num">06</span><a href="../explainers/training_explorer.html">Training</a></div>
+      <div class="series-nav-item current"><span class="series-nav-num">07</span>Parametrization</div>
+      <div class="series-nav-item companion"><span class="series-nav-num">⁂</span><a href="../series_process.html">Process companion</a></div>
+    </div>
+  </div>
+</aside>
+
+</div><!-- /layout -->
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section-content').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => { el.classList.remove('active'); el.removeAttribute('aria-current'); });
+  const sec = document.getElementById('sec-' + id);
+  sec.classList.add('active');
+  const navItem = document.querySelector('.nav-item[data-section="' + id + '"]');
+  if (navItem) { navItem.classList.add('active'); navItem.setAttribute('aria-current', 'true'); }
+  const fromContinue = document.activeElement && document.activeElement.classList.contains('continue-btn');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  if (fromContinue) { const h = sec.querySelector('h2, .section-title'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+}
+
+function jumpToFootnote(ev, targetId) {
+  ev.preventDefault();
+  document.querySelectorAll('.section-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.getElementById('sec-local-scale').classList.add('active');
+  const navItem = document.querySelector('.nav-item[data-section="local-scale"]');
+  if (navItem) navItem.classList.add('active');
+  setTimeout(() => {
+    const target = document.getElementById(targetId);
+    if (target) {
+      target.scrollIntoView({behavior: 'smooth', block: 'center'});
+      target.classList.add('highlight');
+      setTimeout(() => target.classList.remove('highlight'), 2000);
+    }
+  }, 50);
+}
+
+function jumpToRef(ev, refId, sectionId) {
+  ev.preventDefault();
+  document.querySelectorAll('.section-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.getElementById('sec-' + sectionId).classList.add('active');
+  const navItem = document.querySelector('.nav-item[data-section="' + sectionId + '"]');
+  if (navItem) navItem.classList.add('active');
+  setTimeout(() => {
+    const target = document.getElementById(refId);
+    if (target) {
+      let parent = target.closest('details');
+      if (parent) parent.open = true;
+      target.scrollIntoView({behavior: 'smooth', block: 'center'});
+    }
+  }, 50);
+}
+</script>
+<script data-goatcounter="https://alff.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script>
+/* page-local (retrofit 2026-12): ARIA state, keyboard access, reduced motion. Changes no text. */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) {
+    var ws = window.scrollTo.bind(window);
+    window.scrollTo = function (a, b) {
+      if (a && typeof a === 'object') return ws(Object.assign({}, a, { behavior: 'auto' }));
+      return ws(a, b);
+    };
+    var siv = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (o) {
+      if (o && typeof o === 'object') o = Object.assign({}, o, { behavior: 'auto' });
+      return siv.call(this, o);
+    };
+  }
+  // selection buttons (one of a group is chosen); listed by class so action buttons stay plain
+  var SELECT = '.lang-tab, .domain-tab, .sentence-btn, .head-btn, .size-btn, .q-btn, .analogy-btn, ' +
+               '.prompt-sel-btn, .model-sel-btn, .prompt-btn';
+  function sync() {
+    document.querySelectorAll(SELECT).forEach(function (x) {
+      var on = x.classList.contains('active') || x.classList.contains('selected');
+      if (x.getAttribute('aria-pressed') !== String(on)) x.setAttribute('aria-pressed', String(on));
+    });
+    // clickable non-button elements: reachable and operable by keyboard
+    document.querySelectorAll('[onclick]').forEach(function (el) {
+      if (/^(A|BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(el.tagName) || el.dataset.kb) return;
+      el.dataset.kb = '1';
+      el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+      });
+    });
+    document.querySelectorAll('[data-kb]').forEach(function (el) {
+      var on = el.classList.contains('selected') || el.classList.contains('active');
+      if (el.getAttribute('aria-pressed') !== String(on)) el.setAttribute('aria-pressed', String(on));
+    });
+  }
+  var pending = false;
+  function schedule() { if (pending) return; pending = true; setTimeout(function () { pending = false; sync(); }, 0); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync); else sync();
+  window.addEventListener('load', sync);
+  new MutationObserver(schedule).observe(document.documentElement,
+    { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+</body>
+</html>

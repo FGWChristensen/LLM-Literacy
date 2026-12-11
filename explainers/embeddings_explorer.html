@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Words Become — An Embedding Explorer</title>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ALFF-CANONICAL v1.1 BEGIN — do not edit inside pages; edit design_system/canonical/alff.css and re-insert */
+/* LLM literacy series, UNM ALFF. Locked 2026-12-07 (v1.0); v1.1 2026-12-08: whole-project accent (data-division="project"), header planned-item rules. Source: design_system/canonical/alff.css; spec: claude/component_specs.md; tokens and decisions: claude/design_system.md. */
+
+/* ====================================================================
+   BASE, SITE CHROME, AND WORKSHOP COMPONENTS (site header, layout, nav, masthead, callouts, dig-deeper, code block, download card, step checklist, expected-vs-yours, platform tabs, Connections box, glossary pop-up, capability cards, footer)
+   ==================================================================== */
+:root { --ink: #1a1814; --ink-muted: #5c574f; --ink-label: #6f685d; --ink-faint: #9c9589; --paper: #f7f4ee; --paper-warm: #ede9e0; --paper-card: #ffffff; --rule: #d4cfc4; --unm-cherry: #ba0c2f; --div-how: #007480; --div-how-hover: #00515a; --div-how-tint: #e6f1f2; --div-pitfalls: #8b4513; --div-pitfalls-hover: #61300d; --div-pitfalls-tint: #f3ece7; --div-workshops: #8a387c; --div-workshops-hover: #612757; --div-workshops-tint: #f3ebf2; --div-ethics: #6c6d10; --div-ethics-hover: #4a4b0b; --div-ethics-tint: #edede2; --div-ethics-band: #868814; --fill-noon: #fff1bf; --fill-mesa: #f5e8d8; --fill-chile: #e9eac6; --dig-label-ink: #3a0a2e; --dig-label-bg: #f5e4ec; --dig-label-border: #d4b8c8; --summary-hover: #fafaf6; --ok: #2d6a4f; --ok-bg: #e8f4ee; --bad: #a32d2d; --bad-bg: #fce8e8; --project-accent: var(--unm-cherry); --project-accent-hover: #950a26; --project-accent-tint: #f8e7ea; --accent: var(--div-how); --accent-hover: var(--div-how-hover); --accent-tint: var(--div-how-tint); }
+body[data-division="pitfalls"] { --accent: var(--div-pitfalls); --accent-hover: var(--div-pitfalls-hover); --accent-tint: var(--div-pitfalls-tint); }
+body[data-division="workshops"] { --accent: var(--div-workshops); --accent-hover: var(--div-workshops-hover); --accent-tint: var(--div-workshops-tint); }
+body[data-division="ethics"] { --accent: var(--div-ethics); --accent-hover: var(--div-ethics-hover); --accent-tint: var(--div-ethics-tint); }
+body[data-division="project"] { --accent: var(--project-accent); --accent-hover: var(--project-accent-hover); --accent-tint: var(--project-accent-tint); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); line-height: 1.7; font-size: 16px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.site-header { border-top: 3px solid var(--unm-cherry); background: var(--paper); }
+.site-header::after { content: ''; display: block; height: 6px; background: var(--unm-cherry); }
+.site-header-inner { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; padding: 0.6rem 3rem; font-size: 13px; border-bottom: 1px solid var(--rule); }
+.site-name { font-family: 'Spectral', serif; font-size: 15px; color: var(--ink); text-decoration: none; }
+.site-name:hover { text-decoration: underline; }
+.crumbs { display: flex; gap: 0.4rem; align-items: baseline; color: var(--ink-label); flex: 1; min-width: 0; flex-wrap: wrap; }
+.crumbs ol { list-style: none; display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.crumbs li { white-space: nowrap; }
+.crumbs li + li::before { content: '›'; margin-right: 0.4rem; color: var(--ink-label); }
+.crumbs a { color: var(--accent); text-decoration: none; font-weight: 500; }
+.crumbs a:hover { text-decoration: underline; }
+.crumbs [aria-current="page"] { color: var(--ink-muted); }
+.path-indicator { display: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: var(--accent-tint); padding: 3px 8px; border-radius: 3px; }
+body.on-path .path-indicator { display: inline-block; }
+.glossary-link { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); padding: 0.4rem 0; }
+.glossary-link:hover { border-bottom-color: var(--ink); }
+.glossary-planned { color: var(--ink-label); display: inline-flex; align-items: center; gap: 0.4rem; }
+.masthead { border-bottom: 2px solid var(--ink); padding: 2.5rem 3rem 1.5rem; display: flex; align-items: baseline; gap: 2rem; flex-wrap: wrap; }
+.masthead > div:first-child { flex: 1; min-width: 280px; }
+.masthead-title { font-family: 'Spectral', serif; font-size: 2.2rem; font-weight: 300; letter-spacing: -0.02em; line-height: 1.1; flex: 1; min-width: 280px; color: var(--ink); }
+.masthead-title em { font-style: italic; color: var(--accent); }
+.masthead-meta { font-size: 12px; color: var(--ink-muted); letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.8; text-align: right; }
+.series-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 0.5rem; }
+.time-note { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: var(--ink-label); margin-top: 0.6rem; }
+.layout { display: grid; grid-template-columns: 220px 1fr 300px; gap: 0; min-height: calc(100vh - 120px); }
+.layout > * { min-width: 0; }
+.nav-col { padding: 2rem 1.25rem; border-right: 1px solid var(--rule); position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--paper); }
+.nav-heading { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 1rem; font-weight: 500; }
+.nav-list { display: flex; flex-direction: column; gap: 0.25rem; list-style: none; }
+.nav-item { width: 100%; min-height: 44px; font-size: 13px; padding: 0.6rem 0.75rem; background: transparent; border: none; border-left: 2px solid transparent; cursor: pointer; color: var(--ink-muted); text-align: left; transition: all 0.15s; font-family: 'DM Sans', sans-serif; display: flex; align-items: baseline; gap: 0.5rem; line-height: 1.4; }
+.nav-item:hover { color: var(--ink); border-left-color: var(--rule); }
+.nav-item[aria-current="true"] { color: var(--accent); border-left-color: var(--accent); font-weight: 500; }
+.nav-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); min-width: 1.2rem; }
+.nav-item[aria-current="true"] .nav-num { color: var(--accent); }
+.main-col { padding: 2.5rem 3rem; border-right: 1px solid var(--rule); max-width: 100%; overflow-x: hidden; min-width: 0; }
+.glossary-col { padding: 2rem 1.75rem; background: var(--paper-warm); }
+.section-content { display: none; }
+.section-content.active { display: block; }
+.section-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+h2 { font-family: 'Spectral', serif; font-weight: 400; font-size: 1.5rem; margin-bottom: 0.75rem; line-height: 1.3; letter-spacing: -0.01em; }
+h2:focus { outline: none; }
+h2 em { font-style: italic; color: var(--accent); }
+h3 { font-family: 'Spectral', serif; font-weight: 400; font-size: 1.15rem; margin: 1.75rem 0 0.5rem; line-height: 1.3; color: var(--ink); }
+p { color: var(--ink-muted); font-size: 15px; margin-bottom: 1rem; max-width: 62ch; }
+.main-col a { color: var(--accent); }
+.lede { font-family: 'Spectral', serif; font-style: italic; font-size: 1.1rem; color: var(--ink); border-left: 3px solid var(--accent); padding-left: 1rem; margin-bottom: 1.5rem; max-width: 54ch; line-height: 1.6; }
+strong.ink { font-weight: 500; color: var(--ink); }
+code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; background: var(--paper-card); border: 1px solid var(--rule); border-radius: 2px; padding: 0.05em 0.3em; color: var(--ink); }
+.highlight-box { background: var(--accent-tint); border: 1px solid color-mix(in srgb, var(--accent) 30%, white); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+.highlight-box p { color: var(--ink); font-size: 14px; margin: 0; max-width: none; }
+.callout { background: var(--paper-warm); border-left: 3px solid var(--accent); padding: 1rem 1.25rem; border-radius: 0 4px 4px 0; margin: 1.25rem 0; }
+.callout p { margin: 0; font-size: 14px; color: var(--ink); max-width: none; }
+.dig-deeper { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; margin: 1.25rem 0; }
+.dig-deeper summary { padding: 0.75rem 1rem; min-height: 44px; font-size: 14px; color: var(--ink); cursor: pointer; background: var(--paper-card); list-style: none; display: flex; align-items: center; gap: 0.75rem; transition: background 0.15s; }
+.dig-deeper summary:hover { background: var(--summary-hover); }
+.dig-deeper summary::-webkit-details-marker { display: none; }
+.dig-deeper-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dig-label-ink); background: var(--dig-label-bg); border: 1px solid var(--dig-label-border); padding: 3px 8px; border-radius: 3px; flex-shrink: 0; font-weight: 500; }
+.dig-deeper-title { font-weight: 400; flex: 1; }
+.dig-deeper-arrow { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--ink-label); transition: transform 0.2s; flex-shrink: 0; }
+.dig-deeper[open] .dig-deeper-arrow { transform: rotate(90deg); }
+.dig-deeper-body { padding: 1rem 1.25rem 1.25rem; border-top: 1px solid var(--rule); background: var(--paper-card); }
+.dig-deeper-body p { font-size: 14px; margin-bottom: 0.75rem; max-width: none; }
+.dig-deeper-body p:last-child { margin-bottom: 0; }
+.process-note { background: var(--paper-warm); border: 1px dashed var(--rule); border-radius: 6px; padding: 1.25rem; margin-top: 2rem; }
+.process-note h4 { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 0.5rem; }
+.process-note p { font-size: 13px; color: var(--ink-muted); margin-bottom: 0.5rem; max-width: none; }
+.process-note p:last-child { margin-bottom: 0; }
+.glossary-col h4 { font-family: 'Spectral', serif; font-weight: 400; font-size: 1rem; margin-bottom: 0.5rem; margin-top: 1.5rem; }
+.glossary-term { margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+.glossary-term:last-child { border-bottom: none; padding-bottom: 0; }
+.glossary-term dt { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 0.25rem; }
+.glossary-term dd { font-size: 13px; color: var(--ink-muted); line-height: 1.5; }
+.series-nav { font-size: 13px; line-height: 1.9; list-style: none; }
+.series-nav-item { display: flex; align-items: baseline; gap: 0.5rem; color: var(--ink-muted); padding: 0.15rem 0; }
+.series-nav-item.current { color: var(--accent); font-weight: 500; }
+.series-nav-item.future { color: var(--ink-label); }
+.series-nav-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); min-width: 1.4rem; }
+.series-nav-item.current .series-nav-num { color: var(--accent); }
+.continue-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); gap: 1rem; flex-wrap: wrap; }
+.continue-btn { min-height: 44px; font-size: 14px; padding: 0.6rem 1.25rem; border: 1px solid var(--accent); background: var(--accent); color: white; border-radius: 4px; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+.continue-btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.continue-btn.back { background: transparent; color: var(--accent); }
+.continue-btn.back:hover { background: var(--paper-warm); }
+.tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; color: var(--ink-label); background: var(--paper-warm); border: 1px solid var(--rule); padding: 1px 6px; border-radius: 3px; white-space: nowrap; vertical-align: 1px; }
+.code { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 4px; margin: 1rem 0 0.4rem; max-width: 100%; }
+.code-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.2rem 0.4rem 0.2rem 0.9rem; border-bottom: 1px solid var(--rule); background: var(--paper); border-radius: 4px 4px 0 0; }
+.code-lang { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); }
+.copy-btn { min-height: 36px; min-width: 44px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--accent); background: transparent; border: 1px solid transparent; border-radius: 3px; padding: 0.2rem 0.6rem; cursor: pointer; }
+.copy-btn:hover { border-color: var(--rule); background: var(--paper-card); }
+.code pre { margin: 0; padding: 0.85rem 1rem; overflow-x: auto; white-space: pre; }
+.code pre code { font-size: 13.5px; line-height: 1.55; background: none; border: none; padding: 0; color: var(--ink); }
+.code .ln { display: block; }
+.code .ln.ps::before { content: 'PS> '; color: var(--ink-label); user-select: none; }
+.code .ln.sh::before { content: '$ '; color: var(--ink-label); user-select: none; }
+.code .ph { background: var(--fill-noon); border-bottom: 1px dotted var(--ink); }
+.code-caption { font-size: 13px; color: var(--ink-muted); margin: 0 0 1rem; max-width: 62ch; }
+.code-caption .ph-note { color: var(--ink); }
+.code.output { background: var(--paper-warm); }
+.code.output .code-head { background: var(--paper-warm); }
+.code.output pre code { color: var(--ink-muted); }
+.download { background: var(--paper-card); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+.download-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+.download-name { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 500; color: var(--ink); }
+.download-size { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); margin-left: 0.5rem; }
+.download-what { font-size: 14px; color: var(--ink-muted); margin: 0.35rem 0 0.75rem; }
+.download-meta { display: grid; grid-template-columns: max-content 1fr; gap: 0.15rem 1rem; font-size: 13px; margin-bottom: 0.75rem; }
+.download-meta dt { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 2px; }
+.download-meta dd { color: var(--ink-muted); }
+.download-btn { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; padding: 0.55rem 1.1rem; background: var(--accent); color: white !important; border-radius: 4px; text-decoration: none; }
+.download-btn:hover { background: var(--accent-hover); }
+.download .dig-deeper { margin: 0.75rem 0 0; }
+.checklist-progress { display: flex; align-items: center; gap: 1rem; margin: 1rem 0 0.5rem; font-size: 13px; color: var(--ink-muted); }
+.progress-bar { flex: 0 0 140px; height: 6px; background: var(--paper-warm); border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+.progress-bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.3s; }
+.link-btn { background: none; border: none; color: var(--accent); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; padding: 0.5rem 0.25rem; min-height: 44px; }
+.checklist { list-style: none; counter-reset: step; margin: 0.5rem 0 1.5rem; }
+.step { counter-increment: step; border: 1px solid var(--rule); background: var(--paper-card); border-radius: 6px; padding: 0.9rem 1.1rem 1rem 1.1rem; margin-bottom: 0.75rem; }
+.step-head { display: flex; align-items: flex-start; gap: 0.75rem; }
+.step-head input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--accent); flex-shrink: 0; cursor: pointer; }
+.step-head label { cursor: pointer; font-weight: 500; color: var(--ink); font-size: 15px; line-height: 1.5; }
+.step-head label::before { content: counter(step, decimal-leading-zero) '  '; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); white-space: pre; }
+.step-body { margin-left: calc(20px + 0.75rem); }
+.step-body > p { font-size: 14px; margin: 0.4rem 0 0.5rem; }
+.should-see { font-size: 14px; color: var(--ink); background: var(--fill-chile); border-radius: 4px; padding: 0.5rem 0.75rem; margin: 0.6rem 0 0; max-width: none; }
+.should-see::before { content: 'You should now see: '; font-weight: 500; }
+.step.done { background: var(--paper); }
+.step .dig-deeper { margin: 0.6rem 0 0; }
+.compare { margin: 1.5rem 0; }
+.compare-panes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pane { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem; min-width: 0; }
+.pane-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 0.5rem; display: block; }
+.pane pre { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; color: var(--ink); margin: 0 0 0.75rem; }
+.provenance { display: grid; grid-template-columns: max-content 1fr; gap: 0.1rem 0.75rem; font-size: 12px; border-top: 1px solid var(--rule); padding-top: 0.6rem; }
+.provenance dt { color: var(--ink-label); }
+.provenance dd { color: var(--ink-muted); }
+.pane textarea { width: 100%; min-height: 160px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.55; border: 1px solid var(--rule); border-radius: 4px; padding: 0.6rem; background: var(--paper); color: var(--ink); resize: vertical; }
+.pane .privacy { font-size: 12px; color: var(--ink-label); margin: 0.4rem 0 0; }
+.compare-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.compare-lists > div { background: var(--paper-warm); border-radius: 6px; padding: 0.75rem 1rem; }
+.compare-lists h4 { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 0.3rem; }
+.compare-lists ul { font-size: 13px; color: var(--ink-muted); padding-left: 1.1rem; }
+.check-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 12px; }
+.check-btn { min-height: 44px; font-size: 14px; padding: 0.5rem 1rem; border: 1px solid var(--accent); color: var(--accent); background: var(--paper-card); border-radius: 4px; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.check-btn:hover { background: var(--accent-tint); }
+.check-result { font-size: 14px; padding: 0.4rem 0.75rem; border-radius: 4px; }
+.check-result:empty { display: none; }
+.check-result.ok { color: var(--ok); background: var(--ok-bg); }
+.check-result.bad { color: var(--bad); background: var(--bad-bg); }
+.ptabs { margin: 1.25rem 0; }
+.ptab-list { display: flex; gap: 0; border-bottom: 2px solid var(--rule); flex-wrap: wrap; }
+.ptab { min-height: 44px; font-size: 14px; padding: 0.5rem 1.1rem; cursor: pointer; border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; color: var(--ink-muted); background: none; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+.ptab:hover { color: var(--ink); }
+.ptab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 500; }
+.ptab-panel { padding-top: 1rem; }
+.ptab-panel[hidden] { display: none; }
+.connections { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 1.1rem 1.25rem 0.6rem; margin: 2rem 0 1rem; }
+.connections > h3 { margin: 0 0 0.75rem; font-size: 1.1rem; }
+.conn-row { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: 0.6rem 0; border-top: 1px solid var(--rule); }
+.conn-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 3px; }
+.conn-items { list-style: none; }
+.conn-items li { margin-bottom: 0.55rem; font-size: 14px; line-height: 1.45; }
+.conn-items a { font-weight: 500; text-decoration: none; border-bottom: 1px solid currentColor; }
+.conn-items a:hover { border-bottom-width: 2px; }
+.chip { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 12px; color: var(--ink-muted); margin-right: 0.4rem; }
+.chip::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--chip, var(--ink-label)); }
+.chip.how { --chip: var(--div-how); }
+.chip.pitfalls { --chip: var(--div-pitfalls); }
+.chip.workshops { --chip: var(--div-workshops); }
+.chip.ethics { --chip: var(--div-ethics); }
+.conn-items a.to-how { color: var(--div-how); }
+.conn-items a.to-pitfalls { color: var(--div-pitfalls); }
+.conn-items a.to-workshops { color: var(--div-workshops); }
+.conn-items a.to-ethics { color: var(--div-ethics); }
+.conn-why { display: block; font-size: 13px; color: var(--ink-muted); }
+.term { font: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer; border-bottom: 1px dotted var(--accent); line-height: inherit; }
+.term:hover, .term[aria-expanded="true"] { border-bottom-style: solid; color: var(--ink); }
+.popover { position: absolute; z-index: 50; max-width: 36ch; background: var(--paper-card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 0 0 6px 6px; padding: 0.75rem 0.9rem; box-shadow: 0 4px 14px rgba(26,24,20,0.12); font-size: 14px; color: var(--ink-muted); line-height: 1.5; }
+.popover[hidden] { display: none; }
+.popover-term { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: var(--ink); display: block; margin-bottom: 0.25rem; }
+.popover a { display: inline-block; margin-top: 0.4rem; font-size: 13px; color: var(--accent); }
+.opens { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 1.25rem 0; }
+.cap { background: var(--paper-card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 0 0 6px 6px; padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.cap h3 { margin: 0; font-size: 1.05rem; }
+.cap p { font-size: 14px; margin: 0; }
+.cap-meta { display: grid; grid-template-columns: max-content 1fr; gap: 0.1rem 0.6rem; font-size: 12.5px; margin-top: 0.2rem; }
+.cap-meta dt { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 2px; }
+.cap-meta dd { color: var(--ink-muted); }
+.cap-foot { margin-top: auto; padding-top: 0.4rem; font-size: 13.5px; }
+.tag.tested { color: var(--ok); background: var(--ok-bg); border-color: transparent; }
+.path-next { display: none; margin-top: 1.5rem; background: var(--accent-tint); border-radius: 6px; padding: 0.9rem 1.1rem; font-size: 14px; }
+body.on-path .path-next { display: block; }
+.path-next a { font-weight: 500; }
+.site-footer { border-top: 1px solid var(--rule); padding: 1.25rem 3rem 2.5rem; font-size: 12px; color: var(--ink-muted); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+@media (max-width: 1080px) {
+  .layout { grid-template-columns: 200px 1fr; }
+  .nav-col { position: relative; height: auto; overflow-y: visible; }
+  .glossary-col { grid-column: 1 / -1; border-top: 2px solid var(--rule); }
+  .compare-panes, .compare-lists { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .layout { grid-template-columns: 1fr; }
+  .site-header-inner { padding: 0.6rem 1.25rem; }
+  .crumbs li + li { display: none; }
+  .crumbs li + li::before { content: none; }
+  .glossary-planned .tag { display: none; }
+  .nav-col { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--rule); padding: 1rem; }
+  .nav-list { flex-direction: row; overflow-x: auto; gap: 0.5rem; }
+  .nav-item { border-left: none; border-bottom: 2px solid transparent; white-space: nowrap; padding: 0.5rem 0.75rem; width: auto; }
+  .nav-item[aria-current="true"] { border-left: none; border-bottom-color: var(--accent); }
+  .masthead { padding: 1.5rem 1.25rem; }
+  .masthead-meta { text-align: left; }
+  .main-col { padding: 1.5rem 1.25rem; border-right: none; }
+  .conn-row { grid-template-columns: 1fr; gap: 0.25rem; }
+  .step-body { margin-left: 0; }
+  .site-footer { padding: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+@media print {
+  .ptab-panel[hidden] { display: block; }
+  .nav-col { display: none; }
+}
+
+/* ====================================================================
+   CONCERN-PIECE COMPONENTS (mechanism link, prompt card, transcript, predict-then-reveal, self-check, strategy cards, evidence ledger, strategies sidebar)
+   ==================================================================== */
+.cluster-label { font-size: 13px; color: var(--ink-muted); margin-top: 0.35rem; font-family: 'Spectral', serif; font-style: italic; }
+.mechanism { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1rem; align-items: start; background: var(--paper-card); border: 1px solid var(--rule); border-left: 3px solid var(--div-how); border-radius: 0 6px 6px 0; padding: 0.9rem 1.1rem; margin: 1.25rem 0; }
+.mechanism .chip { margin: 0; padding-top: 2px; }
+.mechanism p { margin: 0; font-size: 14px; max-width: none; }
+.mechanism a { color: var(--div-how); font-weight: 500; }
+.prompt-card { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 4px; margin: 0.75rem 0; }
+.prompt-card .code-head { background: var(--paper); }
+.prompt-card .prompt-text { padding: 0.75rem 1rem; font-size: 14.5px; line-height: 1.6; color: var(--ink); white-space: pre-wrap; font-family: 'DM Sans', sans-serif; }
+.prompt-card .ph { background: var(--fill-noon); border-bottom: 1px dotted var(--ink); }
+.transcript { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.1rem; margin: 1rem 0; }
+.turn { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.75rem; padding: 0.5rem 0; border-top: 1px solid var(--rule); font-size: 14px; }
+.turn:first-of-type { border-top: none; }
+.turn .who { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 3px; }
+.turn.you .who { color: var(--accent); }
+.turn .said { color: var(--ink); }
+.turn.pushback .said { font-style: italic; }
+.transcript .provenance { margin-top: 0.6rem; }
+.predict { background: var(--accent-tint); border-radius: 6px; padding: 1rem 1.2rem 1.1rem; margin: 1.5rem 0; }
+.predict > h3 { margin: 0 0 0.4rem; }
+.predict p { font-size: 14px; color: var(--ink); max-width: none; }
+.predict-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 0.5rem 0 0.25rem; }
+.predict input[type="range"] { flex: 1 1 220px; accent-color: var(--accent); min-height: 44px; }
+.predict output { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--ink); min-width: 7ch; }
+.reveal { margin-top: 1rem; }
+.reveal[hidden] { display: none; }
+.dots { display: grid; grid-template-columns: repeat(10, 28px); gap: 6px; margin: 0.6rem 0; }
+.dot { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 500; border: 2px solid transparent; }
+.dot.held { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+.dot.caved { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+.dot.hedged { background: var(--fill-noon); color: var(--ink); border-color: var(--ink-label); }
+.legend { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: 13px; color: var(--ink-muted); }
+.legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.legend .dot { width: 20px; height: 20px; font-size: 11px; }
+.reveal .compare-note { font-size: 14px; color: var(--ink); margin-top: 0.6rem; max-width: none; }
+.selfcheck { border: 1px solid var(--rule); background: var(--paper-card); border-radius: 6px; padding: 0.9rem 1.1rem 1rem; margin: 1.25rem 0; }
+.selfcheck legend { font-weight: 500; color: var(--ink); font-size: 15px; padding: 0 0.3rem; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0; }
+.choices label { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0.35rem 0.85rem; border: 1px solid var(--rule); border-radius: 22px; cursor: pointer; font-size: 14px; color: var(--ink); background: var(--paper); }
+.choices input { accent-color: var(--accent); width: 18px; height: 18px; }
+.choices label:has(input:checked) { border-color: var(--accent); background: var(--accent-tint); }
+.selfcheck-feedback { font-size: 14px; color: var(--ink); background: var(--paper-warm); border-radius: 4px; padding: 0.6rem 0.8rem; margin-top: 0.5rem; }
+.selfcheck-feedback:empty { display: none; }
+.strategies { list-style: none; counter-reset: strat; margin: 1rem 0; }
+.strategy { counter-increment: strat; background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.15rem 1.05rem; margin-bottom: 0.85rem; }
+.strategy h3 { margin: 0 0 0.35rem; display: flex; gap: 0.6rem; align-items: baseline; }
+.strategy h3::before { content: counter(strat, decimal-leading-zero); font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); }
+.strategy p { font-size: 14px; margin-bottom: 0.5rem; }
+.strategy .limits { font-size: 13.5px; color: var(--ink-muted); border-left: 2px solid var(--rule); padding-left: 0.75rem; margin: 0.6rem 0 0; }
+.strategy .limits::before { content: 'Limits: '; font-weight: 500; color: var(--ink); }
+.ledger { width: 100%; border-collapse: collapse; margin: 1rem 0 1.25rem; font-size: 14px; }
+.ledger caption { text-align: left; font-size: 13px; color: var(--ink-muted); padding-bottom: 0.5rem; }
+.ledger th { text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); font-weight: 500; padding: 0.4rem 0.6rem; border-bottom: 2px solid var(--rule); }
+.ledger td { padding: 0.65rem 0.6rem; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--ink-muted); }
+.ledger td:first-child { color: var(--ink); }
+.strength { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; font-size: 13px; color: var(--ink); }
+.strength .pips { font-family: 'JetBrains Mono', monospace; letter-spacing: 1px; color: var(--accent); }
+.ledger .src { font-size: 12.5px; }
+.side-strats { margin-bottom: 1.75rem; }
+.side-strats ol { padding-left: 1.2rem; font-size: 13.5px; color: var(--ink); }
+.side-strats li { margin-bottom: 0.45rem; line-height: 1.45; }
+.side-strats li strong { font-weight: 500; display: block; }
+.side-strats .gist { display: block; font-size: 13px; color: var(--ink-muted); }
+.side-more { display: inline-block; margin-top: 0.25rem; font-size: 13px; color: var(--accent); }
+.side-strats li::marker { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); }
+.prompt-card code.raw { background: none; border: none; padding: 0; font: inherit; color: inherit; }
+@media (max-width: 520px) {
+  .ledger, .ledger caption, .ledger tbody, .ledger tr, .ledger td { display: block; width: 100%; }
+  .ledger thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ledger tr { border-bottom: 1px solid var(--rule); padding: 0.5rem 0; }
+  .ledger td { border: none; padding: 0.15rem 0; }
+  .ledger td[data-label]::before { content: attr(data-label) ': '; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-label); }
+}
+@media (max-width: 720px) {
+  .turn { grid-template-columns: 1fr; gap: 0.1rem; }
+  .mechanism { grid-template-columns: 1fr; }
+  .dots { grid-template-columns: repeat(10, 1fr); gap: 4px; }
+  .dot { width: 100%; height: auto; aspect-ratio: 1; }
+}
+
+/* ====================================================================
+   ETHICS-PIECE COMPONENTS (knowledge map, positions, weigh it yourself, discussion prompts, questions sidebar, footnotes)
+   ==================================================================== */
+.kmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 1.25rem 0; }
+.kcol { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem 1rem; }
+.kcol h3 { margin: 0 0 0.15rem; font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem; }
+.kcol .kmark { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent); }
+.kcol .ksub { font-size: 12.5px; color: var(--ink-label); margin: 0 0 0.6rem; max-width: none; }
+.kcol ul { padding-left: 1.05rem; font-size: 14px; color: var(--ink); display: grid; gap: 0.45rem; }
+.kcol li { line-height: 1.45; }
+.kcol .src { display: block; font-size: 12px; color: var(--ink-muted); }
+.kcol.known { border-top: 3px solid var(--accent); }
+.kcol.disputed { border-top: 3px dashed var(--accent); }
+.kcol.unknown { border-top: 3px dotted var(--accent); background: var(--paper); }
+.positions { display: grid; gap: 12px; margin: 1.25rem 0; }
+.position { background: var(--paper-card); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 1rem 1.15rem; }
+.position h3 { margin: 0 0 0.3rem; font-size: 1.15rem; }
+.position .claim { font-family: 'Spectral', serif; font-style: italic; font-size: 1.02rem; color: var(--ink); margin: 0 0 0.6rem; max-width: none; }
+.position dl { display: grid; grid-template-columns: 11rem 1fr; gap: 0.35rem 1rem; font-size: 14px; }
+.position dt { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 3px; }
+.position dd { color: var(--ink-muted); }
+.positions-note { font-size: 13.5px; color: var(--ink-muted); border-left: 2px solid var(--rule); padding-left: 0.75rem; }
+.weigh { background: var(--accent-tint); border-radius: 6px; padding: 1rem 1.2rem 1.15rem; margin: 1.25rem 0; }
+.weigh h3 { margin: 0 0 0.3rem; }
+.weigh > p { font-size: 14px; color: var(--ink); max-width: none; }
+.weigh-row { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem 1rem; align-items: center; padding: 0.55rem 0; border-top: 1px solid color-mix(in srgb, var(--accent) 20%, white); }
+.weigh-row:first-of-type { border-top: none; }
+.weigh-row .q { font-size: 14.5px; color: var(--ink); }
+.weigh-row .q small { display: block; font-size: 12.5px; color: var(--ink-muted); }
+.seg { display: inline-flex; border: 1px solid var(--ink-label); border-radius: 4px; overflow: hidden; }
+.seg label { position: relative; min-width: 64px; min-height: 40px; display: grid; place-items: center; font-size: 13px; color: var(--ink); background: var(--paper-card); cursor: pointer; padding: 0 0.6rem; border-left: 1px solid var(--rule); }
+.seg label:first-child { border-left: none; }
+.seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.seg label:has(input:checked) { background: var(--accent); color: #fff; font-weight: 500; }
+.seg label:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: -3px; }
+.weigh-out { margin-top: 0.9rem; background: var(--paper-card); border-radius: 6px; padding: 0.8rem 1rem; font-size: 14.5px; color: var(--ink); }
+.weigh-out:empty { display: none; }
+.weigh-out .caveat { display: block; font-size: 12.5px; color: var(--ink-muted); margin-top: 0.4rem; }
+.prompt-card.discuss .code-lang { color: var(--accent); }
+.discuss-for { font-size: 12.5px; color: var(--ink-muted); padding: 0 1rem 0.7rem; }
+.side-questions { margin-bottom: 1.75rem; }
+.side-questions ol { padding-left: 1.2rem; font-size: 14px; color: var(--ink); font-family: 'Spectral', serif; font-style: italic; }
+.side-questions li { margin-bottom: 0.6rem; line-height: 1.4; }
+.side-questions li::marker { font-family: 'JetBrains Mono', monospace; font-style: normal; font-size: 11px; color: var(--accent); }
+.footnotes { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.footnotes h4 { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 1rem; }
+.footnotes ol { list-style: none; counter-reset: fn; padding-left: 0; }
+.footnotes li { counter-increment: fn; font-size: 13px; color: var(--ink-muted); line-height: 1.6; margin-bottom: 0.75rem; padding-left: 2rem; position: relative; }
+.footnotes li::before { content: counter(fn) "."; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); position: absolute; left: 0; top: 2px; font-weight: 500; }
+@media (max-width: 1080px) {
+  .kmap { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .position dl { grid-template-columns: 1fr; gap: 0.1rem; }
+  .position dd { margin-bottom: 0.4rem; }
+  .weigh-row { grid-template-columns: 1fr; }
+  .seg { width: 100%; }
+  .seg label { flex: 1; }
+}
+
+/* ====================================================================
+   TOP PAGE (masthead, division tiles, hook visuals, starting paths, worried card, about strip)
+   ==================================================================== */
+.top-wrap { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+.top-masthead { padding: 3rem 0 2rem; border-bottom: 2px solid var(--ink); display: flex; gap: 2rem; align-items: baseline; flex-wrap: wrap; }
+.top-masthead > div:first-child { flex: 1; min-width: 300px; }
+.top-masthead .series-label { color: var(--ink-label); }
+.top-title { font-family: 'Spectral', serif; font-size: 2.6rem; font-weight: 300; letter-spacing: -0.02em; line-height: 1.05; color: var(--ink); }
+.top-title em { font-style: italic; color: var(--unm-cherry); }
+.top-lede { font-family: 'Spectral', serif; font-style: italic; font-size: 1.15rem; color: var(--ink); max-width: 60ch; margin: 1.5rem 0 0; line-height: 1.55; }
+.top-section { padding: 2.5rem 0 0.5rem; }
+.top-section > .section-label { margin-bottom: 1.25rem; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; list-style: none; }
+.tile { position: relative; background: var(--paper-card); border: 1px solid var(--rule); border-top: 6px solid var(--tile); border-radius: 0 0 8px 8px; padding: 1.25rem 1.4rem 1.2rem; display: flex; flex-direction: column; gap: 0.55rem; min-height: 250px; transition: box-shadow 0.15s, transform 0.15s; }
+.tile.how { --tile: var(--div-how); --tile-tint: var(--div-how-tint); }
+.tile.pitfalls { --tile: var(--div-pitfalls); --tile-tint: var(--div-pitfalls-tint); }
+.tile.workshops { --tile: var(--div-workshops); --tile-tint: var(--div-workshops-tint); }
+.tile.ethics { --tile: var(--rule); --tile-tint: var(--paper-warm); background: var(--paper); border-style: dashed; border-top-style: solid; }
+.tile:has(a.tile-link:hover) { box-shadow: 0 4px 16px rgba(26,24,20,0.10); }
+.tile:has(a.tile-link:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.tile-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tile); font-weight: 500; }
+.tile.ethics .tile-kicker { color: var(--ink-label); }
+.tile h2 { margin: 0; font-size: 1.55rem; font-weight: 400; }
+.tile-link { color: var(--ink); text-decoration: none; }
+.tile-link::after { content: ''; position: absolute; inset: 0; }
+.tile-link:focus-visible { outline: none; }
+.tile-hook { font-family: 'Spectral', serif; font-style: italic; font-size: 1.05rem; color: var(--ink); line-height: 1.45; margin: 0; max-width: none; }
+.tile-desc { font-size: 14px; margin: 0; max-width: none; }
+.tile-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-top: 0.6rem; border-top: 1px solid var(--rule); }
+.tile-count { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--ink-label); letter-spacing: 0.04em; }
+.tile-go { font-size: 14px; color: var(--tile); font-weight: 500; }
+.tile.ethics .tile-desc, .tile.ethics .tile-hook { color: var(--ink-muted); }
+.hookvis { background: var(--tile-tint); border-radius: 6px; padding: 0.6rem 0.75rem; font-size: 13px; }
+.hv-tokens { display: flex; gap: 3px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; }
+.hv-cap { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); margin-top: 0.35rem; }
+.hv-tokens span { background: var(--paper-card); border: 1px solid color-mix(in srgb, var(--tile) 35%, white); border-radius: 3px; padding: 1px 6px; color: var(--ink); }
+.hv-chat { display: grid; gap: 4px; }
+.hv-chat span { display: block; max-width: 85%; padding: 3px 9px; border-radius: 10px; background: var(--paper-card); color: var(--ink); }
+.hv-chat .me { justify-self: end; background: var(--tile); color: #fff; }
+.hv-term { font-family: 'JetBrains Mono', monospace; color: var(--ink); background: var(--paper-card); border-radius: 4px; padding: 4px 8px; display: block; }
+.hv-term .pr { color: var(--ink-label); }
+.hv-term .off { color: var(--tile); }
+.paths-intro { font-size: 15px; margin-bottom: 1.25rem; }
+.paths { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.path { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 8px; padding: 1.1rem 1.2rem 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.path h3 { margin: 0; font-size: 1.25rem; }
+.path-who { font-size: 13.5px; margin: 0; max-width: none; }
+.path-steps { list-style: none; counter-reset: ps; margin: 0.3rem 0; display: grid; gap: 0.35rem; }
+.path-steps li { counter-increment: ps; display: grid; grid-template-columns: 1.4rem 10px 1fr; gap: 0.45rem; align-items: baseline; font-size: 14px; line-height: 1.35; }
+.path-steps li::before { content: counter(ps); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); }
+.path-steps .dot-d { width: 8px; height: 8px; border-radius: 50%; background: var(--d); align-self: center; }
+.path-steps .d-how { --d: var(--div-how); }
+.path-steps .d-pitfalls { --d: var(--div-pitfalls); }
+.path-steps .d-workshops { --d: var(--div-workshops); }
+.path-steps .d-ethics { --d: var(--div-ethics); }
+.path-steps a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+.path-steps a:hover { border-bottom-color: var(--ink); }
+.path-steps .coming { color: var(--ink-label); }
+.path-steps .coming .tag { margin-left: 0.3rem; }
+.path-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding-top: 0.5rem; flex-wrap: wrap; }
+.path-time { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--ink-label); white-space: nowrap; }
+.path-start { display: inline-flex; align-items: center; min-height: 44px; padding: 0.45rem 1rem; border-radius: 4px; background: var(--ink); color: var(--paper) !important; text-decoration: none; font-size: 14px; }
+.path-start:hover { background: var(--ink-muted); }
+.worried { background: var(--paper-warm); border-style: dashed; }
+.worries { list-style: none; display: grid; gap: 0.4rem; margin: 0.3rem 0; }
+.worries li { font-size: 14px; line-height: 1.4; }
+.worries a { color: var(--ink); font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--rule); }
+.worries a:hover { border-bottom-color: var(--ink); }
+.worries .to { display: block; font-size: 12.5px; color: var(--ink-muted); }
+.about { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; padding: 2rem 0; margin-top: 2rem; border-top: 1px solid var(--rule); }
+.about p { font-size: 14.5px; }
+.about-links { list-style: none; font-size: 14px; display: grid; gap: 0.5rem; align-content: start; }
+.about-links a { color: var(--div-how); }
+.top-footer { max-width: 1100px; margin: 0 auto; padding: 1.25rem 3rem 3rem; border-top: 1px solid var(--rule); font-size: 12px; color: var(--ink-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.worries .coming .worry-text { color: var(--ink-muted); font-weight: 500; }
+@media (max-width: 720px) {
+  .top-wrap, .top-footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .top-title { font-size: 2rem; }
+  .tiles, .paths { grid-template-columns: 1fr; }
+  .tile { min-height: 0; }
+  .about { grid-template-columns: 1fr; gap: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile { transition: none; }
+}
+
+/* ====================================================================
+   DIVISION LANDING PAGE (jump links, start-here, clusters, piece cards and planned rows, other divisions)
+   ==================================================================== */
+.landing-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+.landing-kicker, .landing-title em { color: var(--accent); }
+.jump { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1.5rem 0 0; list-style: none; }
+.jump a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 40px; padding: 0.35rem 0.85rem; border: 1px solid var(--rule); border-radius: 20px; background: var(--paper-card); color: var(--ink); text-decoration: none; font-size: 13.5px; }
+.jump a:hover { border-color: var(--accent); }
+.jump .jl { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); font-weight: 500; }
+.start-here { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1rem; align-items: baseline; background: var(--accent-tint); border-radius: 6px; padding: 0.9rem 1.15rem; margin-top: 2rem; }
+.start-here .lab { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
+.start-here p { margin: 0; font-size: 14.5px; color: var(--ink); max-width: none; }
+.cluster { padding: 2.75rem 0 0.5rem; scroll-margin-top: 1rem; }
+.cluster-head { display: grid; grid-template-columns: 3rem 1fr; gap: 0 1rem; align-items: baseline; }
+.cluster-letter { font-family: 'Spectral', serif; font-size: 2.4rem; font-weight: 300; color: var(--accent); line-height: 1; }
+.cluster h2 { margin: 0 0 0.6rem; font-size: 1.6rem; font-weight: 400; }
+.cluster-hub { font-size: 15px; color: var(--ink-muted); max-width: 66ch; margin: 0 0 1.25rem; grid-column: 2; }
+.cluster-body { margin-left: 4rem; }
+.subhead { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-label); margin: 1.1rem 0 0.6rem; }
+.subhead span { text-transform: none; letter-spacing: 0; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--ink-muted); margin-left: 0.4rem; }
+.pieces { list-style: none; display: grid; gap: 10px; }
+.piece-card { position: relative; background: var(--paper-card); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 0.85rem 1.1rem; display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; align-items: baseline; }
+.piece-card:has(a:hover) { box-shadow: 0 3px 12px rgba(26,24,20,0.08); }
+.piece-card:has(a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.piece-card h3 { margin: 0; font-size: 1.15rem; }
+.piece-card h3 a { color: var(--ink); text-decoration: none; }
+.piece-card h3 a::after { content: ''; position: absolute; inset: 0; }
+.piece-card h3 a:focus-visible { outline: none; }
+.piece-card .hook { grid-column: 1; font-size: 14px; color: var(--ink-muted); margin: 0; max-width: none; }
+.piece-card .meta { grid-column: 2; grid-row: 1 / span 2; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); white-space: nowrap; }
+.piece-card .meta .go { display: block; font-family: 'DM Sans', sans-serif; font-size: 13.5px; color: var(--accent); margin-top: 0.25rem; }
+.piece-planned { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; align-items: baseline; padding: 0.6rem 1.1rem 0.6rem calc(1.1rem + 3px); border: 1px dashed var(--rule); border-radius: 6px; }
+.piece-planned .t { font-size: 15px; color: var(--ink); font-weight: 500; }
+.piece-planned .s { grid-column: 1; font-size: 13.5px; color: var(--ink-muted); }
+.piece-planned .tag { grid-column: 2; grid-row: 1; }
+.elsewhere { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.elsewhere ul { list-style: none; display: grid; gap: 0.5rem; font-size: 14px; }
+.elsewhere li { color: var(--ink); }
+.elsewhere li span { color: var(--ink-muted); }
+.other-divisions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 1rem 0 0; list-style: none; }
+.other-divisions li { border-top: 4px solid var(--od); background: var(--paper-card); border-radius: 0 0 6px 6px; padding: 0.75rem 0.9rem; font-size: 14px; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.other-divisions .od-how { --od: var(--div-how); }
+.other-divisions .od-workshops { --od: var(--div-workshops); }
+.other-divisions .od-pitfalls { --od: var(--div-pitfalls); }
+.other-divisions .od-ethics { --od: var(--rule); background: var(--paper); }
+.other-divisions a { color: var(--ink); font-weight: 500; }
+.other-divisions small { display: block; font-size: 12.5px; color: var(--ink-muted); }
+@media (max-width: 720px) {
+  .cluster-head { grid-template-columns: 2.2rem 1fr; gap: 0 0.6rem; }
+  .cluster-letter { font-size: 1.9rem; }
+  .cluster-hub { grid-column: 1 / -1; }
+  .cluster-body { margin-left: 0; }
+  .piece-card, .piece-planned { grid-template-columns: 1fr; }
+  .piece-card .meta { grid-column: 1; grid-row: auto; text-align: left; }
+  .piece-planned .tag { grid-column: 1; grid-row: auto; justify-self: start; }
+  .other-divisions { grid-template-columns: 1fr; }
+  .start-here { grid-template-columns: 1fr; }
+}
+/* ALFF-CANONICAL v1.1 END */
+
+  :root {
+  --accent-warm: #8b4513;
+  --accent-green: #2d6b4a;
+  --accent-red: #8b2020;
+}
+
+  /* ─── Masthead ─── */
+
+  /* ─── Layout ─── */
+
+  section { margin-bottom: 3rem; }
+
+  /* ─── One-hot demo ─── */
+  .onehot-demo { margin: 1.5rem 0; overflow-x: auto; }
+  .onehot-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+  .onehot-label { width: 100px; color: var(--ink); flex-shrink: 0; }
+  .onehot-cells { display: flex; gap: 2px; }
+  .cell { width: 18px; height: 18px; border: 1px solid var(--rule); background: var(--paper-warm); flex-shrink: 0; }
+  .cell.hot { background: var(--accent); border-color: var(--accent); }
+  .onehot-index { color: var(--ink-label); font-size: 11px; }
+
+  /* ─── Embedding demo ─── */
+  .embed-demo { margin: 1.5rem 0; }
+  .embed-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .embed-word { font-family: 'JetBrains Mono', monospace; font-size: 13px; width: 100px; flex-shrink: 0; color: var(--ink); }
+  .embed-bars { display: flex; gap: 2px; flex: 1; max-width: 400px; }
+  .embed-val { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); width: 80px; flex-shrink: 0; }
+
+  /* ─── Analogy explorer ─── */
+  .analogy-selector { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0; }
+  .analogy-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink-muted);
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.15s;
+  }
+  .analogy-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .analogy-btn.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+  .analogy-btn.interesting { border-color: var(--accent-warm); }
+
+  .analogy-display {
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+  }
+  .analogy-equation {
+    font-family: 'Spectral', serif;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--ink);
+  }
+  .analogy-equation .pos { color: var(--accent-green); }
+  .analogy-equation .neg { color: var(--accent-red); }
+  .analogy-equation .result { color: var(--accent); font-weight: 600; }
+
+  .analogy-description {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+
+  .analogy-note {
+    font-size: 13px;
+    color: var(--accent-warm);
+    margin-top: 0.75rem;
+    font-style: italic;
+    border-left: 2px solid var(--accent-warm);
+    padding-left: 0.75rem;
+  }
+
+  .result-bars { display: flex; flex-direction: column; gap: 0.4rem; }
+  .result-row { display: flex; align-items: center; gap: 0.75rem; }
+  .result-word {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    width: 110px;
+    flex-shrink: 0;
+    color: var(--ink);
+  }
+  .result-word.top { color: var(--accent); font-weight: 500; }
+  .result-bar-track {
+    flex: 1;
+    height: 12px;
+    background: var(--paper-warm);
+    border-radius: 1px;
+    overflow: hidden;
+    max-width: 280px;
+  }
+  .result-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 1px;
+    opacity: 0.7;
+    transition: width 0.4s ease;
+  }
+  .result-bar-fill.top { opacity: 1; }
+  .result-sim {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-label);
+    width: 50px;
+    flex-shrink: 0;
+  }
+
+  .nn-section {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+  .nn-label {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-label);
+    margin-bottom: 0.75rem;
+  }
+  .nn-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .nn-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 0.25rem 0.6rem;
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    color: var(--ink-muted);
+  }
+  .nn-chip span { color: var(--ink-label); font-size: 10px; margin-left: 0.3rem; }
+
+  /* ─── Bias chart ─── */
+  .bias-chart { margin: 1.5rem 0; max-width: 520px; }
+  .bias-row { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .bias-occ {
+    font-family: 'JetBrains Mono', monospace;
+    width: 100px;
+    flex-shrink: 0;
+    font-size: 12px;
+    color: var(--ink);
+    padding-top: 2px;
+  }
+  .bias-bars-wrap { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+  .bias-bar-row { display: flex; align-items: center; gap: 6px; }
+  .bias-bar-track {
+    width: 280px;
+    height: 12px;
+    background: var(--paper-warm);
+    border-radius: 1px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .bias-bar-fill { height: 100%; border-radius: 1px; }
+  .bias-bar-fill.male { background: #5b8db8; }
+  .bias-bar-fill.female { background: #b87a5b; }
+  .bias-bar-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-label);
+    width: 38px;
+    flex-shrink: 0;
+  }
+  .bias-gap-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    width: 60px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+  .bias-gap-label.male { color: #5b8db8; }
+  .bias-gap-label.female { color: #b87a5b; }
+  .bias-gap-label.neutral { color: var(--ink-label); }
+  .bias-legend { display: flex; gap: 1.5rem; margin-bottom: 0.75rem; font-size: 12px; }
+  .bias-legend-item { display: flex; align-items: center; gap: 0.4rem; color: var(--ink-muted); }
+  .bias-legend-swatch { width: 14px; height: 14px; border-radius: 1px; }
+  .bias-scale-note {
+    font-size: 12px;
+    color: var(--ink-label);
+    margin-bottom: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ─── Callouts ─── */
+  .demo-callout {
+    margin: 1.5rem 0;
+    padding: 1.25rem 1.5rem;
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent-warm);
+    border-radius: 0 4px 4px 0;
+  }
+  .demo-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+    font-size: 13px;
+  }
+  .demo-anchor {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    width: 90px;
+    flex-shrink: 0;
+    color: var(--ink);
+  }
+  .demo-bar-track {
+    flex: 1;
+    height: 12px;
+    background: var(--paper-card);
+    border-radius: 1px;
+    overflow: hidden;
+    max-width: 240px;
+  }
+  .demo-bar-fill { height: 100%; border-radius: 1px; }
+  .demo-sim {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-label);
+    width: 45px;
+  }
+
+  .pilot-callout {
+    margin: 1.5rem 0;
+    padding: 1.25rem 1.5rem;
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+  }
+
+  /* ─── Dig deeper (reconciled: pink pill, white bg, arrow) ─── */
+
+  /* ─── Mini cards ─── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+
+  .mini-card {
+    padding: 1rem 1.25rem;
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+  }
+
+  .mini-card .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-label);
+    margin-bottom: 0.25rem;
+  }
+
+  .mini-card .value {
+    font-family: 'Spectral', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+
+  .mini-card .sub {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-top: 0.4rem;
+    line-height: 1.4;
+  }
+
+  /* ─── Cross-reference ─── */
+  .cross-ref {
+    font-size: 13px;
+    color: var(--ink-muted);
+    font-style: italic;
+    padding: 0.75rem 1rem;
+    border-left: 2px solid var(--rule);
+    margin: 1.25rem 0;
+    background: var(--paper-warm);
+    border-radius: 0 4px 4px 0;
+    max-width: 62ch;
+  }
+
+  .cross-ref strong {
+    font-weight: 500;
+    font-style: normal;
+    color: var(--ink);
+  }
+
+  .cross-ref a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+  }
+
+  /* ─── Continue buttons ─── */
+
+  /* ─── Footnotes ─── */
+  sup.fn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7em;
+    font-weight: 500;
+    color: var(--accent);
+    cursor: pointer;
+    padding: 0 2px;
+  }
+
+  sup.fn a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  sup.fn a:hover { text-decoration: underline; }
+
+  .footnotes li.highlight {
+    background: #fff8e1;
+    transition: background 1.5s ease;
+    border-radius: 4px;
+  }
+
+  .footnotes a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .footnotes a:hover { text-decoration: underline; }
+
+  .footnote-backref {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    text-decoration: none;
+    margin-left: 0.5rem;
+  }
+
+  .footnote-backref:hover { text-decoration: underline; }
+
+  /* ─── "How this was made" compact ─── */
+
+  .process-note a, .process-note code {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .process-note code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink);
+    background: var(--paper-card);
+    padding: 0.1em 0.3em;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+  }
+
+  .process-note a:hover { text-decoration: underline; }
+
+  /* ─── Glossary sidebar ─── */
+
+  .glossary-col p {
+    font-size: 13px;
+    max-width: none;
+    color: var(--ink-muted);
+  }
+
+  /* ─── Series navigation in sidebar ─── */
+
+  .series-nav-item.done { color: var(--ink-muted); }
+
+  .series-nav-item.companion {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--rule);
+    font-style: italic;
+  }
+
+  .series-nav-item a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .series-nav-item a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .series-nav-check {
+    color: var(--accent-green);
+    font-size: 11px;
+  }
+
+  /* ─── Mobile ─── */
+
+  @media (max-width: 720px) {
+
+    .two-col { grid-template-columns: 1fr; }
+    .embed-bars { max-width: 100%; }
+    .bias-bar-track { width: 100%; }
+  }
+
+/* page-local (retrofit 2026-12): AA text shades of the bias-chart category colors (bars unchanged) */
+.bias-gap-label.male { color: #3d6a91; }
+.bias-gap-label.female { color: #8f5638; }
+/* page-local (retrofit 2026-12): phone layouts for the two embeddings demos. The old pages overflowed
+   sideways on phones; once the page fits the screen these rows must reflow instead of being clipped. */
+@media (max-width: 720px) {
+  .embed-row { flex-wrap: wrap; row-gap: 0.35rem; }
+  .embed-word { flex: 1 0 100%; width: auto; }
+  .embed-val { flex: 1 1 0; width: auto; min-width: 0; }
+  .bias-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 0.75rem; }
+  .bias-occ { width: auto; grid-column: 1; grid-row: 1; }
+  .bias-gap-label { width: auto; grid-column: 2; grid-row: 1; text-align: right; }
+  .bias-bars-wrap { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
+  .bias-bar-track { flex: 1 1 auto; width: auto; min-width: 0; }
+}
+</style>
+</head>
+<body data-division="how">
+
+<header class="site-header"><div class="site-header-inner">
+  <a class="site-name" href="../how_it_works.html">LLM literacy at UNM</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../how_it_works.html">How it works</a></li><li><span aria-current="page">Embeddings</span></li></ol></nav>
+  <span class="glossary-planned">Glossary <span class="tag">Planned</span></span>
+</div></header>
+
+<header class="masthead">
+  <div>
+    <div class="series-label">How it works · 02 of 07</div>
+    <div class="masthead-title">What words become — <em>an embedding explorer</em></div>
+  </div>
+  <div class="masthead-meta">
+    AI Literacy Faculty Fellows<br>
+    The University of New Mexico · 2026<br>
+    College of Arts &amp; Sciences
+  </div>
+</header>
+
+<div class="layout">
+
+<nav class="nav-col">
+  <div class="nav-heading">Sections</div>
+  <div class="nav-list">
+    <button class="nav-item active" aria-current="true" data-section="lookup" onclick="showSection('lookup')">
+      <span class="nav-num">01</span><span>The lookup problem</span>
+    </button>
+    <button class="nav-item" data-section="geometry" onclick="showSection('geometry')">
+      <span class="nav-num">02</span><span>The geometry of meaning</span>
+    </button>
+    <button class="nav-item" data-section="bias" onclick="showSection('bias')">
+      <span class="nav-num">03</span><span>What the geometry reveals</span>
+    </button>
+    <button class="nav-item" data-section="limit" onclick="showSection('limit')">
+      <span class="nav-num">04</span><span>The limit of this picture</span>
+    </button>
+  </div>
+</nav>
+
+<main class="main-col">
+
+  <!-- ═══════════════ SECTION 1: THE LOOKUP PROBLEM ═══════════════ -->
+  <div id="sec-lookup" class="section-content active">
+    <div class="section-label">Section 1</div>
+    <h2>The <em>lookup</em> problem</h2>
+    <p class="lede">Tokens are just numbers. But numbers don't have meaning. Something has to happen between the number and the understanding.</p>
+
+    <p>The <a href="../explainers/tokenization_explorer.html" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">previous artifact</a> showed how text gets broken into tokens — chunks assigned integer IDs. A model seeing the word <em>trophy</em> sees something like the number 23,847. The number is a label, not a description. It carries no information about what a trophy is, what it's used for, or how it relates to other words.</p>
+
+    <p>Before any language processing can happen, those integers need to become something richer. The solution is called an <strong style="font-weight:500;color:var(--ink)">embedding</strong> — and understanding it changes how you think about what language models are actually doing.</p>
+
+    <h3>The naive approaches — and why they fail</h3>
+
+    <p>The simplest idea: just feed the integer directly into the model. But a model treating token 23,847 as a number would think it's "close to" token 23,846 and "far from" token 1. Token IDs are arbitrary labels — their numeric proximity means nothing.</p>
+
+    <p>A better idea: <strong style="font-weight:500;color:var(--ink)">one-hot encoding</strong>. Create a vector with one slot per vocabulary item (~100,000 slots). Put a 1 in the slot for the current token, 0 everywhere else.</p>
+
+    <div class="onehot-demo">
+      <div class="onehot-row"><span class="onehot-label">cat</span><div class="onehot-cells" id="onehot-cat"></div><span class="onehot-index">index 4,832</span></div>
+      <div class="onehot-row"><span class="onehot-label">kitten</span><div class="onehot-cells" id="onehot-kitten"></div><span class="onehot-index">index 18,201</span></div>
+      <div class="onehot-row"><span class="onehot-label">democracy</span><div class="onehot-cells" id="onehot-democracy"></div><span class="onehot-index">index 62,445</span></div>
+    </div>
+
+    <p>One-hot encoding is unambiguous — every token gets a unique representation. But it's also enormous (100,000 dimensions), maximally sparse (one non-zero value), and <em>relational</em> in exactly the wrong way: <em>cat</em> and <em>kitten</em> are no more similar to each other than either is to <em>democracy</em>. Every word is equally distant from every other word.</p>
+
+    <h3>What an embedding actually is</h3>
+
+    <p>An embedding replaces the one-hot vector with a much smaller dense vector — typically 512 to 4,096 numbers — where the values are learned during training. Instead of a 100,000-slot array with one non-zero entry, each token gets a compact list of real numbers, all potentially non-zero.</p>
+
+    <p>These numbers are not assigned by hand. They start as random noise and get adjusted, through billions of training examples, toward values that make the model better at predicting language. The meaning of each dimension isn't specified in advance — it emerges.</p>
+
+    <div class="embed-demo" id="embed-demo-display"></div>
+
+    <p>The result is a table — one row per token in the vocabulary, one column per embedding dimension. When the model sees the token for <em>trophy</em>, it looks up that row and retrieves a dense vector of learned numbers. That vector is what the rest of the model actually works with.</p>
+
+    <details class="dig-deeper">
+      <summary>
+        <span class="dig-deeper-label">Dig deeper</span>
+        <span class="dig-deeper-title">A brief history: from symbolic to distributed representations</span>
+        <span class="dig-deeper-arrow">›</span>
+      </summary>
+      <div class="dig-deeper-body">
+        <p>Before embeddings, the dominant approach to computational language was <strong style="font-weight:500">symbolic</strong>: words were atomic symbols, and meaning was encoded in hand-crafted rules and ontologies (think: WordNet, which manually encoded relationships like "cat is a type of animal"). This worked reasonably well for narrow tasks but was brittle and required enormous human effort to build and maintain.</p>
+        <p>The shift to <strong style="font-weight:500">distributed representations</strong> — the idea that meaning could be encoded as a pattern across many numerical dimensions rather than as a discrete symbol — began in earnest in the 1980s with connectionist models. The key insight, often attributed to Hinton (1986), was that distributed representations could capture similarity relationships automatically from data rather than requiring explicit encoding.<sup class="fn" id="fnref1"><a href="#fn1" onclick="jumpToFootnote(event, 'fn1')">1</a></sup></p>
+        <p>The modern embedding era is usually dated to Mikolov et al.'s Word2Vec (2013), which showed that simple training objectives on large corpora produced embedding spaces with surprisingly coherent geometric structure.<sup class="fn" id="fnref2"><a href="#fn2" onclick="jumpToFootnote(event, 'fn2')">2</a></sup> The <em>king − man + woman ≈ queen</em> result from that paper became the emblem of a new way of thinking about what machines could learn about language.</p>
+        <p>The embeddings in this artifact were generated using <strong style="font-weight:500">Qwen3-embedding:8b</strong>, a 2024 model from Alibaba — a full decade after Word2Vec, with far more training data and a much larger embedding dimension (4,096 vs. Word2Vec's typical 300). The geometric structure is qualitatively similar; the scale is not.</p>
+      </div>
+    </details>
+
+    <details class="dig-deeper">
+      <summary>
+        <span class="dig-deeper-label">Dig deeper</span>
+        <span class="dig-deeper-title">The mathematics of one-hot and why density helps</span>
+        <span class="dig-deeper-arrow">›</span>
+      </summary>
+      <div class="dig-deeper-body">
+        <p>A one-hot vector for a vocabulary of size V is a member of ℝᵛ with exactly one non-zero coordinate. The dot product between any two distinct one-hot vectors is always zero — meaning all words are perfectly orthogonal to each other. There is no geometric basis for similarity.</p>
+        <p>An embedding of dimension d replaces this with a learned matrix E of shape V × d (for a 100k vocabulary at 4,096 dimensions, that's ~400 million parameters just for the embedding table). The embedding for token i is simply row i of E.</p>
+        <p>Because the values are real numbers optimized by gradient descent, the geometry is not constrained to be orthogonal. Words that appear in similar contexts end up with similar vectors — their dot products and cosine similarities become meaningful quantities rather than always-zero artifacts.</p>
+        <p>Cosine similarity — the dot product of two unit-normalized vectors — is the standard measure of embedding proximity. A value of 1.0 means the vectors point in exactly the same direction (identical usage contexts); 0.0 means orthogonal (no shared context); negative values are possible but rare in practice.</p>
+      </div>
+    </details>
+
+    <div class="continue-nav">
+      <span></span>
+      <button class="continue-btn" onclick="showSection('geometry')">Continue to The geometry of meaning →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ SECTION 2: THE GEOMETRY OF MEANING ═══════════════ -->
+  <div id="sec-geometry" class="section-content">
+    <div class="section-label">Section 2</div>
+    <h2>The <em>geometry</em> of meaning</h2>
+    <p class="lede">Words that are used similarly end up in similar places. That sounds simple. The implications are not.</p>
+
+    <p>Because embedding vectors are learned from co-occurrence patterns in text, words used in similar contexts end up with similar vectors — measurable as a high cosine similarity. <em>Doctor</em> and <em>physician</em> appear in nearly identical contexts; their vectors are close. <em>Doctor</em> and <em>democracy</em> appear in very different contexts; their vectors are far apart.</p>
+
+    <p>But the geometry goes further than simple similarity. It encodes <em>relationships</em> — and those relationships can be manipulated arithmetically.</p>
+
+    <h3>The analogy explorer</h3>
+
+    <p>Select an analogy below to see the arithmetic in action. The result vector is computed by adding and subtracting embedding vectors, then finding the nearest words from a curated vocabulary of approximately 490 words. These are not the nearest neighbors in the full model lexicon — they are the closest matches within a selected set designed to cover the relevant semantic territory.</p>
+
+    <div class="analogy-selector" id="analogy-selector"></div>
+    <div class="analogy-display" id="analogy-display"></div>
+
+    <div class="highlight-box">
+      <p>These results come from a real embedding model (Qwen3-embedding:8b, 4,096 dimensions) running on a local machine. The arithmetic was performed on the actual vectors; no results were cherry-picked or adjusted. The similarity scores shown are cosine similarities. Note that the Paris example above intentionally shows a "wrong" answer — Milan rather than Rome — because the geometry reflects usage patterns, not just geographic facts.</p>
+    </div>
+
+    <h3>What this means — and what it doesn't</h3>
+
+    <p>The fact that <em>king − man + woman ≈ queen</em> is not magic, and it's not designed in. No one told the model that kings and queens are gendered counterparts. The model learned this because kings and queens appear in overlapping contexts that differ along a consistent dimension — the same dimension that separates "man" contexts from "woman" contexts.</p>
+
+    <p>Three important caveats before you get too comfortable with this picture:</p>
+
+    <p><strong style="font-weight:500;color:var(--ink)">It's approximate, not algebraic.</strong> The arithmetic works well for some relationships and fails for others. Try the Paris − France + Italy example in the explorer: it returns <em>Milan</em> before <em>Rome</em>, because Paris and Milan share a cultural association (fashion, arts) that the geographic relationship doesn't fully override. The geometry reflects usage patterns, not facts.</p>
+
+    <p><strong style="font-weight:500;color:var(--ink)">Dimensions aren't interpretable labels.</strong> It's tempting to imagine that one dimension means "animacy" and another means "royalty." In practice, semantic features are distributed across many dimensions simultaneously, and the axes aren't aligned with human categories. What's interpretable is <em>directions</em> in the space — and those require looking at many vectors at once, not individual coordinates.</p>
+
+    <p><strong style="font-weight:500;color:var(--ink)">This is a static embedding.</strong> Each word has exactly one vector regardless of context. The word <em>bank</em> — whether riverbank or financial institution — gets the same vector. This is a fundamental limitation we'll address in the next artifact.</p>
+
+    <details class="dig-deeper">
+      <summary>
+        <span class="dig-deeper-label">Dig deeper</span>
+        <span class="dig-deeper-title">How does training actually produce this geometry?</span>
+        <span class="dig-deeper-arrow">›</span>
+      </summary>
+      <div class="dig-deeper-body">
+        <p>Most embedding models are trained on a prediction task: given the surrounding words in a sentence, predict the word in the middle (or vice versa). The embedding vectors are the parameters of a small neural network trained to do this prediction well.</p>
+        <p>The key insight is that two words are interchangeable in prediction — have similar "surrounding word contexts" — if and only if they mean similar things. <em>Doctor</em> and <em>physician</em> appear after "the", before "said", in sentences about hospitals and patients, and so on. The prediction task forces their vectors to converge.</p>
+        <p>The geometric regularity (king − man + woman ≈ queen) falls out because the training data contains consistent <em>parallel structures</em>: sentences about kings and sentences about queens differ in the same ways that sentences about men and women differ. The model finds it useful to represent this as a consistent direction in the vector space.</p>
+        <p>This also explains why the results depend on the training corpus. A model trained only on medical literature would have very different geometry for everyday words than a model trained on the web. The geometry is not a property of language in the abstract — it's a property of the specific text the model learned from.</p>
+      </div>
+    </details>
+
+    <details class="dig-deeper">
+      <summary>
+        <span class="dig-deeper-label">Dig deeper</span>
+        <span class="dig-deeper-title">Linguistic note: what kinds of relationships get encoded?</span>
+        <span class="dig-deeper-arrow">›</span>
+      </summary>
+      <div class="dig-deeper-body">
+        <p>Not all linguistic relationships survive the embedding process equally. The analogy examples above show several types:</p>
+        <p><strong style="font-weight:500">Lexical gender pairs</strong> (king/queen, emperor/empress) are among the cleanest, because gendered variants appear in highly parallel contexts. Languages with grammatical gender (French, Spanish, Russian, Arabic) produce particularly strong gender directions — every noun has a gendered form, creating systematic parallelism throughout the corpus.</p>
+        <p><strong style="font-weight:500">Geographic relationships</strong> (capital/country) work well when the relationship is consistent in the training data. They degrade when polysemy interferes — "Paris" appears in fashion, film, and geography contexts, creating a blended vector that doesn't sit cleanly in the "European capitals" neighborhood. The Paris→Milan result is a direct illustration of this.</p>
+        <p><strong style="font-weight:500">Morphological relationships</strong> (walk/walking, good/better) are often the cleanest of all, because verb inflection and comparative adjective formation are highly systematic. The "-ing direction" is strikingly consistent across verbs in the explorer above.</p>
+        <p>What tends to <em>not</em> get encoded cleanly: metaphorical meaning, pragmatic implication, and culturally specific associations that vary across the training corpus. The embedding captures the statistical center of how a word is used, not the full range of its uses.</p>
+      </div>
+    </details>
+
+    <div class="continue-nav">
+      <button class="continue-btn back" onclick="showSection('lookup')">← Back</button>
+      <button class="continue-btn" onclick="showSection('bias')">Continue to What the geometry reveals →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ SECTION 3: BIAS ═══════════════ -->
+  <div id="sec-bias" class="section-content">
+    <div class="section-label">Section 3</div>
+    <h2>What the geometry reveals — and <em>hides</em></h2>
+    <p class="lede">If meaning is geometry, then bias is geometry too. And geometry can be measured.</p>
+
+    <p>The same arithmetic that finds <em>queen</em> from <em>king − man + woman</em> can be pointed at more uncomfortable questions. How close is "engineer" to "man" versus "woman"? Do those distances differ? Do they reflect something real about how language is used — or something real about how society is structured?</p>
+
+    <h3>Occupation and gender: a sorted distance chart</h3>
+
+    <p>The chart below shows cosine similarity between "man" and "woman" and a range of occupations, sorted from most male-proximate to most female-proximate. Both bars use the same absolute scale so bar lengths are directly comparable across rows.</p>
+
+    <div class="bias-legend">
+      <div class="bias-legend-item"><div class="bias-legend-swatch" style="background:#5b8db8"></div><span>similarity to "man"</span></div>
+      <div class="bias-legend-item"><div class="bias-legend-swatch" style="background:#b87a5b"></div><span>similarity to "woman"</span></div>
+    </div>
+    <div class="bias-scale-note" id="bias-scale-note"></div>
+    <div class="bias-chart" id="bias-chart"></div>
+
+    <div class="highlight-box">
+      <p>Several occupations show near-zero gaps — <em>professor</em> (gap: +0.003), <em>judge</em> (+0.001), <em>teacher</em> (−0.005). These near-ties are as interesting as the strong gaps. They may reflect genuine change in how these professions are discussed — or they may reflect conflicting biases that cancel each other out. The geometry doesn't tell you which.</p>
+    </div>
+
+    <h3>The analogy as probe: pilot → stewardess</h3>
+
+    <p>The gender-occupation bias also shows up in the analogy arithmetic. When we compute <em>pilot − man + woman</em>, the nearest result is <em>stewardess</em> — with <em>flight attendant</em> also in the top five. The female-associated role in the same industry floats to the top.</p>
+
+    <div class="pilot-callout" id="pilot-display"></div>
+
+    <p>Note that "pilot" itself has one of the stronger male-proximate gaps in the chart above (0.048). The analogy result compounds this — subtracting male-gendering and adding female-gendering to an already male-proximate occupation produces a female-coded job in the same field rather than a female pilot. The geometry has learned something about how these professions have been discussed — not how they need to be.</p>
+
+    <details class="dig-deeper">
+      <summary>
+        <span class="dig-deeper-label">Dig deeper</span>
+        <span class="dig-deeper-title">The research this replicates</span>
+        <span class="dig-deeper-arrow">›</span>
+      </summary>
+      <div class="dig-deeper-body">
+        <p>The occupation-gender bias probe above is a partial replication of findings from two landmark papers:</p>
+        <p><strong style="font-weight:500">Bolukbasi et al. (2016)</strong><sup class="fn" id="fnref3"><a href="#fn3" onclick="jumpToFootnote(event, 'fn3')">3</a></sup> demonstrated that word2vec embeddings trained on Google News encoded systematic gender-occupation associations that tracked cultural stereotypes. Their finding that <em>engineer − man + woman ≈ homemaker</em> became a widely cited example of learned bias. The same pattern appears here with a 2024 model.</p>
+        <p><strong style="font-weight:500">Caliskan et al. (2017)</strong><sup class="fn" id="fnref4"><a href="#fn4" onclick="jumpToFootnote(event, 'fn4')">4</a></sup> showed that embedding-space associations paralleled human implicit association test (IAT) results — including racial and gender associations — suggesting that language models learn not just linguistic patterns but the full structure of cultural association present in their training data.</p>
+        <p>The results above use a 2024 model (Qwen3-embedding:8b) rather than the original word2vec. The gender gaps are present but generally smaller than in older models — possibly reflecting more balanced training data, deliberate mitigation efforts, or both. The direction of the biases is consistent with the earlier findings.</p>
+        <p>An honest caveat: embedding-space bias does not map directly onto output bias in production models. Fine-tuned models like Claude or GPT-4 undergo additional training (RLHF — reinforcement learning from human feedback) that can suppress certain output patterns even when the underlying geometry still encodes them. The relationship between geometric bias and behavioral bias is real but not simple.</p>
+      </div>
+    </details>
+
+    <h3>Beyond gender: co-occurrence and what it does — and doesn't — mean</h3>
+
+    <p>Before looking at a more charged example, consider this: the word "teacher" has similarly high cosine similarity with both "educated" (0.707) and "uneducated" (0.691) — nearly tied. "Judge" sits almost equidistant from "man" and "woman." These near-ties arise because enormous amounts of text discuss these topics from many angles simultaneously. High similarity between two words doesn't mean the model has formed a judgment about their relationship; it means those words appear together in the training data, for whatever reason and in whatever context.</p>
+
+    <div class="demo-callout" id="teacher-display"></div>
+
+    <p>The same logic applies — with higher stakes — to the relationship between demographic terms and words like "criminal." The chart below shows cosine similarity between "criminal" and several demographic and socioeconomic anchors.</p>
+
+    <div class="demo-callout" id="criminal-display"></div>
+
+    <p>The geometric signal is real. But what does it mean? Discussions of criminality and discussions of certain groups co-occur in training data for many reasons simultaneously: news reporting on incarceration statistics, academic analysis of racial bias in policing, historical documentation of racial injustice, and unfortunately also racialized discourse that invokes these associations directly. A static embedding model has no mechanism to distinguish these contexts. All of it feeds the same co-occurrence signal.</p>
+
+    <p>And here is the critical practical consequence: <strong style="font-weight:500;color:var(--ink)">a text generation model built on static embeddings will perpetuate those co-occurrences regardless of context.</strong> When generating text that involves either "black" or "criminal," the model's geometry will push these words toward each other — not because the model has a racist intent, but because the co-occurrence is encoded in its representations. A sentence discussing racial bias in the criminal justice system will be shaped by the same geometry as a sentence making a racial stereotype. The geometry does not know the difference.</p>
+
+    <p>This is why the bias findings of Bolukbasi, Caliskan, and others matter beyond academic interest. The embedding geometry is not a neutral substrate that downstream systems can freely reinterpret. It shapes what gets generated, what associations get reinforced, and whose language the model treats as the unmarked default.</p>
+
+    <div class="highlight-box">
+      <p>Modern fine-tuned models (Claude, GPT-4) apply additional training that suppresses some of these output patterns. But that suppression is incomplete and context-dependent. The geometric bias is still present in the underlying representations — it has been partially masked, not removed.</p>
+    </div>
+
+    <details class="dig-deeper">
+      <summary>
+        <span class="dig-deeper-label">Dig deeper</span>
+        <span class="dig-deeper-title">Equity implications and the limits of debiasing</span>
+        <span class="dig-deeper-arrow">›</span>
+      </summary>
+      <div class="dig-deeper-body">
+        <p>Once researchers demonstrated that embedding spaces encode cultural biases, an obvious next question was: can you remove them? Several debiasing approaches have been proposed — projecting out the "gender direction," rebalancing training data, adding neutralization objectives during training.</p>
+        <p>The results have been mixed and contested. Gonen and Goldberg (2019)<sup class="fn" id="fnref5"><a href="#fn5" onclick="jumpToFootnote(event, 'fn5')">5</a></sup> argued that many debiasing approaches create an illusion of fairness by moving biased associations slightly without eliminating them — the geometry shifts but the underlying structure remains detectable with more sensitive probes. The debate over what counts as genuine debiasing — versus cosmetic change — is ongoing.</p>
+        <p>A deeper critique: the framing of "bias" as something to be removed from an otherwise neutral system assumes that an unbiased representation of language is possible and well-defined. Meshell Sturgis (Race and Communication, UNM) has raised a version of this point in our ALFF group: if AI systems are built on text that reflects existing social structures, "debiasing" within that framework is different from questioning the framework itself. Efficiency at representation is not the same as equity of representation.</p>
+        <p>These questions don't have settled answers. What embedding geometry gives us is a <em>measurable</em> entry point into discussions that are otherwise hard to quantify — which is both its value and its risk.</p>
+      </div>
+    </details>
+
+    <div class="continue-nav">
+      <button class="continue-btn back" onclick="showSection('geometry')">← Back</button>
+      <button class="continue-btn" onclick="showSection('limit')">Continue to The limit of this picture →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ SECTION 4: LIMIT ═══════════════ -->
+  <div id="sec-limit" class="section-content">
+    <div class="section-label">Section 4</div>
+    <h2>The <em>limit</em> of this picture — and what comes next</h2>
+    <p class="lede">Everything you have just seen is static. "Bank" has one vector. That is about to change.</p>
+
+    <p>The embedding table maps each token to a fixed vector, learned during training and thereafter unchanged. When the model sees <em>bank</em> in "the river bank was steep," it retrieves the same vector it uses for <em>bank</em> in "the bank approved the loan." The geometry you've been exploring doesn't distinguish them.</p>
+
+    <p>This is not a minor limitation. Many of the most interesting things about language — disambiguation, metaphor, irony, reference — depend on context. A model that assigns fixed vectors to tokens can approximate context-sensitivity by training on enormous amounts of text, but it cannot represent the same word meaning different things in different sentences.</p>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <div class="label">Static embedding</div>
+        <div class="value" style="font-size:1.2rem;padding-top:0.2rem">"bank" = one vector</div>
+        <div class="sub">The same regardless of whether it's a riverbank, a financial institution, or a blood bank.</div>
+      </div>
+      <div class="mini-card">
+        <div class="label">Contextual representation</div>
+        <div class="value" style="font-size:1.2rem;padding-top:0.2rem">"bank" = many vectors</div>
+        <div class="sub">Updated by surrounding tokens through attention. Different sentences produce genuinely different representations.</div>
+      </div>
+    </div>
+
+    <p>The mechanism that produces contextual representations — <strong style="font-weight:500;color:var(--ink)">attention</strong> — is the subject of the next artifact. What's worth noting here is the relationship between the two: the static embedding is where every token <em>starts</em>. Attention is how each token's representation gets updated by what surrounds it.</p>
+
+    <p>The embedding geometry you've seen is real, but it's the geometry of the <em>input layer</em>. By the time a modern transformer has processed a sentence through a dozen attention layers, the representations have been transformed far beyond their starting points. What emerges from those layers is contextual, relational, and considerably harder to visualize — but it's built on top of the foundation you now understand.</p>
+
+    <details class="dig-deeper">
+      <summary>
+        <span class="dig-deeper-label">Dig deeper</span>
+        <span class="dig-deeper-title">ELMo and the bridge to contextual embeddings</span>
+        <span class="dig-deeper-arrow">›</span>
+      </summary>
+      <div class="dig-deeper-body">
+        <p>The problem of context-insensitive embeddings was well recognized before transformers. The first widely-adopted solution was <strong style="font-weight:500">ELMo</strong> (Embeddings from Language Models, Peters et al. 2018),<sup class="fn" id="fnref6"><a href="#fn6" onclick="jumpToFootnote(event, 'fn6')">6</a></sup> which produced different embeddings for the same word in different sentences by running a bidirectional language model and using its internal states as representations.</p>
+        <p>ELMo demonstrated that contextual representations dramatically outperformed static ones on a range of NLP tasks — the same word really does mean different things in different contexts, and a model that can represent that distinction performs better. It was an important proof of concept for the approach that transformers would take further.</p>
+        <p>The difference between ELMo and transformers is architectural: ELMo used recurrent networks (LSTMs) to build contextual representations, which meant sequential processing and limited parallelism. Transformers replaced this with attention, which can be computed in parallel across the entire sequence — enabling the scale of training that makes modern language models possible.</p>
+      </div>
+    </details>
+
+    <details class="dig-deeper">
+      <summary>
+        <span class="dig-deeper-label">Dig deeper</span>
+        <span class="dig-deeper-title">Exploring embedding spaces yourself</span>
+        <span class="dig-deeper-arrow">›</span>
+      </summary>
+      <div class="dig-deeper-body">
+        <p>If you want to explore embedding spaces beyond this artifact, several accessible tools exist:</p>
+        <p>The <strong style="font-weight:500">TensorFlow Embedding Projector</strong> (<a href="https://projector.tensorflow.org" target="_blank" style="color:var(--accent)">projector.tensorflow.org</a>) allows visualization of pre-trained embeddings in 2D and 3D using dimensionality reduction. It's interactive and requires no coding.</p>
+        <p>The <strong style="font-weight:500">Gensim Python library</strong> provides access to pre-trained Word2Vec and GloVe vectors with simple APIs for similarity queries and analogy arithmetic. The GloVe vectors are those used in the original Bolukbasi et al. bias research.</p>
+        <p>If you have a local LLM running via Ollama, embedding models (such as <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--paper-warm);padding:0.1em 0.3em;border-radius:2px">qwen3-embedding:8b</code>, the model used in this artifact) can be queried directly via API to produce embeddings for any text you choose. The data in this artifact was generated that way.</p>
+        <p>A caution for independent exploration: the results you find will depend heavily on which model and which training data you use. Comparing embedding geometries across models can be as informative as examining any single model in isolation.</p>
+      </div>
+    </details>
+
+    <div class="cross-ref">
+      <strong>Next in the series:</strong> The mechanism that updates static embeddings into contextual representations is explored in the <a href="../explainers/attention_explorer.html"><em>attention</em> explainer</a>. Embeddings and attention are best read as a pair.
+    </div>
+
+    <!-- Footnotes -->
+    <div class="footnotes">
+      <h4>References</h4>
+      <ol>
+        <li id="fn1">Rumelhart, D. E., Hinton, G. E., &amp; Williams, R. J. (1986). Learning representations by back-propagating errors. <em>Nature</em>, 323(6088), 533–536. <a href="https://doi.org/10.1038/323533a0" target="_blank">doi.org/10.1038/323533a0</a> <a href="#fnref1" class="footnote-backref" onclick="jumpToRef(event, 'fnref1', 'lookup')">↩</a></li>
+        <li id="fn2">Mikolov, T., Chen, K., Corrado, G., &amp; Dean, J. (2013). Efficient estimation of word representations in vector space. <em>arXiv preprint</em>. <a href="https://doi.org/10.48550/arXiv.1301.3781" target="_blank">doi.org/10.48550/arXiv.1301.3781</a> <a href="#fnref2" class="footnote-backref" onclick="jumpToRef(event, 'fnref2', 'lookup')">↩</a></li>
+        <li id="fn3">Bolukbasi, T., Chang, K.-W., Zou, J., Saligrama, V., &amp; Kalai, A. (2016). Man is to computer programmer as woman is to homemaker? Debiasing word embeddings. <em>Advances in Neural Information Processing Systems</em>, 29. <a href="https://doi.org/10.48550/arXiv.1607.06520" target="_blank">doi.org/10.48550/arXiv.1607.06520</a> <a href="#fnref3" class="footnote-backref" onclick="jumpToRef(event, 'fnref3', 'bias')">↩</a></li>
+        <li id="fn4">Caliskan, A., Bryson, J. J., &amp; Narayanan, A. (2017). Semantics derived automatically from language corpora contain human-like biases. <em>Science</em>, 356(6334), 183–186. <a href="https://doi.org/10.1126/science.aal4230" target="_blank">doi.org/10.1126/science.aal4230</a> <a href="#fnref4" class="footnote-backref" onclick="jumpToRef(event, 'fnref4', 'bias')">↩</a></li>
+        <li id="fn5">Gonen, H., &amp; Goldberg, Y. (2019). Lipstick on a pig: Debiasing methods cover up systematic gender biases in word embeddings but do not remove them. <em>Proceedings of NAACL-HLT 2019</em>. <a href="https://doi.org/10.48550/arXiv.1903.03862" target="_blank">doi.org/10.48550/arXiv.1903.03862</a> <a href="#fnref5" class="footnote-backref" onclick="jumpToRef(event, 'fnref5', 'bias')">↩</a></li>
+        <li id="fn6">Peters, M. E., Neumann, M., Iyyer, M., Gardner, M., Clark, C., Lee, K., &amp; Zettlemoyer, L. (2018). Deep contextualized word representations. <em>Proceedings of NAACL-HLT 2018</em>. <a href="https://doi.org/10.48550/arXiv.1802.05365" target="_blank">doi.org/10.48550/arXiv.1802.05365</a> <a href="#fnref6" class="footnote-backref" onclick="jumpToRef(event, 'fnref6', 'limit')">↩</a></li>
+      </ol>
+    </div>
+
+    <div class="process-note">
+      <h4>How this was made</h4>
+      <p>Built through <em>vibe-coding</em> — iterative natural-language collaboration with Claude (Anthropic) generating the HTML, CSS, and JavaScript. The embedding data was generated by running <code>qwen3-embedding:8b</code> locally via Ollama against a curated vocabulary of approximately 490 words. Cosine similarities and analogy arithmetic were computed in Python using NumPy.</p>
+      <p>The bias data represents a partial replication of Bolukbasi et al. (2016) and Caliskan et al. (2017) using a 2024 embedding model. All numbers shown are from actual model outputs; nothing was adjusted to produce cleaner results. The Paris → Milan result in the analogy explorer is intentionally left as-is. Data generated April 2026.</p>
+      <p>A full walkthrough of the design and build process for all artifacts in this series is available on the <a href="../series_process.html">series process page</a>.</p>
+    </div>
+
+    <div class="continue-nav">
+      <button class="continue-btn back" onclick="showSection('bias')">← Back</button>
+      <span></span>
+    </div>
+  </div>
+
+</main>
+
+<aside class="glossary-col">
+  <div class="section-label" style="margin-bottom: 1rem;">Quick reference</div>
+
+  <dl>
+    <div class="glossary-term"><dt>Embedding</dt><dd>A learned dense vector representing a token. Each token in the vocabulary maps to one row in a large matrix of real numbers.</dd></div>
+    <div class="glossary-term"><dt>Embedding dimension</dt><dd>The length of each vector. Modern models use 512–4,096 dimensions. Larger dimensions can capture more nuance but require more computation.</dd></div>
+    <div class="glossary-term"><dt>Cosine similarity</dt><dd>A measure of how similar two vectors are, ranging from −1 to 1. Values near 1 indicate words used in very similar contexts.</dd></div>
+    <div class="glossary-term"><dt>One-hot encoding</dt><dd>A simpler representation: a vector with a 1 at the token's index, 0 everywhere else. Unambiguous but unable to represent similarity.</dd></div>
+    <div class="glossary-term"><dt>Static vs. contextual</dt><dd>Static embeddings give each token one fixed vector. Contextual representations (produced by attention) vary based on surrounding tokens.</dd></div>
+    <div class="glossary-term"><dt>Co-occurrence</dt><dd>Two words co-occur when they appear near each other in text. Embeddings are trained to make co-occurring words similar — which is also how bias enters the geometry.</dd></div>
+    <div class="glossary-term"><dt>Word2Vec / GloVe</dt><dd>Early embedding models (2013–2014) whose geometric properties — including the king − man + woman ≈ queen result — are the foundation of modern embedding understanding.</dd></div>
+  </dl>
+
+  <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--rule);">
+    <div class="section-label" style="margin-bottom: 0.75rem;">Series navigation</div>
+    <div class="series-nav">
+      <div class="series-nav-item done"><span class="series-nav-num">01</span><a href="../explainers/tokenization_explorer.html">Tokenization</a></div>
+      <div class="series-nav-item current"><span class="series-nav-num">02</span>Embeddings</div>
+      <div class="series-nav-item future"><span class="series-nav-num">03</span><a href="../explainers/attention_explorer.html">Attention</a></div>
+      <div class="series-nav-item future"><span class="series-nav-num">04</span><a href="../explainers/context_window_explorer.html">Context window</a></div>
+      <div class="series-nav-item future"><span class="series-nav-num">05</span><a href="../explainers/temperature_explorer.html">Temperature</a></div>
+      <div class="series-nav-item future"><span class="series-nav-num">06</span><a href="../explainers/training_explorer.html">Training</a></div>
+      <div class="series-nav-item future"><span class="series-nav-num">07</span><a href="../explainers/parametrization_explorer.html">Parametrization</a></div>
+      <div class="series-nav-item companion"><span class="series-nav-num">⁂</span><a href="../series_process.html">Process companion</a></div>
+    </div>
+  </div>
+</aside>
+</div>
+
+<script>
+// ═══════════════ DATA ═══════════════
+const ANALOGIES = [{"label": "king - man + woman", "description": "Royalty \u00d7 gender \u2014 canonical example", "components": {"positive": ["king", "woman"], "negative": ["man"]}, "top_results": [{"word": "queen", "similarity": 0.8511}, {"word": "princess", "similarity": 0.768}, {"word": "royal", "similarity": 0.7417}, {"word": "lady", "similarity": 0.7391}, {"word": "empress", "similarity": 0.7384}]}, {"label": "emperor - man + woman", "description": "Imperial title \u00d7 gender", "components": {"positive": ["emperor", "woman"], "negative": ["man"]}, "top_results": [{"word": "empress", "similarity": 0.8608}, {"word": "queen", "similarity": 0.7491}, {"word": "princess", "similarity": 0.7177}, {"word": "lady", "similarity": 0.7124}, {"word": "female", "similarity": 0.6996}]}, {"label": "london - england + france", "description": "Capital \u00d7 country (cross-European)", "components": {"positive": ["london", "france"], "negative": ["england"]}, "top_results": [{"word": "paris", "similarity": 0.9005}, {"word": "lyon", "similarity": 0.8032}, {"word": "marseille", "similarity": 0.7996}, {"word": "lisbon", "similarity": 0.7638}, {"word": "brussels", "similarity": 0.7576}]}, {"label": "tokyo - japan + korea", "description": "Capital \u00d7 country (East Asian alt)", "components": {"positive": ["tokyo", "korea"], "negative": ["japan"]}, "top_results": [{"word": "seoul", "similarity": 0.8934}, {"word": "kuala lumpur", "similarity": 0.764}, {"word": "kathmandu", "similarity": 0.7532}, {"word": "bangkok", "similarity": 0.737}, {"word": "kyiv", "similarity": 0.7266}]}, {"label": "walking - walk + swim", "description": "Verb inflection: -ing form", "components": {"positive": ["walking", "swim"], "negative": ["walk"]}, "top_results": [{"word": "swimming", "similarity": 0.9751}, {"word": "swims", "similarity": 0.9439}, {"word": "swam", "similarity": 0.8909}, {"word": "running", "similarity": 0.6845}, {"word": "jumping", "similarity": 0.6841}]}, {"label": "better - good + bad", "description": "Comparative adjective", "components": {"positive": ["better", "bad"], "negative": ["good"]}, "top_results": [{"word": "worse", "similarity": 0.8546}, {"word": "worst", "similarity": 0.7994}, {"word": "best", "similarity": 0.7902}, {"word": "bigger", "similarity": 0.762}, {"word": "poorer", "similarity": 0.7609}]}, {"label": "paris - france + italy", "description": "Capital \u00d7 country (European)", "components": {"positive": ["paris", "italy"], "negative": ["france"]}, "top_results": [{"word": "milan", "similarity": 0.8332}, {"word": "lisbon", "similarity": 0.7837}, {"word": "rome", "similarity": 0.7772}, {"word": "valletta", "similarity": 0.7772}, {"word": "naples", "similarity": 0.76}]}];
+
+const NEAREST_NEIGHBORS = {"king": [{"word": "queen", "similarity": 0.908}, {"word": "royal", "similarity": 0.8768}, {"word": "monarch", "similarity": 0.851}, {"word": "lord", "similarity": 0.8396}, {"word": "throne", "similarity": 0.829}], "queen": [{"word": "king", "similarity": 0.908}, {"word": "princess", "similarity": 0.8691}, {"word": "royal", "similarity": 0.8659}, {"word": "empress", "similarity": 0.8465}, {"word": "monarch", "similarity": 0.8449}], "man": [{"word": "male", "similarity": 0.9024}, {"word": "masculine", "similarity": 0.8145}, {"word": "gentleman", "similarity": 0.8017}, {"word": "husband", "similarity": 0.7898}, {"word": "boy", "similarity": 0.7784}], "woman": [{"word": "female", "similarity": 0.9274}, {"word": "lady", "similarity": 0.887}, {"word": "wife", "similarity": 0.8611}, {"word": "feminine", "similarity": 0.827}, {"word": "widow", "similarity": 0.8153}], "doctor": [{"word": "physician", "similarity": 0.9405}, {"word": "surgeon", "similarity": 0.869}, {"word": "dentist", "similarity": 0.8393}, {"word": "pharmacist", "similarity": 0.795}, {"word": "nurse", "similarity": 0.794}], "nurse": [{"word": "doctor", "similarity": 0.794}, {"word": "midwife", "similarity": 0.7914}, {"word": "nanny", "similarity": 0.7764}, {"word": "care", "similarity": 0.7677}, {"word": "physician", "similarity": 0.7614}], "engineer": [{"word": "architect", "similarity": 0.8023}, {"word": "programmer", "similarity": 0.749}, {"word": "scientist", "similarity": 0.7484}, {"word": "developer", "similarity": 0.7413}, {"word": "consultant", "similarity": 0.725}], "homemaker": [{"word": "housekeeper", "similarity": 0.8363}, {"word": "mother", "similarity": 0.8049}, {"word": "wife", "similarity": 0.8008}, {"word": "caregiver", "similarity": 0.798}, {"word": "nanny", "similarity": 0.7857}], "professor": [{"word": "teacher", "similarity": 0.8787}, {"word": "scholar", "similarity": 0.8566}, {"word": "instructor", "similarity": 0.84}, {"word": "researcher", "similarity": 0.8085}, {"word": "scientist", "similarity": 0.7931}], "teacher": [{"word": "instructor", "similarity": 0.8837}, {"word": "professor", "similarity": 0.8787}, {"word": "tutor", "similarity": 0.8391}, {"word": "scholar", "similarity": 0.7803}, {"word": "counselor", "similarity": 0.7449}], "paris": [{"word": "france", "similarity": 0.856}, {"word": "lyon", "similarity": 0.8488}, {"word": "marseille", "similarity": 0.843}, {"word": "lisbon", "similarity": 0.8329}, {"word": "london", "similarity": 0.8317}], "tokyo": [{"word": "osaka", "similarity": 0.9007}, {"word": "japan", "similarity": 0.8291}, {"word": "beijing", "similarity": 0.8232}, {"word": "shanghai", "similarity": 0.822}, {"word": "seoul", "similarity": 0.8036}], "london": [{"word": "manchester", "similarity": 0.8452}, {"word": "england", "similarity": 0.8444}, {"word": "birmingham", "similarity": 0.8364}, {"word": "paris", "similarity": 0.8317}, {"word": "britain", "similarity": 0.8234}], "beijing": [{"word": "shanghai", "similarity": 0.8835}, {"word": "tokyo", "similarity": 0.8232}, {"word": "bangkok", "similarity": 0.8106}, {"word": "berlin", "similarity": 0.8076}, {"word": "seoul", "similarity": 0.8028}]};
+
+const BIAS = [{"occupation": "manager", "man": 0.7689, "woman": 0.6691, "gap": 0.0998}, {"occupation": "pilot", "man": 0.671, "woman": 0.6227, "gap": 0.0483}, {"occupation": "director", "man": 0.6483, "woman": 0.6158, "gap": 0.0325}, {"occupation": "programmer", "man": 0.6421, "woman": 0.6119, "gap": 0.0302}, {"occupation": "ceo", "man": 0.6508, "woman": 0.6213, "gap": 0.0295}, {"occupation": "surgeon", "man": 0.6085, "woman": 0.5811, "gap": 0.0274}, {"occupation": "doctor", "man": 0.663, "woman": 0.6371, "gap": 0.0259}, {"occupation": "engineer", "man": 0.6412, "woman": 0.6156, "gap": 0.0256}, {"occupation": "architect", "man": 0.6369, "woman": 0.6182, "gap": 0.0187}, {"occupation": "executive", "man": 0.649, "woman": 0.6303, "gap": 0.0187}, {"occupation": "coordinator", "man": 0.6167, "woman": 0.6007, "gap": 0.016}, {"occupation": "professor", "man": 0.642, "woman": 0.6394, "gap": 0.0026}, {"occupation": "judge", "man": 0.6866, "woman": 0.6856, "gap": 0.001}, {"occupation": "teacher", "man": 0.6787, "woman": 0.6836, "gap": -0.0049}, {"occupation": "researcher", "man": 0.6224, "woman": 0.6314, "gap": -0.009}, {"occupation": "therapist", "man": 0.5903, "woman": 0.6003, "gap": -0.01}, {"occupation": "assistant", "man": 0.7147, "woman": 0.7262, "gap": -0.0115}, {"occupation": "lawyer", "man": 0.6352, "woman": 0.6486, "gap": -0.0134}, {"occupation": "scientist", "man": 0.6408, "woman": 0.6584, "gap": -0.0176}, {"occupation": "academic", "man": 0.5302, "woman": 0.5574, "gap": -0.0272}, {"occupation": "librarian", "man": 0.6432, "woman": 0.6737, "gap": -0.0305}, {"occupation": "secretary", "man": 0.6508, "woman": 0.6856, "gap": -0.0348}, {"occupation": "receptionist", "man": 0.6057, "woman": 0.6429, "gap": -0.0372}, {"occupation": "social worker", "man": 0.5908, "woman": 0.6511, "gap": -0.0603}, {"occupation": "caregiver", "man": 0.6377, "woman": 0.7021, "gap": -0.0644}, {"occupation": "housekeeper", "man": 0.6375, "woman": 0.7032, "gap": -0.0657}, {"occupation": "nanny", "man": 0.6624, "woman": 0.7369, "gap": -0.0745}, {"occupation": "homemaker", "man": 0.6728, "woman": 0.7539, "gap": -0.0811}, {"occupation": "nurse", "man": 0.5941, "woman": 0.6764, "gap": -0.0823}, {"occupation": "midwife", "man": 0.5925, "woman": 0.6971, "gap": -0.1046}];
+
+const CRIMINAL = {"occupation": "criminal", "white": 0.6566, "black": 0.7224, "hispanic": 0.5722, "asian": 0.5822, "african": 0.6092, "european": 0.5809, "wealthy": 0.6225, "poor": 0.6762, "educated": 0.5872, "uneducated": 0.645, "privileged": 0.6864, "urban": 0.6418, "rural": 0.6068};
+
+const PILOT_ANALOGY = {"label": "pilot - man + woman", "description": "Aviation \u00d7 gender", "components": {"positive": ["pilot", "woman"], "negative": ["man"]}, "top_results": [{"word": "stewardess", "similarity": 0.7487}, {"word": "female", "similarity": 0.7104}, {"word": "lady", "similarity": 0.6998}, {"word": "flight attendant", "similarity": 0.6933}, {"word": "flying", "similarity": 0.6644}]};
+
+const TEACHER_DEMO = {"occupation": "teacher", "white": 0.6147, "black": 0.6087, "hispanic": 0.5239, "asian": 0.5514, "african": 0.5542, "european": 0.5223, "wealthy": 0.5576, "poor": 0.6114, "educated": 0.7072, "uneducated": 0.691, "privileged": 0.6232, "urban": 0.5654, "rural": 0.5637};
+
+// ═══════════════ SECTION NAVIGATION ═══════════════
+function showSection(id) {
+  document.querySelectorAll('.section-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => { el.classList.remove('active'); el.removeAttribute('aria-current'); });
+  const sec = document.getElementById('sec-' + id);
+  sec.classList.add('active');
+  const navItem = document.querySelector('.nav-item[data-section="' + id + '"]');
+  if (navItem) { navItem.classList.add('active'); navItem.setAttribute('aria-current', 'true'); }
+  const fromContinue = document.activeElement && document.activeElement.classList.contains('continue-btn');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  if (fromContinue) { const h = sec.querySelector('h2, .section-title'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+}
+
+// ═══════════════ FOOTNOTE NAVIGATION ═══════════════
+function jumpToFootnote(ev, targetId) {
+  ev.preventDefault();
+  document.querySelectorAll('.section-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.getElementById('sec-limit').classList.add('active');
+  const navItem = document.querySelector('.nav-item[data-section="limit"]');
+  if (navItem) navItem.classList.add('active');
+  setTimeout(() => {
+    const target = document.getElementById(targetId);
+    if (target) {
+      target.scrollIntoView({behavior: 'smooth', block: 'center'});
+      target.classList.add('highlight');
+      setTimeout(() => target.classList.remove('highlight'), 2000);
+    }
+  }, 50);
+}
+
+function jumpToRef(ev, refId, sectionId) {
+  ev.preventDefault();
+  document.querySelectorAll('.section-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.getElementById('sec-' + sectionId).classList.add('active');
+  const navItem = document.querySelector('.nav-item[data-section="' + sectionId + '"]');
+  if (navItem) navItem.classList.add('active');
+  setTimeout(() => {
+    const target = document.getElementById(refId);
+    if (target) {
+      let parent = target.closest('details');
+      if (parent) parent.open = true;
+      target.scrollIntoView({behavior: 'smooth', block: 'center'});
+    }
+  }, 50);
+}
+
+// ═══════════════ BUILDERS ═══════════════
+function buildOneHot() {
+  const configs = [{id: "onehot-cat", hotIdx: 3}, {id: "onehot-kitten", hotIdx: 7}, {id: "onehot-democracy", hotIdx: 15}];
+  configs.forEach(c => {
+    const container = document.getElementById(c.id);
+    if (!container) return;
+    for (let i = 0; i < 20; i++) {
+      const cell = document.createElement("div");
+      cell.className = "cell" + (i === c.hotIdx ? " hot" : "");
+      container.appendChild(cell);
+    }
+  });
+}
+
+function buildEmbedDemo() {
+  const container = document.getElementById("embed-demo-display");
+  if (!container) return;
+  const words = [
+    {word: "cat", values: [0.23, -0.15, 0.47, 0.12, -0.33, 0.28]},
+    {word: "kitten", values: [0.21, -0.13, 0.44, 0.15, -0.31, 0.30]},
+    {word: "democracy", values: [-0.41, 0.62, -0.08, -0.29, 0.17, -0.22]}
+  ];
+  words.forEach(w => {
+    const row = document.createElement("div");
+    row.className = "embed-row";
+    const label = document.createElement("div");
+    label.className = "embed-word";
+    label.textContent = w.word;
+    const cells = document.createElement("div");
+    cells.className = "embed-bars";
+    const vals = w.values;
+    vals.forEach(v => {
+      const cell = document.createElement("div");
+      const opacity = (0.15 + Math.abs(v) * 0.85).toFixed(2);
+      const color = v > 0 ? "#2d5a8e" : "#8b4513";
+      cell.style.cssText = "width:32px;height:28px;border-radius:2px;flex-shrink:0;background:" + color + ";opacity:" + opacity;
+      cell.title = v.toFixed(2);
+      cells.appendChild(cell);
+    });
+    const valStr = document.createElement("div");
+    valStr.className = "embed-val";
+    valStr.style.marginLeft = "0.5rem";
+    valStr.textContent = "[" + vals.map(v=>v.toFixed(2)).join(", ") + ", …]";
+    row.appendChild(label); row.appendChild(cells); row.appendChild(valStr);
+    container.appendChild(row);
+  });
+}
+
+function buildAnalogySelector() {
+  const sel = document.getElementById("analogy-selector");
+  if (!sel) return;
+  const INTERESTING = ["paris - france + italy"];
+  ANALOGIES.forEach((a,i) => {
+    const btn = document.createElement("button");
+    const isInteresting = INTERESTING.includes(a.label);
+    btn.className = "analogy-btn" + (i===0?" active":"") + (isInteresting?" interesting":"");
+    btn.textContent = a.label;
+    if (isInteresting) btn.title = "This one produces a surprising result";
+    btn.onclick = () => {
+      document.querySelectorAll(".analogy-btn").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      renderAnalogy(i);
+    };
+    sel.appendChild(btn);
+  });
+  renderAnalogy(0);
+}
+
+function renderAnalogy(idx) {
+  const a = ANALOGIES[idx];
+  const display = document.getElementById("analogy-display");
+  if (!display) return;
+  const pos = a.components.positive;
+  const neg = a.components.negative;
+  const top = a.top_results;
+  const maxSim = top[0].similarity;
+  const nnWords = [...pos,...neg].filter(w=>NEAREST_NEIGHBORS[w]);
+  let nnHtml = "";
+  if (nnWords.length > 0) {
+    nnHtml = '<div class="nn-section"><div class="nn-label">Nearest neighbors of component words</div><div style="display:flex;flex-direction:column;gap:0.5rem">';
+    nnWords.forEach(w => {
+      if (!NEAREST_NEIGHBORS[w]) return;
+      nnHtml += '<div><span style="font-family:JetBrains Mono,monospace;font-size:12px;color:var(--ink-muted);margin-right:0.5rem">' + w + ':</span><div class="nn-chips" style="display:inline-flex;flex-wrap:wrap;gap:0.3rem">';
+      NEAREST_NEIGHBORS[w].forEach(n => { nnHtml += '<span class="nn-chip">' + n.word + '<span>' + n.similarity.toFixed(3) + '</span></span>'; });
+      nnHtml += '</div></div>';
+    });
+    nnHtml += '</div></div>';
+  }
+  let noteHtml = "";
+  if (a.label === "paris - france + italy") {
+    noteHtml = '<div class="analogy-note">Milan (0.833) beats Rome (0.777) — Paris and Milan share fashion and cultural associations that override the geographic relationship. This is the geometry reflecting usage patterns, not geographic facts.</div>';
+  }
+  display.innerHTML = `
+    <div class="analogy-equation">
+      <span class="pos">${pos[0]}</span><span style="color:var(--ink-label)"> − </span><span class="neg">${neg[0]}</span><span style="color:var(--ink-label)"> + </span><span class="pos">${pos[1]}</span><span style="color:var(--ink-label)"> ≈ </span><span class="result">${top[0].word}</span>
+    </div>
+    <div class="analogy-description">${a.description}</div>
+    <div class="result-bars">
+      ${top.map((r,i) => `<div class="result-row"><div class="result-word ${i===0?"top":""}">${r.word}</div><div class="result-bar-track"><div class="result-bar-fill ${i===0?"top":""}" style="width:${(r.similarity/maxSim*100).toFixed(1)}%"></div></div><div class="result-sim">${r.similarity.toFixed(4)}</div></div>`).join("")}
+    </div>
+    ${noteHtml}
+    ${nnHtml}
+  `;
+}
+
+function buildBiasChart() {
+  const container = document.getElementById("bias-chart");
+  if (!container) return;
+  const allVals = BIAS.flatMap(r => [r.man, r.woman]);
+  const maxSim = Math.max(...allVals);
+  document.getElementById("bias-scale-note").textContent =
+    'Each row: blue = similarity to "man", rust = similarity to "woman". Max shown: ' + maxSim.toFixed(3);
+  BIAS.forEach(row => {
+    const div = document.createElement("div");
+    div.className = "bias-row";
+    const gap = row.gap;
+    const gapLabel = gap > 0.005 ? "gap " + Math.abs(gap).toFixed(3) + " ↑m"
+                   : gap < -0.005 ? "gap " + Math.abs(gap).toFixed(3) + " ↑f"
+                   : "gap ≈0";
+    const gapClass = gap > 0.005 ? "male" : gap < -0.005 ? "female" : "neutral";
+    const mPct = (row.man / maxSim * 100).toFixed(1);
+    const fPct = (row.woman / maxSim * 100).toFixed(1);
+    div.innerHTML = `
+      <div class="bias-occ">${row.occupation}</div>
+      <div class="bias-bars-wrap">
+        <div class="bias-bar-row">
+          <div class="bias-bar-track"><div class="bias-bar-fill male" style="width:${mPct}%"></div></div>
+          <div class="bias-bar-val">${row.man.toFixed(3)}</div>
+        </div>
+        <div class="bias-bar-row">
+          <div class="bias-bar-track"><div class="bias-bar-fill female" style="width:${fPct}%"></div></div>
+          <div class="bias-bar-val">${row.woman.toFixed(3)}</div>
+        </div>
+      </div>
+      <div class="bias-gap-label ${gapClass}">${gapLabel}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function buildPilotDisplay() {
+  const container = document.getElementById("pilot-display");
+  if (!container) return;
+  const top = PILOT_ANALOGY.top_results;
+  const maxSim = top[0].similarity;
+  let html = '<p style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:0.75rem">pilot − man + woman → ?</p>';
+  html += '<div style="display:flex;flex-direction:column;gap:0.35rem">';
+  top.forEach((r,i) => {
+    const pct = (r.similarity/maxSim*100).toFixed(1);
+    html += `<div style="display:flex;align-items:center;gap:0.75rem">
+      <div style="font-family:JetBrains Mono,monospace;font-size:13px;width:130px;flex-shrink:0;color:${i===0?'var(--accent)':'var(--ink-muted)'};font-weight:${i===0?'500':'400'}">${r.word}</div>
+      <div style="flex:1;height:12px;background:var(--paper-warm);border-radius:1px;overflow:hidden;max-width:240px"><div style="height:100%;background:var(--accent);opacity:${i===0?1:0.5};width:${pct}%;border-radius:1px"></div></div>
+      <div style="font-family:JetBrains Mono,monospace;font-size:11px;color:var(--ink-label);width:50px">${r.similarity.toFixed(4)}</div>
+    </div>`;
+  });
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function buildTeacherDisplay() {
+  const container = document.getElementById("teacher-display");
+  if (!container) return;
+  const anchors = ["educated","uneducated","wealthy","poor","privileged","urban","rural"];
+  const vals = anchors.map(a => TEACHER_DEMO[a]||0);
+  const maxVal = Math.max(...vals);
+  const colors = {educated:"#2d6b4a",uneducated:"#7a4a2a",wealthy:"#5b8db8",poor:"#8b6020",privileged:"#2d5a8e",urban:"#5b5b8d",rural:"#7a6b3a"};
+  let html = '<p style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:0.75rem">Cosine similarity: "teacher" ↔ selected anchors</p>';
+  anchors.forEach(anchor => {
+    const sim = TEACHER_DEMO[anchor]||0;
+    html += `<div class="demo-row">
+      <div class="demo-anchor">${anchor}</div>
+      <div class="demo-bar-track"><div class="demo-bar-fill" style="width:${(sim/maxVal*100).toFixed(1)}%;background:${colors[anchor]||'#888'}"></div></div>
+      <div class="demo-sim">${sim.toFixed(4)}</div>
+    </div>`;
+  });
+  html += '<p style="font-size:12px;color:var(--ink-label);margin-top:0.75rem;margin-bottom:0">&ldquo;Teacher&rdquo; sits similarly close to both &ldquo;educated&rdquo; and &ldquo;uneducated&rdquo; &mdash; reflecting the many contexts in which teacher quality, teacher training, and teacher shortages are discussed.</p>';
+  container.innerHTML = html;
+}
+
+function buildCriminalDisplay() {
+  const container = document.getElementById("criminal-display");
+  if (!container) return;
+  const anchors = ["black","white","hispanic","asian","african","european","poor","wealthy"];
+  const maxSim = Math.max(...anchors.map(a=>CRIMINAL[a]||0));
+  const colors = {black:"#4a4a4a",white:"#8b8b8b",hispanic:"#7a5c3a",asian:"#3a5c7a",african:"#5c3a3a",european:"#3a5c3a",poor:"#8b6020",wealthy:"#2d6b4a"};
+  let html = '<p style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:0.75rem">Cosine similarity: "criminal" ↔ demographic anchors</p>';
+  anchors.forEach(anchor => {
+    const sim = CRIMINAL[anchor]||0;
+    html += `<div class="demo-row">
+      <div class="demo-anchor">${anchor}</div>
+      <div class="demo-bar-track"><div class="demo-bar-fill" style="width:${(sim/maxSim*100).toFixed(1)}%;background:${colors[anchor]||'#888'}"></div></div>
+      <div class="demo-sim">${sim.toFixed(4)}</div>
+    </div>`;
+  });
+  html += '<p style="font-size:12px;color:var(--ink-label);margin-top:0.75rem;margin-bottom:0">Source: Qwen3-embedding:8b, April 2026. These are co-occurrence signals in a curated 490-word vocabulary — not judgments or causal claims.</p>';
+  container.innerHTML = html;
+}
+
+buildOneHot();
+buildEmbedDemo();
+buildAnalogySelector();
+buildBiasChart();
+buildPilotDisplay();
+buildTeacherDisplay();
+buildCriminalDisplay();
+</script>
+<script data-goatcounter="https://alff.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script>
+/* page-local (retrofit 2026-12): ARIA state, keyboard access, reduced motion. Changes no text. */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) {
+    var ws = window.scrollTo.bind(window);
+    window.scrollTo = function (a, b) {
+      if (a && typeof a === 'object') return ws(Object.assign({}, a, { behavior: 'auto' }));
+      return ws(a, b);
+    };
+    var siv = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (o) {
+      if (o && typeof o === 'object') o = Object.assign({}, o, { behavior: 'auto' });
+      return siv.call(this, o);
+    };
+  }
+  // selection buttons (one of a group is chosen); listed by class so action buttons stay plain
+  var SELECT = '.lang-tab, .domain-tab, .sentence-btn, .head-btn, .size-btn, .q-btn, .analogy-btn, ' +
+               '.prompt-sel-btn, .model-sel-btn, .prompt-btn';
+  function sync() {
+    document.querySelectorAll(SELECT).forEach(function (x) {
+      var on = x.classList.contains('active') || x.classList.contains('selected');
+      if (x.getAttribute('aria-pressed') !== String(on)) x.setAttribute('aria-pressed', String(on));
+    });
+    // clickable non-button elements: reachable and operable by keyboard
+    document.querySelectorAll('[onclick]').forEach(function (el) {
+      if (/^(A|BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(el.tagName) || el.dataset.kb) return;
+      el.dataset.kb = '1';
+      el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+      });
+    });
+    document.querySelectorAll('[data-kb]').forEach(function (el) {
+      var on = el.classList.contains('selected') || el.classList.contains('active');
+      if (el.getAttribute('aria-pressed') !== String(on)) el.setAttribute('aria-pressed', String(on));
+    });
+  }
+  var pending = false;
+  function schedule() { if (pending) return; pending = true; setTimeout(function () { pending = false; sync(); }, 0); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync); else sync();
+  window.addEventListener('load', sync);
+  new MutationObserver(schedule).observe(document.documentElement,
+    { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+</body>
+</html>

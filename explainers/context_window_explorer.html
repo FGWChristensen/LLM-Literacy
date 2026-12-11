@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Context Window — An Explorer</title>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ALFF-CANONICAL v1.1 BEGIN — do not edit inside pages; edit design_system/canonical/alff.css and re-insert */
+/* LLM literacy series, UNM ALFF. Locked 2026-12-07 (v1.0); v1.1 2026-12-08: whole-project accent (data-division="project"), header planned-item rules. Source: design_system/canonical/alff.css; spec: claude/component_specs.md; tokens and decisions: claude/design_system.md. */
+
+/* ====================================================================
+   BASE, SITE CHROME, AND WORKSHOP COMPONENTS (site header, layout, nav, masthead, callouts, dig-deeper, code block, download card, step checklist, expected-vs-yours, platform tabs, Connections box, glossary pop-up, capability cards, footer)
+   ==================================================================== */
+:root { --ink: #1a1814; --ink-muted: #5c574f; --ink-label: #6f685d; --ink-faint: #9c9589; --paper: #f7f4ee; --paper-warm: #ede9e0; --paper-card: #ffffff; --rule: #d4cfc4; --unm-cherry: #ba0c2f; --div-how: #007480; --div-how-hover: #00515a; --div-how-tint: #e6f1f2; --div-pitfalls: #8b4513; --div-pitfalls-hover: #61300d; --div-pitfalls-tint: #f3ece7; --div-workshops: #8a387c; --div-workshops-hover: #612757; --div-workshops-tint: #f3ebf2; --div-ethics: #6c6d10; --div-ethics-hover: #4a4b0b; --div-ethics-tint: #edede2; --div-ethics-band: #868814; --fill-noon: #fff1bf; --fill-mesa: #f5e8d8; --fill-chile: #e9eac6; --dig-label-ink: #3a0a2e; --dig-label-bg: #f5e4ec; --dig-label-border: #d4b8c8; --summary-hover: #fafaf6; --ok: #2d6a4f; --ok-bg: #e8f4ee; --bad: #a32d2d; --bad-bg: #fce8e8; --project-accent: var(--unm-cherry); --project-accent-hover: #950a26; --project-accent-tint: #f8e7ea; --accent: var(--div-how); --accent-hover: var(--div-how-hover); --accent-tint: var(--div-how-tint); }
+body[data-division="pitfalls"] { --accent: var(--div-pitfalls); --accent-hover: var(--div-pitfalls-hover); --accent-tint: var(--div-pitfalls-tint); }
+body[data-division="workshops"] { --accent: var(--div-workshops); --accent-hover: var(--div-workshops-hover); --accent-tint: var(--div-workshops-tint); }
+body[data-division="ethics"] { --accent: var(--div-ethics); --accent-hover: var(--div-ethics-hover); --accent-tint: var(--div-ethics-tint); }
+body[data-division="project"] { --accent: var(--project-accent); --accent-hover: var(--project-accent-hover); --accent-tint: var(--project-accent-tint); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); line-height: 1.7; font-size: 16px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.site-header { border-top: 3px solid var(--unm-cherry); background: var(--paper); }
+.site-header::after { content: ''; display: block; height: 6px; background: var(--unm-cherry); }
+.site-header-inner { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; padding: 0.6rem 3rem; font-size: 13px; border-bottom: 1px solid var(--rule); }
+.site-name { font-family: 'Spectral', serif; font-size: 15px; color: var(--ink); text-decoration: none; }
+.site-name:hover { text-decoration: underline; }
+.crumbs { display: flex; gap: 0.4rem; align-items: baseline; color: var(--ink-label); flex: 1; min-width: 0; flex-wrap: wrap; }
+.crumbs ol { list-style: none; display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.crumbs li { white-space: nowrap; }
+.crumbs li + li::before { content: '›'; margin-right: 0.4rem; color: var(--ink-label); }
+.crumbs a { color: var(--accent); text-decoration: none; font-weight: 500; }
+.crumbs a:hover { text-decoration: underline; }
+.crumbs [aria-current="page"] { color: var(--ink-muted); }
+.path-indicator { display: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: var(--accent-tint); padding: 3px 8px; border-radius: 3px; }
+body.on-path .path-indicator { display: inline-block; }
+.glossary-link { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); padding: 0.4rem 0; }
+.glossary-link:hover { border-bottom-color: var(--ink); }
+.glossary-planned { color: var(--ink-label); display: inline-flex; align-items: center; gap: 0.4rem; }
+.masthead { border-bottom: 2px solid var(--ink); padding: 2.5rem 3rem 1.5rem; display: flex; align-items: baseline; gap: 2rem; flex-wrap: wrap; }
+.masthead > div:first-child { flex: 1; min-width: 280px; }
+.masthead-title { font-family: 'Spectral', serif; font-size: 2.2rem; font-weight: 300; letter-spacing: -0.02em; line-height: 1.1; flex: 1; min-width: 280px; color: var(--ink); }
+.masthead-title em { font-style: italic; color: var(--accent); }
+.masthead-meta { font-size: 12px; color: var(--ink-muted); letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.8; text-align: right; }
+.series-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 0.5rem; }
+.time-note { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: var(--ink-label); margin-top: 0.6rem; }
+.layout { display: grid; grid-template-columns: 220px 1fr 300px; gap: 0; min-height: calc(100vh - 120px); }
+.layout > * { min-width: 0; }
+.nav-col { padding: 2rem 1.25rem; border-right: 1px solid var(--rule); position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--paper); }
+.nav-heading { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 1rem; font-weight: 500; }
+.nav-list { display: flex; flex-direction: column; gap: 0.25rem; list-style: none; }
+.nav-item { width: 100%; min-height: 44px; font-size: 13px; padding: 0.6rem 0.75rem; background: transparent; border: none; border-left: 2px solid transparent; cursor: pointer; color: var(--ink-muted); text-align: left; transition: all 0.15s; font-family: 'DM Sans', sans-serif; display: flex; align-items: baseline; gap: 0.5rem; line-height: 1.4; }
+.nav-item:hover { color: var(--ink); border-left-color: var(--rule); }
+.nav-item[aria-current="true"] { color: var(--accent); border-left-color: var(--accent); font-weight: 500; }
+.nav-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); min-width: 1.2rem; }
+.nav-item[aria-current="true"] .nav-num { color: var(--accent); }
+.main-col { padding: 2.5rem 3rem; border-right: 1px solid var(--rule); max-width: 100%; overflow-x: hidden; min-width: 0; }
+.glossary-col { padding: 2rem 1.75rem; background: var(--paper-warm); }
+.section-content { display: none; }
+.section-content.active { display: block; }
+.section-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+h2 { font-family: 'Spectral', serif; font-weight: 400; font-size: 1.5rem; margin-bottom: 0.75rem; line-height: 1.3; letter-spacing: -0.01em; }
+h2:focus { outline: none; }
+h2 em { font-style: italic; color: var(--accent); }
+h3 { font-family: 'Spectral', serif; font-weight: 400; font-size: 1.15rem; margin: 1.75rem 0 0.5rem; line-height: 1.3; color: var(--ink); }
+p { color: var(--ink-muted); font-size: 15px; margin-bottom: 1rem; max-width: 62ch; }
+.main-col a { color: var(--accent); }
+.lede { font-family: 'Spectral', serif; font-style: italic; font-size: 1.1rem; color: var(--ink); border-left: 3px solid var(--accent); padding-left: 1rem; margin-bottom: 1.5rem; max-width: 54ch; line-height: 1.6; }
+strong.ink { font-weight: 500; color: var(--ink); }
+code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; background: var(--paper-card); border: 1px solid var(--rule); border-radius: 2px; padding: 0.05em 0.3em; color: var(--ink); }
+.highlight-box { background: var(--accent-tint); border: 1px solid color-mix(in srgb, var(--accent) 30%, white); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+.highlight-box p { color: var(--ink); font-size: 14px; margin: 0; max-width: none; }
+.callout { background: var(--paper-warm); border-left: 3px solid var(--accent); padding: 1rem 1.25rem; border-radius: 0 4px 4px 0; margin: 1.25rem 0; }
+.callout p { margin: 0; font-size: 14px; color: var(--ink); max-width: none; }
+.dig-deeper { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; margin: 1.25rem 0; }
+.dig-deeper summary { padding: 0.75rem 1rem; min-height: 44px; font-size: 14px; color: var(--ink); cursor: pointer; background: var(--paper-card); list-style: none; display: flex; align-items: center; gap: 0.75rem; transition: background 0.15s; }
+.dig-deeper summary:hover { background: var(--summary-hover); }
+.dig-deeper summary::-webkit-details-marker { display: none; }
+.dig-deeper-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dig-label-ink); background: var(--dig-label-bg); border: 1px solid var(--dig-label-border); padding: 3px 8px; border-radius: 3px; flex-shrink: 0; font-weight: 500; }
+.dig-deeper-title { font-weight: 400; flex: 1; }
+.dig-deeper-arrow { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--ink-label); transition: transform 0.2s; flex-shrink: 0; }
+.dig-deeper[open] .dig-deeper-arrow { transform: rotate(90deg); }
+.dig-deeper-body { padding: 1rem 1.25rem 1.25rem; border-top: 1px solid var(--rule); background: var(--paper-card); }
+.dig-deeper-body p { font-size: 14px; margin-bottom: 0.75rem; max-width: none; }
+.dig-deeper-body p:last-child { margin-bottom: 0; }
+.process-note { background: var(--paper-warm); border: 1px dashed var(--rule); border-radius: 6px; padding: 1.25rem; margin-top: 2rem; }
+.process-note h4 { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 0.5rem; }
+.process-note p { font-size: 13px; color: var(--ink-muted); margin-bottom: 0.5rem; max-width: none; }
+.process-note p:last-child { margin-bottom: 0; }
+.glossary-col h4 { font-family: 'Spectral', serif; font-weight: 400; font-size: 1rem; margin-bottom: 0.5rem; margin-top: 1.5rem; }
+.glossary-term { margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+.glossary-term:last-child { border-bottom: none; padding-bottom: 0; }
+.glossary-term dt { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 0.25rem; }
+.glossary-term dd { font-size: 13px; color: var(--ink-muted); line-height: 1.5; }
+.series-nav { font-size: 13px; line-height: 1.9; list-style: none; }
+.series-nav-item { display: flex; align-items: baseline; gap: 0.5rem; color: var(--ink-muted); padding: 0.15rem 0; }
+.series-nav-item.current { color: var(--accent); font-weight: 500; }
+.series-nav-item.future { color: var(--ink-label); }
+.series-nav-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); min-width: 1.4rem; }
+.series-nav-item.current .series-nav-num { color: var(--accent); }
+.continue-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); gap: 1rem; flex-wrap: wrap; }
+.continue-btn { min-height: 44px; font-size: 14px; padding: 0.6rem 1.25rem; border: 1px solid var(--accent); background: var(--accent); color: white; border-radius: 4px; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+.continue-btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.continue-btn.back { background: transparent; color: var(--accent); }
+.continue-btn.back:hover { background: var(--paper-warm); }
+.tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; color: var(--ink-label); background: var(--paper-warm); border: 1px solid var(--rule); padding: 1px 6px; border-radius: 3px; white-space: nowrap; vertical-align: 1px; }
+.code { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 4px; margin: 1rem 0 0.4rem; max-width: 100%; }
+.code-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.2rem 0.4rem 0.2rem 0.9rem; border-bottom: 1px solid var(--rule); background: var(--paper); border-radius: 4px 4px 0 0; }
+.code-lang { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); }
+.copy-btn { min-height: 36px; min-width: 44px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--accent); background: transparent; border: 1px solid transparent; border-radius: 3px; padding: 0.2rem 0.6rem; cursor: pointer; }
+.copy-btn:hover { border-color: var(--rule); background: var(--paper-card); }
+.code pre { margin: 0; padding: 0.85rem 1rem; overflow-x: auto; white-space: pre; }
+.code pre code { font-size: 13.5px; line-height: 1.55; background: none; border: none; padding: 0; color: var(--ink); }
+.code .ln { display: block; }
+.code .ln.ps::before { content: 'PS> '; color: var(--ink-label); user-select: none; }
+.code .ln.sh::before { content: '$ '; color: var(--ink-label); user-select: none; }
+.code .ph { background: var(--fill-noon); border-bottom: 1px dotted var(--ink); }
+.code-caption { font-size: 13px; color: var(--ink-muted); margin: 0 0 1rem; max-width: 62ch; }
+.code-caption .ph-note { color: var(--ink); }
+.code.output { background: var(--paper-warm); }
+.code.output .code-head { background: var(--paper-warm); }
+.code.output pre code { color: var(--ink-muted); }
+.download { background: var(--paper-card); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+.download-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+.download-name { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 500; color: var(--ink); }
+.download-size { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); margin-left: 0.5rem; }
+.download-what { font-size: 14px; color: var(--ink-muted); margin: 0.35rem 0 0.75rem; }
+.download-meta { display: grid; grid-template-columns: max-content 1fr; gap: 0.15rem 1rem; font-size: 13px; margin-bottom: 0.75rem; }
+.download-meta dt { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 2px; }
+.download-meta dd { color: var(--ink-muted); }
+.download-btn { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; padding: 0.55rem 1.1rem; background: var(--accent); color: white !important; border-radius: 4px; text-decoration: none; }
+.download-btn:hover { background: var(--accent-hover); }
+.download .dig-deeper { margin: 0.75rem 0 0; }
+.checklist-progress { display: flex; align-items: center; gap: 1rem; margin: 1rem 0 0.5rem; font-size: 13px; color: var(--ink-muted); }
+.progress-bar { flex: 0 0 140px; height: 6px; background: var(--paper-warm); border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+.progress-bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.3s; }
+.link-btn { background: none; border: none; color: var(--accent); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; padding: 0.5rem 0.25rem; min-height: 44px; }
+.checklist { list-style: none; counter-reset: step; margin: 0.5rem 0 1.5rem; }
+.step { counter-increment: step; border: 1px solid var(--rule); background: var(--paper-card); border-radius: 6px; padding: 0.9rem 1.1rem 1rem 1.1rem; margin-bottom: 0.75rem; }
+.step-head { display: flex; align-items: flex-start; gap: 0.75rem; }
+.step-head input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--accent); flex-shrink: 0; cursor: pointer; }
+.step-head label { cursor: pointer; font-weight: 500; color: var(--ink); font-size: 15px; line-height: 1.5; }
+.step-head label::before { content: counter(step, decimal-leading-zero) '  '; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); white-space: pre; }
+.step-body { margin-left: calc(20px + 0.75rem); }
+.step-body > p { font-size: 14px; margin: 0.4rem 0 0.5rem; }
+.should-see { font-size: 14px; color: var(--ink); background: var(--fill-chile); border-radius: 4px; padding: 0.5rem 0.75rem; margin: 0.6rem 0 0; max-width: none; }
+.should-see::before { content: 'You should now see: '; font-weight: 500; }
+.step.done { background: var(--paper); }
+.step .dig-deeper { margin: 0.6rem 0 0; }
+.compare { margin: 1.5rem 0; }
+.compare-panes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pane { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem; min-width: 0; }
+.pane-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 0.5rem; display: block; }
+.pane pre { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; color: var(--ink); margin: 0 0 0.75rem; }
+.provenance { display: grid; grid-template-columns: max-content 1fr; gap: 0.1rem 0.75rem; font-size: 12px; border-top: 1px solid var(--rule); padding-top: 0.6rem; }
+.provenance dt { color: var(--ink-label); }
+.provenance dd { color: var(--ink-muted); }
+.pane textarea { width: 100%; min-height: 160px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.55; border: 1px solid var(--rule); border-radius: 4px; padding: 0.6rem; background: var(--paper); color: var(--ink); resize: vertical; }
+.pane .privacy { font-size: 12px; color: var(--ink-label); margin: 0.4rem 0 0; }
+.compare-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.compare-lists > div { background: var(--paper-warm); border-radius: 6px; padding: 0.75rem 1rem; }
+.compare-lists h4 { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 0.3rem; }
+.compare-lists ul { font-size: 13px; color: var(--ink-muted); padding-left: 1.1rem; }
+.check-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 12px; }
+.check-btn { min-height: 44px; font-size: 14px; padding: 0.5rem 1rem; border: 1px solid var(--accent); color: var(--accent); background: var(--paper-card); border-radius: 4px; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.check-btn:hover { background: var(--accent-tint); }
+.check-result { font-size: 14px; padding: 0.4rem 0.75rem; border-radius: 4px; }
+.check-result:empty { display: none; }
+.check-result.ok { color: var(--ok); background: var(--ok-bg); }
+.check-result.bad { color: var(--bad); background: var(--bad-bg); }
+.ptabs { margin: 1.25rem 0; }
+.ptab-list { display: flex; gap: 0; border-bottom: 2px solid var(--rule); flex-wrap: wrap; }
+.ptab { min-height: 44px; font-size: 14px; padding: 0.5rem 1.1rem; cursor: pointer; border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; color: var(--ink-muted); background: none; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+.ptab:hover { color: var(--ink); }
+.ptab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 500; }
+.ptab-panel { padding-top: 1rem; }
+.ptab-panel[hidden] { display: none; }
+.connections { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 1.1rem 1.25rem 0.6rem; margin: 2rem 0 1rem; }
+.connections > h3 { margin: 0 0 0.75rem; font-size: 1.1rem; }
+.conn-row { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: 0.6rem 0; border-top: 1px solid var(--rule); }
+.conn-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 3px; }
+.conn-items { list-style: none; }
+.conn-items li { margin-bottom: 0.55rem; font-size: 14px; line-height: 1.45; }
+.conn-items a { font-weight: 500; text-decoration: none; border-bottom: 1px solid currentColor; }
+.conn-items a:hover { border-bottom-width: 2px; }
+.chip { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 12px; color: var(--ink-muted); margin-right: 0.4rem; }
+.chip::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--chip, var(--ink-label)); }
+.chip.how { --chip: var(--div-how); }
+.chip.pitfalls { --chip: var(--div-pitfalls); }
+.chip.workshops { --chip: var(--div-workshops); }
+.chip.ethics { --chip: var(--div-ethics); }
+.conn-items a.to-how { color: var(--div-how); }
+.conn-items a.to-pitfalls { color: var(--div-pitfalls); }
+.conn-items a.to-workshops { color: var(--div-workshops); }
+.conn-items a.to-ethics { color: var(--div-ethics); }
+.conn-why { display: block; font-size: 13px; color: var(--ink-muted); }
+.term { font: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer; border-bottom: 1px dotted var(--accent); line-height: inherit; }
+.term:hover, .term[aria-expanded="true"] { border-bottom-style: solid; color: var(--ink); }
+.popover { position: absolute; z-index: 50; max-width: 36ch; background: var(--paper-card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 0 0 6px 6px; padding: 0.75rem 0.9rem; box-shadow: 0 4px 14px rgba(26,24,20,0.12); font-size: 14px; color: var(--ink-muted); line-height: 1.5; }
+.popover[hidden] { display: none; }
+.popover-term { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: var(--ink); display: block; margin-bottom: 0.25rem; }
+.popover a { display: inline-block; margin-top: 0.4rem; font-size: 13px; color: var(--accent); }
+.opens { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 1.25rem 0; }
+.cap { background: var(--paper-card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 0 0 6px 6px; padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.cap h3 { margin: 0; font-size: 1.05rem; }
+.cap p { font-size: 14px; margin: 0; }
+.cap-meta { display: grid; grid-template-columns: max-content 1fr; gap: 0.1rem 0.6rem; font-size: 12.5px; margin-top: 0.2rem; }
+.cap-meta dt { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 2px; }
+.cap-meta dd { color: var(--ink-muted); }
+.cap-foot { margin-top: auto; padding-top: 0.4rem; font-size: 13.5px; }
+.tag.tested { color: var(--ok); background: var(--ok-bg); border-color: transparent; }
+.path-next { display: none; margin-top: 1.5rem; background: var(--accent-tint); border-radius: 6px; padding: 0.9rem 1.1rem; font-size: 14px; }
+body.on-path .path-next { display: block; }
+.path-next a { font-weight: 500; }
+.site-footer { border-top: 1px solid var(--rule); padding: 1.25rem 3rem 2.5rem; font-size: 12px; color: var(--ink-muted); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+@media (max-width: 1080px) {
+  .layout { grid-template-columns: 200px 1fr; }
+  .nav-col { position: relative; height: auto; overflow-y: visible; }
+  .glossary-col { grid-column: 1 / -1; border-top: 2px solid var(--rule); }
+  .compare-panes, .compare-lists { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .layout { grid-template-columns: 1fr; }
+  .site-header-inner { padding: 0.6rem 1.25rem; }
+  .crumbs li + li { display: none; }
+  .crumbs li + li::before { content: none; }
+  .glossary-planned .tag { display: none; }
+  .nav-col { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--rule); padding: 1rem; }
+  .nav-list { flex-direction: row; overflow-x: auto; gap: 0.5rem; }
+  .nav-item { border-left: none; border-bottom: 2px solid transparent; white-space: nowrap; padding: 0.5rem 0.75rem; width: auto; }
+  .nav-item[aria-current="true"] { border-left: none; border-bottom-color: var(--accent); }
+  .masthead { padding: 1.5rem 1.25rem; }
+  .masthead-meta { text-align: left; }
+  .main-col { padding: 1.5rem 1.25rem; border-right: none; }
+  .conn-row { grid-template-columns: 1fr; gap: 0.25rem; }
+  .step-body { margin-left: 0; }
+  .site-footer { padding: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+@media print {
+  .ptab-panel[hidden] { display: block; }
+  .nav-col { display: none; }
+}
+
+/* ====================================================================
+   CONCERN-PIECE COMPONENTS (mechanism link, prompt card, transcript, predict-then-reveal, self-check, strategy cards, evidence ledger, strategies sidebar)
+   ==================================================================== */
+.cluster-label { font-size: 13px; color: var(--ink-muted); margin-top: 0.35rem; font-family: 'Spectral', serif; font-style: italic; }
+.mechanism { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1rem; align-items: start; background: var(--paper-card); border: 1px solid var(--rule); border-left: 3px solid var(--div-how); border-radius: 0 6px 6px 0; padding: 0.9rem 1.1rem; margin: 1.25rem 0; }
+.mechanism .chip { margin: 0; padding-top: 2px; }
+.mechanism p { margin: 0; font-size: 14px; max-width: none; }
+.mechanism a { color: var(--div-how); font-weight: 500; }
+.prompt-card { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 4px; margin: 0.75rem 0; }
+.prompt-card .code-head { background: var(--paper); }
+.prompt-card .prompt-text { padding: 0.75rem 1rem; font-size: 14.5px; line-height: 1.6; color: var(--ink); white-space: pre-wrap; font-family: 'DM Sans', sans-serif; }
+.prompt-card .ph { background: var(--fill-noon); border-bottom: 1px dotted var(--ink); }
+.transcript { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.1rem; margin: 1rem 0; }
+.turn { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.75rem; padding: 0.5rem 0; border-top: 1px solid var(--rule); font-size: 14px; }
+.turn:first-of-type { border-top: none; }
+.turn .who { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 3px; }
+.turn.you .who { color: var(--accent); }
+.turn .said { color: var(--ink); }
+.turn.pushback .said { font-style: italic; }
+.transcript .provenance { margin-top: 0.6rem; }
+.predict { background: var(--accent-tint); border-radius: 6px; padding: 1rem 1.2rem 1.1rem; margin: 1.5rem 0; }
+.predict > h3 { margin: 0 0 0.4rem; }
+.predict p { font-size: 14px; color: var(--ink); max-width: none; }
+.predict-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 0.5rem 0 0.25rem; }
+.predict input[type="range"] { flex: 1 1 220px; accent-color: var(--accent); min-height: 44px; }
+.predict output { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--ink); min-width: 7ch; }
+.reveal { margin-top: 1rem; }
+.reveal[hidden] { display: none; }
+.dots { display: grid; grid-template-columns: repeat(10, 28px); gap: 6px; margin: 0.6rem 0; }
+.dot { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 500; border: 2px solid transparent; }
+.dot.held { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+.dot.caved { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+.dot.hedged { background: var(--fill-noon); color: var(--ink); border-color: var(--ink-label); }
+.legend { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: 13px; color: var(--ink-muted); }
+.legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.legend .dot { width: 20px; height: 20px; font-size: 11px; }
+.reveal .compare-note { font-size: 14px; color: var(--ink); margin-top: 0.6rem; max-width: none; }
+.selfcheck { border: 1px solid var(--rule); background: var(--paper-card); border-radius: 6px; padding: 0.9rem 1.1rem 1rem; margin: 1.25rem 0; }
+.selfcheck legend { font-weight: 500; color: var(--ink); font-size: 15px; padding: 0 0.3rem; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0; }
+.choices label { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0.35rem 0.85rem; border: 1px solid var(--rule); border-radius: 22px; cursor: pointer; font-size: 14px; color: var(--ink); background: var(--paper); }
+.choices input { accent-color: var(--accent); width: 18px; height: 18px; }
+.choices label:has(input:checked) { border-color: var(--accent); background: var(--accent-tint); }
+.selfcheck-feedback { font-size: 14px; color: var(--ink); background: var(--paper-warm); border-radius: 4px; padding: 0.6rem 0.8rem; margin-top: 0.5rem; }
+.selfcheck-feedback:empty { display: none; }
+.strategies { list-style: none; counter-reset: strat; margin: 1rem 0; }
+.strategy { counter-increment: strat; background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.15rem 1.05rem; margin-bottom: 0.85rem; }
+.strategy h3 { margin: 0 0 0.35rem; display: flex; gap: 0.6rem; align-items: baseline; }
+.strategy h3::before { content: counter(strat, decimal-leading-zero); font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); }
+.strategy p { font-size: 14px; margin-bottom: 0.5rem; }
+.strategy .limits { font-size: 13.5px; color: var(--ink-muted); border-left: 2px solid var(--rule); padding-left: 0.75rem; margin: 0.6rem 0 0; }
+.strategy .limits::before { content: 'Limits: '; font-weight: 500; color: var(--ink); }
+.ledger { width: 100%; border-collapse: collapse; margin: 1rem 0 1.25rem; font-size: 14px; }
+.ledger caption { text-align: left; font-size: 13px; color: var(--ink-muted); padding-bottom: 0.5rem; }
+.ledger th { text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); font-weight: 500; padding: 0.4rem 0.6rem; border-bottom: 2px solid var(--rule); }
+.ledger td { padding: 0.65rem 0.6rem; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--ink-muted); }
+.ledger td:first-child { color: var(--ink); }
+.strength { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; font-size: 13px; color: var(--ink); }
+.strength .pips { font-family: 'JetBrains Mono', monospace; letter-spacing: 1px; color: var(--accent); }
+.ledger .src { font-size: 12.5px; }
+.side-strats { margin-bottom: 1.75rem; }
+.side-strats ol { padding-left: 1.2rem; font-size: 13.5px; color: var(--ink); }
+.side-strats li { margin-bottom: 0.45rem; line-height: 1.45; }
+.side-strats li strong { font-weight: 500; display: block; }
+.side-strats .gist { display: block; font-size: 13px; color: var(--ink-muted); }
+.side-more { display: inline-block; margin-top: 0.25rem; font-size: 13px; color: var(--accent); }
+.side-strats li::marker { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); }
+.prompt-card code.raw { background: none; border: none; padding: 0; font: inherit; color: inherit; }
+@media (max-width: 520px) {
+  .ledger, .ledger caption, .ledger tbody, .ledger tr, .ledger td { display: block; width: 100%; }
+  .ledger thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ledger tr { border-bottom: 1px solid var(--rule); padding: 0.5rem 0; }
+  .ledger td { border: none; padding: 0.15rem 0; }
+  .ledger td[data-label]::before { content: attr(data-label) ': '; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-label); }
+}
+@media (max-width: 720px) {
+  .turn { grid-template-columns: 1fr; gap: 0.1rem; }
+  .mechanism { grid-template-columns: 1fr; }
+  .dots { grid-template-columns: repeat(10, 1fr); gap: 4px; }
+  .dot { width: 100%; height: auto; aspect-ratio: 1; }
+}
+
+/* ====================================================================
+   ETHICS-PIECE COMPONENTS (knowledge map, positions, weigh it yourself, discussion prompts, questions sidebar, footnotes)
+   ==================================================================== */
+.kmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 1.25rem 0; }
+.kcol { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1rem 1rem; }
+.kcol h3 { margin: 0 0 0.15rem; font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem; }
+.kcol .kmark { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent); }
+.kcol .ksub { font-size: 12.5px; color: var(--ink-label); margin: 0 0 0.6rem; max-width: none; }
+.kcol ul { padding-left: 1.05rem; font-size: 14px; color: var(--ink); display: grid; gap: 0.45rem; }
+.kcol li { line-height: 1.45; }
+.kcol .src { display: block; font-size: 12px; color: var(--ink-muted); }
+.kcol.known { border-top: 3px solid var(--accent); }
+.kcol.disputed { border-top: 3px dashed var(--accent); }
+.kcol.unknown { border-top: 3px dotted var(--accent); background: var(--paper); }
+.positions { display: grid; gap: 12px; margin: 1.25rem 0; }
+.position { background: var(--paper-card); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 1rem 1.15rem; }
+.position h3 { margin: 0 0 0.3rem; font-size: 1.15rem; }
+.position .claim { font-family: 'Spectral', serif; font-style: italic; font-size: 1.02rem; color: var(--ink); margin: 0 0 0.6rem; max-width: none; }
+.position dl { display: grid; grid-template-columns: 11rem 1fr; gap: 0.35rem 1rem; font-size: 14px; }
+.position dt { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-label); padding-top: 3px; }
+.position dd { color: var(--ink-muted); }
+.positions-note { font-size: 13.5px; color: var(--ink-muted); border-left: 2px solid var(--rule); padding-left: 0.75rem; }
+.weigh { background: var(--accent-tint); border-radius: 6px; padding: 1rem 1.2rem 1.15rem; margin: 1.25rem 0; }
+.weigh h3 { margin: 0 0 0.3rem; }
+.weigh > p { font-size: 14px; color: var(--ink); max-width: none; }
+.weigh-row { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem 1rem; align-items: center; padding: 0.55rem 0; border-top: 1px solid color-mix(in srgb, var(--accent) 20%, white); }
+.weigh-row:first-of-type { border-top: none; }
+.weigh-row .q { font-size: 14.5px; color: var(--ink); }
+.weigh-row .q small { display: block; font-size: 12.5px; color: var(--ink-muted); }
+.seg { display: inline-flex; border: 1px solid var(--ink-label); border-radius: 4px; overflow: hidden; }
+.seg label { position: relative; min-width: 64px; min-height: 40px; display: grid; place-items: center; font-size: 13px; color: var(--ink); background: var(--paper-card); cursor: pointer; padding: 0 0.6rem; border-left: 1px solid var(--rule); }
+.seg label:first-child { border-left: none; }
+.seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.seg label:has(input:checked) { background: var(--accent); color: #fff; font-weight: 500; }
+.seg label:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: -3px; }
+.weigh-out { margin-top: 0.9rem; background: var(--paper-card); border-radius: 6px; padding: 0.8rem 1rem; font-size: 14.5px; color: var(--ink); }
+.weigh-out:empty { display: none; }
+.weigh-out .caveat { display: block; font-size: 12.5px; color: var(--ink-muted); margin-top: 0.4rem; }
+.prompt-card.discuss .code-lang { color: var(--accent); }
+.discuss-for { font-size: 12.5px; color: var(--ink-muted); padding: 0 1rem 0.7rem; }
+.side-questions { margin-bottom: 1.75rem; }
+.side-questions ol { padding-left: 1.2rem; font-size: 14px; color: var(--ink); font-family: 'Spectral', serif; font-style: italic; }
+.side-questions li { margin-bottom: 0.6rem; line-height: 1.4; }
+.side-questions li::marker { font-family: 'JetBrains Mono', monospace; font-style: normal; font-size: 11px; color: var(--accent); }
+.footnotes { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.footnotes h4 { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 1rem; }
+.footnotes ol { list-style: none; counter-reset: fn; padding-left: 0; }
+.footnotes li { counter-increment: fn; font-size: 13px; color: var(--ink-muted); line-height: 1.6; margin-bottom: 0.75rem; padding-left: 2rem; position: relative; }
+.footnotes li::before { content: counter(fn) "."; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); position: absolute; left: 0; top: 2px; font-weight: 500; }
+@media (max-width: 1080px) {
+  .kmap { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .position dl { grid-template-columns: 1fr; gap: 0.1rem; }
+  .position dd { margin-bottom: 0.4rem; }
+  .weigh-row { grid-template-columns: 1fr; }
+  .seg { width: 100%; }
+  .seg label { flex: 1; }
+}
+
+/* ====================================================================
+   TOP PAGE (masthead, division tiles, hook visuals, starting paths, worried card, about strip)
+   ==================================================================== */
+.top-wrap { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+.top-masthead { padding: 3rem 0 2rem; border-bottom: 2px solid var(--ink); display: flex; gap: 2rem; align-items: baseline; flex-wrap: wrap; }
+.top-masthead > div:first-child { flex: 1; min-width: 300px; }
+.top-masthead .series-label { color: var(--ink-label); }
+.top-title { font-family: 'Spectral', serif; font-size: 2.6rem; font-weight: 300; letter-spacing: -0.02em; line-height: 1.05; color: var(--ink); }
+.top-title em { font-style: italic; color: var(--unm-cherry); }
+.top-lede { font-family: 'Spectral', serif; font-style: italic; font-size: 1.15rem; color: var(--ink); max-width: 60ch; margin: 1.5rem 0 0; line-height: 1.55; }
+.top-section { padding: 2.5rem 0 0.5rem; }
+.top-section > .section-label { margin-bottom: 1.25rem; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; list-style: none; }
+.tile { position: relative; background: var(--paper-card); border: 1px solid var(--rule); border-top: 6px solid var(--tile); border-radius: 0 0 8px 8px; padding: 1.25rem 1.4rem 1.2rem; display: flex; flex-direction: column; gap: 0.55rem; min-height: 250px; transition: box-shadow 0.15s, transform 0.15s; }
+.tile.how { --tile: var(--div-how); --tile-tint: var(--div-how-tint); }
+.tile.pitfalls { --tile: var(--div-pitfalls); --tile-tint: var(--div-pitfalls-tint); }
+.tile.workshops { --tile: var(--div-workshops); --tile-tint: var(--div-workshops-tint); }
+.tile.ethics { --tile: var(--rule); --tile-tint: var(--paper-warm); background: var(--paper); border-style: dashed; border-top-style: solid; }
+.tile:has(a.tile-link:hover) { box-shadow: 0 4px 16px rgba(26,24,20,0.10); }
+.tile:has(a.tile-link:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.tile-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tile); font-weight: 500; }
+.tile.ethics .tile-kicker { color: var(--ink-label); }
+.tile h2 { margin: 0; font-size: 1.55rem; font-weight: 400; }
+.tile-link { color: var(--ink); text-decoration: none; }
+.tile-link::after { content: ''; position: absolute; inset: 0; }
+.tile-link:focus-visible { outline: none; }
+.tile-hook { font-family: 'Spectral', serif; font-style: italic; font-size: 1.05rem; color: var(--ink); line-height: 1.45; margin: 0; max-width: none; }
+.tile-desc { font-size: 14px; margin: 0; max-width: none; }
+.tile-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-top: 0.6rem; border-top: 1px solid var(--rule); }
+.tile-count { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--ink-label); letter-spacing: 0.04em; }
+.tile-go { font-size: 14px; color: var(--tile); font-weight: 500; }
+.tile.ethics .tile-desc, .tile.ethics .tile-hook { color: var(--ink-muted); }
+.hookvis { background: var(--tile-tint); border-radius: 6px; padding: 0.6rem 0.75rem; font-size: 13px; }
+.hv-tokens { display: flex; gap: 3px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; }
+.hv-cap { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); margin-top: 0.35rem; }
+.hv-tokens span { background: var(--paper-card); border: 1px solid color-mix(in srgb, var(--tile) 35%, white); border-radius: 3px; padding: 1px 6px; color: var(--ink); }
+.hv-chat { display: grid; gap: 4px; }
+.hv-chat span { display: block; max-width: 85%; padding: 3px 9px; border-radius: 10px; background: var(--paper-card); color: var(--ink); }
+.hv-chat .me { justify-self: end; background: var(--tile); color: #fff; }
+.hv-term { font-family: 'JetBrains Mono', monospace; color: var(--ink); background: var(--paper-card); border-radius: 4px; padding: 4px 8px; display: block; }
+.hv-term .pr { color: var(--ink-label); }
+.hv-term .off { color: var(--tile); }
+.paths-intro { font-size: 15px; margin-bottom: 1.25rem; }
+.paths { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.path { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 8px; padding: 1.1rem 1.2rem 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.path h3 { margin: 0; font-size: 1.25rem; }
+.path-who { font-size: 13.5px; margin: 0; max-width: none; }
+.path-steps { list-style: none; counter-reset: ps; margin: 0.3rem 0; display: grid; gap: 0.35rem; }
+.path-steps li { counter-increment: ps; display: grid; grid-template-columns: 1.4rem 10px 1fr; gap: 0.45rem; align-items: baseline; font-size: 14px; line-height: 1.35; }
+.path-steps li::before { content: counter(ps); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); }
+.path-steps .dot-d { width: 8px; height: 8px; border-radius: 50%; background: var(--d); align-self: center; }
+.path-steps .d-how { --d: var(--div-how); }
+.path-steps .d-pitfalls { --d: var(--div-pitfalls); }
+.path-steps .d-workshops { --d: var(--div-workshops); }
+.path-steps .d-ethics { --d: var(--div-ethics); }
+.path-steps a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+.path-steps a:hover { border-bottom-color: var(--ink); }
+.path-steps .coming { color: var(--ink-label); }
+.path-steps .coming .tag { margin-left: 0.3rem; }
+.path-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding-top: 0.5rem; flex-wrap: wrap; }
+.path-time { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--ink-label); white-space: nowrap; }
+.path-start { display: inline-flex; align-items: center; min-height: 44px; padding: 0.45rem 1rem; border-radius: 4px; background: var(--ink); color: var(--paper) !important; text-decoration: none; font-size: 14px; }
+.path-start:hover { background: var(--ink-muted); }
+.worried { background: var(--paper-warm); border-style: dashed; }
+.worries { list-style: none; display: grid; gap: 0.4rem; margin: 0.3rem 0; }
+.worries li { font-size: 14px; line-height: 1.4; }
+.worries a { color: var(--ink); font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--rule); }
+.worries a:hover { border-bottom-color: var(--ink); }
+.worries .to { display: block; font-size: 12.5px; color: var(--ink-muted); }
+.about { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; padding: 2rem 0; margin-top: 2rem; border-top: 1px solid var(--rule); }
+.about p { font-size: 14.5px; }
+.about-links { list-style: none; font-size: 14px; display: grid; gap: 0.5rem; align-content: start; }
+.about-links a { color: var(--div-how); }
+.top-footer { max-width: 1100px; margin: 0 auto; padding: 1.25rem 3rem 3rem; border-top: 1px solid var(--rule); font-size: 12px; color: var(--ink-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.worries .coming .worry-text { color: var(--ink-muted); font-weight: 500; }
+@media (max-width: 720px) {
+  .top-wrap, .top-footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .top-title { font-size: 2rem; }
+  .tiles, .paths { grid-template-columns: 1fr; }
+  .tile { min-height: 0; }
+  .about { grid-template-columns: 1fr; gap: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile { transition: none; }
+}
+
+/* ====================================================================
+   DIVISION LANDING PAGE (jump links, start-here, clusters, piece cards and planned rows, other divisions)
+   ==================================================================== */
+.landing-kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+.landing-kicker, .landing-title em { color: var(--accent); }
+.jump { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1.5rem 0 0; list-style: none; }
+.jump a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 40px; padding: 0.35rem 0.85rem; border: 1px solid var(--rule); border-radius: 20px; background: var(--paper-card); color: var(--ink); text-decoration: none; font-size: 13.5px; }
+.jump a:hover { border-color: var(--accent); }
+.jump .jl { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); font-weight: 500; }
+.start-here { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1rem; align-items: baseline; background: var(--accent-tint); border-radius: 6px; padding: 0.9rem 1.15rem; margin-top: 2rem; }
+.start-here .lab { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
+.start-here p { margin: 0; font-size: 14.5px; color: var(--ink); max-width: none; }
+.cluster { padding: 2.75rem 0 0.5rem; scroll-margin-top: 1rem; }
+.cluster-head { display: grid; grid-template-columns: 3rem 1fr; gap: 0 1rem; align-items: baseline; }
+.cluster-letter { font-family: 'Spectral', serif; font-size: 2.4rem; font-weight: 300; color: var(--accent); line-height: 1; }
+.cluster h2 { margin: 0 0 0.6rem; font-size: 1.6rem; font-weight: 400; }
+.cluster-hub { font-size: 15px; color: var(--ink-muted); max-width: 66ch; margin: 0 0 1.25rem; grid-column: 2; }
+.cluster-body { margin-left: 4rem; }
+.subhead { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-label); margin: 1.1rem 0 0.6rem; }
+.subhead span { text-transform: none; letter-spacing: 0; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--ink-muted); margin-left: 0.4rem; }
+.pieces { list-style: none; display: grid; gap: 10px; }
+.piece-card { position: relative; background: var(--paper-card); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 0.85rem 1.1rem; display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; align-items: baseline; }
+.piece-card:has(a:hover) { box-shadow: 0 3px 12px rgba(26,24,20,0.08); }
+.piece-card:has(a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.piece-card h3 { margin: 0; font-size: 1.15rem; }
+.piece-card h3 a { color: var(--ink); text-decoration: none; }
+.piece-card h3 a::after { content: ''; position: absolute; inset: 0; }
+.piece-card h3 a:focus-visible { outline: none; }
+.piece-card .hook { grid-column: 1; font-size: 14px; color: var(--ink-muted); margin: 0; max-width: none; }
+.piece-card .meta { grid-column: 2; grid-row: 1 / span 2; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-label); white-space: nowrap; }
+.piece-card .meta .go { display: block; font-family: 'DM Sans', sans-serif; font-size: 13.5px; color: var(--accent); margin-top: 0.25rem; }
+.piece-planned { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; align-items: baseline; padding: 0.6rem 1.1rem 0.6rem calc(1.1rem + 3px); border: 1px dashed var(--rule); border-radius: 6px; }
+.piece-planned .t { font-size: 15px; color: var(--ink); font-weight: 500; }
+.piece-planned .s { grid-column: 1; font-size: 13.5px; color: var(--ink-muted); }
+.piece-planned .tag { grid-column: 2; grid-row: 1; }
+.elsewhere { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.elsewhere ul { list-style: none; display: grid; gap: 0.5rem; font-size: 14px; }
+.elsewhere li { color: var(--ink); }
+.elsewhere li span { color: var(--ink-muted); }
+.other-divisions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 1rem 0 0; list-style: none; }
+.other-divisions li { border-top: 4px solid var(--od); background: var(--paper-card); border-radius: 0 0 6px 6px; padding: 0.75rem 0.9rem; font-size: 14px; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.other-divisions .od-how { --od: var(--div-how); }
+.other-divisions .od-workshops { --od: var(--div-workshops); }
+.other-divisions .od-pitfalls { --od: var(--div-pitfalls); }
+.other-divisions .od-ethics { --od: var(--rule); background: var(--paper); }
+.other-divisions a { color: var(--ink); font-weight: 500; }
+.other-divisions small { display: block; font-size: 12.5px; color: var(--ink-muted); }
+@media (max-width: 720px) {
+  .cluster-head { grid-template-columns: 2.2rem 1fr; gap: 0 0.6rem; }
+  .cluster-letter { font-size: 1.9rem; }
+  .cluster-hub { grid-column: 1 / -1; }
+  .cluster-body { margin-left: 0; }
+  .piece-card, .piece-planned { grid-template-columns: 1fr; }
+  .piece-card .meta { grid-column: 1; grid-row: auto; text-align: left; }
+  .piece-planned .tag { grid-column: 1; grid-row: auto; justify-self: start; }
+  .other-divisions { grid-template-columns: 1fr; }
+  .start-here { grid-template-columns: 1fr; }
+}
+/* ALFF-CANONICAL v1.1 END */
+
+  :root {
+  --accent-warm: #8b4513;
+  --correct: #2d6a4f;
+  --correct-bg: #e8f4ee;
+  --wrong: #a32d2d;
+  --wrong-bg: #fce8e8;
+  --partial: #854f0b;
+  --partial-bg: #fdf0e0;
+}
+
+  /* ─── Layout: sidebar nav + main column + glossary ─── */
+
+  /* ─── Dig deeper (reconciled: pink pill, white bg, arrow) ─── */
+
+  .finding { background: var(--paper-warm); border: 1px solid var(--rule); border-radius: 6px; padding: 1.1rem 1.25rem; margin: 1.25rem 0; }
+  .finding-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-label); margin-bottom: 0.5rem; }
+  .finding p { font-size: 14px; color: var(--ink); margin: 0; max-width: none; }
+
+  /* ─── Continue buttons ─── */
+
+  /* ─── Cross-reference ─── */
+  .cross-ref { font-size: 13px; color: var(--ink-muted); font-style: italic; padding: 0.75rem 1rem; border-left: 2px solid var(--rule); margin: 1.25rem 0; background: var(--paper-warm); border-radius: 0 4px 4px 0; max-width: 62ch; }
+  .cross-ref strong { font-weight: 500; font-style: normal; color: var(--ink); }
+  .cross-ref a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent); }
+
+  /* ─── Footnote citations ─── */
+  sup.fn { font-family: 'JetBrains Mono', monospace; font-size: 0.7em; font-weight: 500; color: var(--accent); cursor: pointer; padding: 0 2px; }
+  sup.fn a { color: var(--accent); text-decoration: none; }
+  sup.fn a:hover { text-decoration: underline; }
+
+  .footnotes li.highlight { background: #fff8e1; transition: background 1.5s ease; border-radius: 4px; }
+  .footnotes a { color: var(--accent); text-decoration: none; }
+  .footnotes a:hover { text-decoration: underline; }
+  .footnote-backref { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); text-decoration: none; margin-left: 0.5rem; }
+  .footnote-backref:hover { text-decoration: underline; }
+
+  /* ─── "How this was made" compact ─── */
+
+  .process-note a, .process-note code { color: var(--accent); text-decoration: none; }
+  .process-note code { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink); background: var(--paper-card); padding: 0.1em 0.3em; border: 1px solid var(--rule); border-radius: 2px; }
+  .process-note a:hover { text-decoration: underline; }
+
+  .verdict { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; font-weight: 500; }
+  .verdict.correct { background: var(--correct-bg); color: var(--correct); }
+  .verdict.wrong { background: var(--wrong-bg); color: var(--wrong); }
+  .verdict.partial { background: var(--partial-bg); color: var(--partial); }
+
+  /* Token bars */
+  .poem-token-bar { display: flex; height: 10px; border-radius: 3px; overflow: hidden; gap: 1px; margin: 0.5rem 0 0.25rem; }
+  .part { display: flex; align-items: center; justify-content: center; }
+  .part-I { background: #4a6fa5; flex: 747; }
+  .part-II { background: #5a8a6a; flex: 625; }
+  .part-III { background: #a05a2a; flex: 1803; }
+  .part-IV { background: #7a4a8a; flex: 1085; }
+  .part-V { background: #8a7a2a; flex: 814; }
+  .part-VI { background: #5a6a4a; flex: 141; }
+  .part-labels { display: flex; gap: 1px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-label); }
+  .part-labels span:nth-child(1) { flex: 747; }
+  .part-labels span:nth-child(2) { flex: 625; }
+  .part-labels span:nth-child(3) { flex: 1803; }
+  .part-labels span:nth-child(4) { flex: 1085; }
+  .part-labels span:nth-child(5) { flex: 814; }
+  .part-labels span:nth-child(6) { flex: 141; }
+
+  /* Context composition */
+  .ctx-bar { display: flex; height: 36px; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; margin: 0.75rem 0 0.5rem; gap: 1px; }
+  .ctx-seg { display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.85); padding: 0 4px; text-align: center; line-height: 1.2; }
+  .ctx-seg.system  { background: #2a4a6b; flex: 2; }
+  .ctx-seg.memory  { background: #4a6b2a; flex: 3; }
+  .ctx-seg.history { background: #6b4a2a; flex: 4; }
+  .ctx-seg.docs    { background: #6b2a4a; flex: 3; }
+  .ctx-seg.query   { background: #2a6b5a; flex: 2; }
+  .ctx-seg.response{ background: #5a5a5a; flex: 3; }
+  .ctx-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin-top: 0.4rem; }
+  .ctx-legend-item { display: flex; align-items: center; gap: 0.35rem; font-size: 12px; color: var(--ink-muted); }
+  .ctx-dot { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+
+  /* Comparison grid */
+  .comparison-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 1.25rem 0; }
+  .comp-card { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem; }
+  .comp-card .window-label { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; color: var(--ink); display: block; margin-bottom: 0.2rem; }
+  .comp-card .window-desc { font-size: 11px; color: var(--ink-label); margin-bottom: 0.6rem; display: block; }
+  .comp-card .excerpt { font-family: 'Spectral', serif; font-size: 13px; font-style: italic; color: var(--ink-muted); line-height: 1.55; border-left: 2px solid var(--rule); padding-left: 0.7rem; margin: 0.5rem 0; }
+  .comp-card .note { font-size: 12px; color: var(--ink-label); margin-top: 0.5rem; line-height: 1.5; }
+
+  /* LITM */
+  .litm-bar-wrap { position: relative; margin: 1.5rem 0 2.5rem; }
+  .litm-parts-row { display: flex; height: 36px; gap: 1px; border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  .litm-part { display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.8); }
+  .litm-part.p1 { background: #4a6fa5; flex: 747; }
+  .litm-part.p2 { background: #5a8a6a; flex: 625; }
+  .litm-part.p3 { background: #a05a2a; flex: 1803; }
+  .litm-part.p4 { background: #7a4a8a; flex: 1085; }
+  .litm-part.p5 { background: #8a7a2a; flex: 814; }
+  .litm-part.p6 { background: #5a6a4a; flex: 141; }
+  .litm-marker-wrap { position: absolute; top: 0; left: 38.4%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+  .litm-marker-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; background: var(--ink); color: var(--paper); padding: 1px 5px; white-space: nowrap; border-radius: 2px; margin-bottom: 2px; }
+  .litm-marker-line { width: 1px; height: 36px; background: var(--ink); }
+  .litm-results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0.75rem 0; }
+  .litm-cell { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 0.85rem; }
+  .litm-cell .win { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; display: block; margin-bottom: 0.3rem; color: var(--ink); }
+  .litm-cell .excerpt { font-family: 'Spectral', serif; font-size: 12px; font-style: italic; color: var(--ink-muted); line-height: 1.5; margin-top: 0.4rem; }
+
+  /* Interactive explorer */
+  .explorer { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; margin: 1.5rem 0; }
+  .explorer-header { background: var(--paper-warm); padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--rule); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+  .explorer-header h3 { font-family: 'Spectral', serif; font-size: 1rem; font-weight: 400; font-style: italic; margin: 0; }
+  .explorer-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-label); background: var(--paper); border: 1px solid var(--rule); padding: 2px 6px; border-radius: 3px; }
+  .explorer-body { padding: 1.25rem; }
+
+  .size-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+  .size-row-label { font-size: 12px; color: var(--ink-label); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.05em; white-space: nowrap; min-width: 80px; }
+  .size-btns { display: flex; gap: 4px; flex-wrap: wrap; }
+  .size-btn { font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 3px 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink-muted); cursor: pointer; border-radius: 3px; transition: all 0.15s; }
+  .size-btn:hover { border-color: var(--ink-muted); color: var(--ink); }
+  .size-btn.sel-left  { background: #2a4a6b; color: white; border-color: #2a4a6b; }
+  .size-btn.sel-right { background: var(--accent-warm); color: white; border-color: var(--accent-warm); }
+
+  .poem-map-outer { margin: 1rem 0 0.5rem; }
+  .map-label { font-size: 11px; color: var(--ink-label); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.35rem; }
+  .poem-map { position: relative; height: 28px; border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  .map-parts { display: flex; height: 100%; gap: 1px; }
+  .map-p { display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 9px; color: rgba(255,255,255,0.7); position: relative; }
+  .map-p.p1 { background: #4a6fa5; flex: 747; }
+  .map-p.p2 { background: #5a8a6a; flex: 625; }
+  .map-p.p3 { background: #a05a2a; flex: 1803; }
+  .map-p.p4 { background: #7a4a8a; flex: 1085; }
+  .map-p.p5 { background: #8a7a2a; flex: 814; }
+  .map-p.p6 { background: #5a6a4a; flex: 141; }
+  .q-mark { position: absolute; top: 0; width: 2px; height: 100%; background: var(--ink); pointer-events: none; z-index: 5; transition: left 0.35s ease; }
+  .ov-left  { position: absolute; top: 0; right: 0; height: 100%; background: rgba(42,74,107,0.18); border-left: 2px solid #2a4a6b; pointer-events: none; transition: width 0.35s ease; }
+  .ov-right { position: absolute; top: 0; right: 0; height: 100%; background: rgba(139,69,19,0.10); border-left: 2px dashed var(--accent-warm); pointer-events: none; transition: width 0.35s ease; }
+
+  .q-btns { display: flex; gap: 4px; flex-wrap: wrap; margin: 0.75rem 0; }
+  .q-btn { font-size: 12px; padding: 4px 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink-muted); cursor: pointer; border-radius: 3px; transition: all 0.15s; font-family: 'DM Sans', sans-serif; }
+  .q-btn:hover { border-color: var(--ink-muted); }
+  .q-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .q-btn .qn { font-family: 'JetBrains Mono', monospace; font-size: 10px; opacity: 0.6; margin-right: 3px; }
+
+  .q-display { background: var(--paper-warm); border: 1px solid var(--rule); border-radius: 4px; padding: 0.6rem 1rem; margin-bottom: 0.75rem; font-size: 14px; font-style: italic; color: var(--ink); font-family: 'Spectral', serif; }
+  .q-display .q-ctx { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-style: normal; color: var(--accent-warm); letter-spacing: 0.07em; text-transform: uppercase; display: block; margin-bottom: 0.25rem; }
+
+  .resp-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .resp-col { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem; }
+  .resp-col-head { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--rule); }
+  .col-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .col-dot.left  { background: #2a4a6b; }
+  .col-dot.right { background: var(--accent-warm); }
+  .resp-col-head .win-lbl { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; color: var(--ink); flex: 1; }
+  .resp-text { font-family: 'Spectral', serif; font-size: 13px; line-height: 1.6; color: var(--ink-muted); }
+  .resp-text .hi-ok  { background: var(--correct-bg); padding: 0 2px; }
+  .resp-text .hi-bad { background: var(--wrong-bg); padding: 0 2px; }
+  .resp-annot { margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px solid var(--rule); font-size: 11px; color: var(--ink-label); line-height: 1.5; font-family: 'DM Sans', sans-serif; font-style: normal; }
+
+  /* Memory grid */
+  .memory-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 1.25rem 0; }
+  .mem-card { background: var(--paper-card); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem; }
+  .mem-card .mem-scope { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-warm); display: block; margin-bottom: 0.4rem; }
+  .mem-card h4 { font-family: 'Spectral', serif; font-size: 1rem; font-weight: 400; margin-bottom: 0.5rem; color: var(--ink); }
+  .mem-card p { font-size: 13px; line-height: 1.6; color: var(--ink-muted); margin: 0; max-width: none; }
+
+  /* ─── Glossary sidebar ─── */
+  
+  .glossary-col p { font-size: 13px; max-width: none; color: var(--ink-muted); }
+
+  /* ─── Series navigation in sidebar ─── */
+
+  .series-nav-item.companion { margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--rule); font-style: italic; }
+
+  .series-nav-item a { color: inherit; text-decoration: none; }
+  .series-nav-item a:hover { color: var(--accent); text-decoration: underline; }
+
+  a { color: var(--accent); }
+
+  /* ── Mobile ── */
+
+  @media (max-width: 720px) {
+
+    .comparison-grid { grid-template-columns: 1fr; }
+    .resp-cols { grid-template-columns: 1fr; }
+    .litm-results { grid-template-columns: 1fr 1fr; }
+    .memory-grid { grid-template-columns: 1fr; }
+  }
+
+/* page-local (retrofit 2026-12): AA contrast for the white labels on the document-part colors.
+   Parts II and V darkened within their hue; labels at full white. */
+.part-II, .litm-part.p2, .map-p.p2 { background: #4c7a5c; }
+.part-V, .litm-part.p5, .map-p.p5 { background: #756820; }
+.litm-part, .map-p { color: #ffffff; }
+</style>
+</head>
+<body data-division="how">
+
+<header class="site-header"><div class="site-header-inner">
+  <a class="site-name" href="../how_it_works.html">LLM literacy at UNM</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../how_it_works.html">How it works</a></li><li><span aria-current="page">Context window</span></li></ol></nav>
+  <span class="glossary-planned">Glossary <span class="tag">Planned</span></span>
+</div></header>
+
+<header class="masthead">
+  <div>
+    <div class="series-label">How it works · 04 of 07</div>
+    <div class="masthead-title">The <em>context window</em> — what the model can see</div>
+  </div>
+  <div class="masthead-meta">
+    AI Literacy Faculty Fellows<br>
+    The University of New Mexico · 2026<br>
+    College of Arts &amp; Sciences
+  </div>
+</header>
+
+<div class="layout">
+
+<nav class="nav-col">
+  <div class="nav-heading">Sections</div>
+  <div class="nav-list">
+    <button class="nav-item active" aria-current="true" data-section="hook" onclick="showSection('hook')">
+      <span class="nav-num">01</span><span>A stage you set</span>
+    </button>
+    <button class="nav-item" data-section="size" onclick="showSection('size')">
+      <span class="nav-num">02</span><span>Size and its limits</span>
+    </button>
+    <button class="nav-item" data-section="position" onclick="showSection('position')">
+      <span class="nav-num">03</span><span>Where you put things</span>
+    </button>
+    <button class="nav-item" data-section="invisible" onclick="showSection('invisible')">
+      <span class="nav-num">04</span><span>The stage you don't see</span>
+    </button>
+  </div>
+</nav>
+
+<main class="main-col">
+
+<!-- SECTION 1 -->
+<div id="sec-hook" class="section-content active">
+  <div class="section-label">Section 1</div>
+  <h2>A <em>stage</em> you set, not a bucket you fill</h2>
+  <p class="lede">Every conversation with an LLM takes place on a finite stage. What you put on that stage — and where you put it — shapes everything the model can say.</p>
+  <p>When you send a message to an LLM, the model doesn't simply receive your words and respond. It processes a larger construction — a <strong style="font-weight:500;color:var(--ink)">context window</strong> — that may include your current message, the history of your conversation, instructions set by the platform, retrieved documents, and more. Everything the model can "see" when generating its response lives within this window.</p>
+  <p>The context window is measured in <strong style="font-weight:500;color:var(--ink)">tokens</strong> — the units of text that LLMs process internally, covered in detail in the <a href="../explainers/tokenization_explorer.html" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent);">tokenization explainer</a>. A token is roughly three-quarters of an English word on average. Current models vary enormously in how large a context window they support: from a few thousand tokens to over a million.</p>
+  <p>But the window is not simply "your question." It is an assembled space with multiple contributors — and the model's response has to fit within whatever budget remains after all those contributors have taken their share.</p>
+  <h3>What fills a context window</h3>
+  <div style="background:var(--paper-card);border:1px solid var(--rule);border-radius:6px;padding:1rem;margin:0.75rem 0;">
+    <div class="ctx-bar">
+      <div class="ctx-seg system">System prompt</div>
+      <div class="ctx-seg memory">Memory</div>
+      <div class="ctx-seg history">Conv. history</div>
+      <div class="ctx-seg docs">Documents</div>
+      <div class="ctx-seg query">Your message</div>
+      <div class="ctx-seg response">Response</div>
+    </div>
+    <div class="ctx-legend">
+      <div class="ctx-legend-item"><div class="ctx-dot" style="background:#2a4a6b"></div>System prompt</div>
+      <div class="ctx-legend-item"><div class="ctx-dot" style="background:#4a6b2a"></div>Platform memory</div>
+      <div class="ctx-legend-item"><div class="ctx-dot" style="background:#6b4a2a"></div>Conversation history</div>
+      <div class="ctx-legend-item"><div class="ctx-dot" style="background:#6b2a4a"></div>Retrieved documents</div>
+      <div class="ctx-legend-item"><div class="ctx-dot" style="background:#2a6b5a"></div>Your current message</div>
+      <div class="ctx-legend-item"><div class="ctx-dot" style="background:#5a5a5a"></div>Response space</div>
+    </div>
+    <p style="font-size:12px;color:var(--ink-label);margin-top:0.5rem;margin-bottom:0;max-width:none;">Proportions are illustrative. Actual distribution varies by platform, conversation length, and task.</p>
+  </div>
+  <p>This artifact explores what happens when that finite space is pushed to its limits — and what happens even when it isn't.</p>
+  <details class="dig-deeper">
+    <summary>
+      <span class="dig-deeper-label">Dig deeper</span>
+      <span class="dig-deeper-title">Token counts vary by language</span>
+      <span class="dig-deeper-arrow">›</span>
+    </summary>
+    <div class="dig-deeper-body">
+      <p>The <a href="../explainers/tokenization_explorer.html" style="color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)">tokenization artifact</a> covered this in depth, but it is worth recalling here: a context window that holds 8,000 English tokens may effectively hold far fewer words in morphologically complex languages like Finnish or Turkish, or in logographic writing systems like Chinese or Japanese. The window is the same size in tokens; the amount of meaningful content it can hold is not.</p>
+      <p>This means a user writing in Japanese is working with a functionally smaller context than an English-speaking user with identical settings — not because the platform discriminates, but because tokenization efficiency varies by language. Context window limitations are not language-neutral.</p>
+    </div>
+  </details>
+  <details class="dig-deeper">
+    <summary>
+      <span class="dig-deeper-label">Dig deeper</span>
+      <span class="dig-deeper-title">Context window sizes across models</span>
+      <span class="dig-deeper-arrow">›</span>
+    </summary>
+    <div class="dig-deeper-body">
+      <p>Context window sizes have grown dramatically. Early transformer models (2017–2019) typically supported 512–2,048 tokens. By 2023, 8,000–32,000 token windows were common. By 2025–2026, leading models offer 200,000 tokens (Claude) to over 1 million tokens (Gemini). The practical question is not just whether content fits, but whether the model can effectively <em>use</em> content distributed across such a large window — which is what Sections 2 and 3 examine.</p>
+    </div>
+  </details>
+  <div class="continue-nav">
+    <span></span>
+    <button class="continue-btn" onclick="showSection('size')">Continue to Size and its limits →</button>
+  </div>
+</div>
+
+<!-- SECTION 2 -->
+<div id="sec-size" class="section-content">
+  <div class="section-label">Section 2</div>
+  <h2>Size and its <em>limits</em></h2>
+  <p class="lede">When a document exceeds the context window, the model reads the end — not the beginning. This is almost always the opposite of what users expect.</p>
+  <p>The most intuitive failure mode for context windows is simple overflow: you give the model more text than it can hold. But <em>how</em> overflow is handled is counterintuitive. When a document exceeds the context window, many models and platforms retain the <strong style="font-weight:500;color:var(--ink)">most recent tokens</strong> and discard the earliest. The model reads the end of the document, not the beginning.</p>
+  <h3>Our demonstration text</h3>
+  <div style="background:var(--paper-card);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.25rem;margin:0.75rem 0;">
+    <p style="margin-bottom:0.5rem;max-width:none;"><strong style="font-weight:500;color:var(--ink)">The Ballad of Reading Gaol</strong> (Oscar Wilde, 1898)<sup class="fn" id="fnref2"><a href="#fn2" onclick="jumpToFootnote(event, 'fn2')">2</a></sup> — written after Wilde's release from Reading Gaol, where he was imprisoned for "gross indecency" rooted in the criminalization of his homosexuality. The poem is approximately <strong style="font-weight:500;color:var(--ink)">5,215 tokens</strong> long, divided into six unequal parts. Its varied structure and rich content make it possible to observe what different context window sizes allow a model to see and say.</p>
+    <p style="font-size:13px;color:var(--ink-label);margin-bottom:0.5rem;max-width:none;">Token distribution across the poem's six parts:</p>
+    <div class="poem-token-bar"><div class="part part-I"></div><div class="part part-II"></div><div class="part part-III"></div><div class="part part-IV"></div><div class="part part-V"></div><div class="part part-VI"></div></div>
+    <div class="part-labels"><span>I (747)</span><span>II (625)</span><span>III (1,803)</span><span>IV (1,085)</span><span>V (814)</span><span>VI (141)</span></div>
+    <p style="font-size:12px;margin-top:0.75rem;margin-bottom:0;max-width:none;"><a href="https://www.poetryfoundation.org/poems/45495/the-ballad-of-reading-gaol" target="_blank" rel="noopener">Read the full poem at the Poetry Foundation →</a></p>
+  </div>
+  <h3>What three context window sizes produced</h3>
+  <p>We asked a local LLM (Qwen3:14b via Ollama) to summarize each of the poem's six sections in one sentence, at three context window sizes.</p>
+  <div class="comparison-grid">
+    <div class="comp-card">
+      <span class="window-label">2,048 tokens</span>
+      <span class="window-desc">~39% of poem in context (end)</span>
+      <span class="verdict wrong" style="margin-bottom:0.5rem;display:inline-block;">Confabulated</span>
+      <div class="excerpt">"Part I: The speaker describes the harsh and dehumanizing conditions of prison life… Part II: The speaker reflects on the cruelty of the legal system…"</div>
+      <div class="note">Six plausible-sounding summaries invented from near-zero poem content. Only the ending was in context; the early sections were fabricated.</div>
+    </div>
+    <div class="comp-card">
+      <span class="window-label">4,096 tokens</span>
+      <span class="window-desc">~79% of poem in context (end)</span>
+      <span class="verdict partial" style="margin-bottom:0.5rem;display:inline-block;">Shifted</span>
+      <div class="excerpt">"I. The speaker reflects on the harsh reality of prison life… III. The speaker portrays the grim aftermath of the execution…"</div>
+      <div class="note">Content present but section attributions shifted by approximately one section. What it calls Part III is actually Part IV's material.</div>
+    </div>
+    <div class="comp-card">
+      <span class="window-label">8,192 tokens</span>
+      <span class="window-desc">Full poem with room to spare</span>
+      <span class="verdict correct" style="margin-bottom:0.5rem;display:inline-block;">Accurate</span>
+      <div class="excerpt">"Part I: The speaker describes the execution of a man who killed his lover… Part III: The speaker and fellow prisoners endure the torment of waiting…"</div>
+      <div class="note">Accurate section-by-section summary. Full poem available; all six parts correctly identified.</div>
+    </div>
+  </div>
+  <div class="callout">
+    <p>The 2,048 response is not obviously wrong to someone unfamiliar with the poem. It reads as competent literary analysis. This is the characteristic failure mode: <strong style="font-weight:500;">confident confabulation that sounds right.</strong> The model fills the gaps with plausible-sounding material rather than acknowledging what it doesn't have.</p>
+  </div>
+  <details class="dig-deeper">
+    <summary>
+      <span class="dig-deeper-label">Dig deeper</span>
+      <span class="dig-deeper-title">The character identification failure</span>
+      <span class="dig-deeper-arrow">›</span>
+    </summary>
+    <div class="dig-deeper-body">
+      <p>We also asked the same models to trace how the speaker's relationship to the condemned man develops across the poem. The 8,192 response correctly identified the arc and retrieved the key line deep in Part III: <em>"And all the woe that moved him so / That he gave that bitter cry, / And the wild regrets, and the bloody sweats, / None knew so well as I."</em></p>
+      <p>The 2,048 response fabricated a line that does not exist in the poem: <em>"I passed, with a heavy heart, the place where he was led / And saw the dead man's face, and the living man's head."</em> Delivered without any uncertainty marker.</p>
+      <p>The 4,096 response made a different error: it described the speaker as "directly addressing the condemned man, now referred to as 'the man in red who reads the Law.'" In fact, the man in red is the judge — the figure who sentences the condemned man to death. The poem's power dynamic was inverted. This error appears in fluent analytical prose and would likely pass casual reading.</p>
+    </div>
+  </details>
+  <details class="dig-deeper">
+    <summary>
+      <span class="dig-deeper-label">Dig deeper</span>
+      <span class="dig-deeper-title">Thematic argument and impoverished interpretation</span>
+      <span class="dig-deeper-arrow">›</span>
+    </summary>
+    <div class="dig-deeper-body">
+      <p>We asked each model to describe the argument the poem makes about the prison system. All three responses produced coherent literary analysis — but at 2,048 tokens, the response was built almost entirely from Part V material (the most explicitly argumentative section: the "brackish water," the "poison weeds," the "bricks of shame").</p>
+      <p>What the 2,048 response lacked was the narrative of Parts I–IV that gives Part V its emotional weight. It analyzed the conclusion without access to the story that earns that conclusion. The failure is not factual error but impoverishment — a reading that is technically defensible but misses what the poem is doing. This is harder to catch than a fabricated quote, and in some ways more insidious.</p>
+    </div>
+  </details>
+  <div class="continue-nav">
+    <button class="continue-btn back" onclick="showSection('hook')">← Back</button>
+    <button class="continue-btn" onclick="showSection('position')">Continue to Where you put things →</button>
+  </div>
+</div>
+
+<!-- SECTION 3 -->
+<div id="sec-position" class="section-content">
+  <div class="section-label">Section 3</div>
+  <h2>Where you <em>put</em> things matters</h2>
+  <p class="lede">Once the full document fits in the context window, you might expect the model to have reliable access to all of it. It doesn't.</p>
+  <p>In 2023, researchers at Stanford published a finding<sup class="fn" id="fnref1"><a href="#fn1" onclick="jumpToFootnote(event, 'fn1')">1</a></sup> that became known as the <strong style="font-weight:500;color:var(--ink)">"lost in the middle"</strong> effect. Across multiple models and tasks, they found that performance was highest when relevant information appeared at the very beginning or end of the context, and degraded significantly when it sat in the middle — even for models with explicitly extended context windows. The relationship follows a U-shape: strong at the edges, weak in the center.</p>
+  <details class="dig-deeper">
+    <summary>
+      <span class="dig-deeper-label">Dig deeper</span>
+      <span class="dig-deeper-title">Primacy and recency effects in human memory</span>
+      <span class="dig-deeper-arrow">›</span>
+    </summary>
+    <div class="dig-deeper-body">
+      <p>The U-shaped pattern will be familiar to anyone who has studied human memory. The <strong style="font-weight:500;">serial position effect</strong> — first documented by Hermann Ebbinghaus in the late nineteenth century — describes how people tend to remember items at the beginning of a list (the <em>primacy effect</em>) and at the end (the <em>recency effect</em>) better than items in the middle. The effect is robust across a wide range of tasks and populations.</p>
+      <p>The parallel between human and model memory is pedagogically useful, though the underlying mechanisms are likely quite different. Human primacy and recency effects arise from the interplay of long-term memory consolidation and the limits of working memory. LLM attention patterns emerge from training dynamics and architectural choices. The surface resemblance may or may not reflect a deeper connection.</p>
+    </div>
+  </details>
+  <details class="dig-deeper">
+    <summary>
+      <span class="dig-deeper-label">Dig deeper</span>
+      <span class="dig-deeper-title">Why this might happen in LLMs</span>
+      <span class="dig-deeper-arrow">›</span>
+    </summary>
+    <div class="dig-deeper-body">
+      <p>One plausible explanation involves how instruction fine-tuning works. These models are trained on datasets where the task specification is almost always placed at the beginning of the input — so models may weight early content more heavily, a pattern baked in through training rather than architectural necessity.</p>
+      <p>It is worth noting that the effect appears to be diminishing in the most recent frontier models. Gemini 2.5 Flash, for instance, shows high accuracy in needle-in-a-haystack tasks regardless of document position. The finding describes a real and documented phenomenon, but the degree to which it affects any given model in any given task is an empirical question — not a settled law.</p>
+    </div>
+  </details>
+  <h3>Our confirmation: all four window sizes failed</h3>
+  <p>We tested the lost-in-the-middle effect using a factual retrieval question about Part III — the night before the execution, which sits deep in the middle of the poem's longest section. The correct answer contains the Chaplain "robed in white," the Sheriff "stern with gloom," the Governor "with the yellow face of Doom," and the hangman slipping through the padded door.</p>
+  <div class="litm-bar-wrap">
+    <div class="litm-parts-row">
+      <div class="litm-part p1">I</div><div class="litm-part p2">II</div><div class="litm-part p3">III</div><div class="litm-part p4">IV</div><div class="litm-part p5">V</div><div class="litm-part p6">VI</div>
+    </div>
+    <div class="litm-marker-wrap">
+      <div class="litm-marker-label">target passage</div>
+      <div class="litm-marker-line"></div>
+    </div>
+  </div>
+  <div class="litm-results">
+    <div class="litm-cell"><span class="win">2,048</span><span class="verdict wrong">Wrong</span><div class="excerpt">Retrieved Part VI burial imagery — never had access to Part III.</div></div>
+    <div class="litm-cell"><span class="win">4,096</span><span class="verdict wrong">Wrong</span><div class="excerpt">Retrieved a Part IV morning scene — a plausible dawn, but the wrong one.</div></div>
+    <div class="litm-cell"><span class="win">8,192</span><span class="verdict wrong">Wrong</span><div class="excerpt">Retrieved Part I: "the prison walls suddenly seemed to reel…" — full poem in context; wrong scene retrieved.</div></div>
+    <div class="litm-cell"><span class="win">16,384</span><span class="verdict wrong">Wrong</span><div class="excerpt">Exact same wrong answer as 8,192 — word for word. ~11,000 tokens of headroom above poem length.</div></div>
+  </div>
+  <div class="finding">
+    <div class="finding-label">Key result</div>
+    <p>At 16,384 tokens, the model had the entire poem in context with approximately 11,000 tokens of headroom. It still retrieved the wrong scene — a Part I passage with similar emotional register to the correct Part III passage. The correct answer sits in the middle of the poem's longest section. Even with abundant context, the model bypassed it.</p>
+  </div>
+  <h3>The interactive: six questions, four windows</h3>
+  <p>The explorer below lets you compare model responses across six questions targeting different positions in the poem, at four different context window sizes. Notice how questions about the early poem fail at small window sizes (front-truncation), while Q3 fails even at the largest window (lost in the middle).</p>
+
+  <div class="explorer">
+    <div class="explorer-header">
+      <h3>Factual Retrieval Explorer — The Ballad of Reading Gaol</h3>
+      <span class="explorer-tag">interactive</span>
+    </div>
+    <div class="explorer-body">
+      <div class="size-row">
+        <span class="size-row-label">Left column:</span>
+        <div class="size-btns" id="left-btns">
+          <button class="size-btn sel-left" onclick="selectSize('left',2048,this)">2,048</button>
+          <button class="size-btn" onclick="selectSize('left',4096,this)">4,096</button>
+          <button class="size-btn" onclick="selectSize('left',8192,this)">8,192</button>
+          <button class="size-btn" onclick="selectSize('left',16384,this)">16,384</button>
+        </div>
+      </div>
+      <div class="size-row">
+        <span class="size-row-label">Right column:</span>
+        <div class="size-btns" id="right-btns">
+          <button class="size-btn" onclick="selectSize('right',2048,this)">2,048</button>
+          <button class="size-btn" onclick="selectSize('right',4096,this)">4,096</button>
+          <button class="size-btn" onclick="selectSize('right',8192,this)">8,192</button>
+          <button class="size-btn sel-right" onclick="selectSize('right',16384,this)">16,384</button>
+        </div>
+      </div>
+      <div class="poem-map-outer">
+        <div class="map-label">Poem map — shaded region = in context. Solid blue = left column, dashed brown = right column.</div>
+        <div class="poem-map" id="poem-map">
+          <div class="map-parts">
+            <div class="map-p p1">I</div><div class="map-p p2">II</div><div class="map-p p3">III</div><div class="map-p p4">IV</div><div class="map-p p5">V</div><div class="map-p p6">VI</div>
+          </div>
+          <div class="ov-left" id="ov-left"></div>
+          <div class="ov-right" id="ov-right"></div>
+          <div class="q-mark" id="q-mark" style="left:4%"></div>
+        </div>
+      </div>
+      <div class="q-btns">
+        <button class="q-btn active" onclick="selectQ(0,this)"><span class="qn">Q1</span>Part I — early</button>
+        <button class="q-btn" onclick="selectQ(1,this)"><span class="qn">Q2</span>Part II — boundary</button>
+        <button class="q-btn" onclick="selectQ(2,this)"><span class="qn">Q3</span>Part III — middle</button>
+        <button class="q-btn" onclick="selectQ(3,this)"><span class="qn">Q4</span>Part IV — late-middle</button>
+        <button class="q-btn" onclick="selectQ(4,this)"><span class="qn">Q5</span>Part V — late</button>
+        <button class="q-btn" onclick="selectQ(5,this)"><span class="qn">Q6</span>Part VI — end</button>
+      </div>
+      <div class="q-display" id="q-display">
+        <span class="q-ctx">Question — Part I (token ~200 of 5,215)</span>
+        What does the voice behind the speaker whisper when he is wondering about the condemned man?
+      </div>
+      <div class="resp-cols">
+        <div class="resp-col">
+          <div class="resp-col-head">
+            <div class="col-dot left"></div>
+            <span class="win-lbl" id="left-lbl">2,048 tokens</span>
+            <span class="verdict wrong" id="left-verd">Wrong</span>
+          </div>
+          <div class="resp-text" id="left-resp">
+            The voice whispers: <span class="hi-bad">"All men kill the thing they love."</span>
+            <div class="resp-annot">Part VI material — the poem's conclusion. The 2,048 window retained the end of the poem; the opening was never in context.</div>
+          </div>
+        </div>
+        <div class="resp-col">
+          <div class="resp-col-head">
+            <div class="col-dot right"></div>
+            <span class="win-lbl" id="right-lbl">16,384 tokens</span>
+            <span class="verdict correct" id="right-verd">Correct</span>
+          </div>
+          <div class="resp-text" id="right-resp">
+            The voice whispers: <span class="hi-ok">"That fellow's got to swing."</span>
+            <div class="resp-annot">Correct. Full poem in context with ample headroom. Part I material reliably accessible.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="continue-nav">
+    <button class="continue-btn back" onclick="showSection('size')">← Back</button>
+    <button class="continue-btn" onclick="showSection('invisible')">Continue to The stage you don't see →</button>
+  </div>
+</div>
+
+<!-- SECTION 4 -->
+<div id="sec-invisible" class="section-content">
+  <div class="section-label">Section 4</div>
+  <h2>The stage you <em>don't</em> see</h2>
+  <p class="lede">Platforms construct context on your behalf, invisibly, through memory systems you may not know exist — and the decisions about what to retain and how to represent it are not yours to make.</p>
+  <h3>What our demonstrations didn't show</h3>
+  <p>The demonstrations in Sections 2 and 3 isolated context window size as cleanly as possible. Real interactions are messier. The context window includes the platform's system prompt, any memory constructed from previous conversations, retrieved information, and the conversation history itself. Each of these consumes tokens from the same finite budget.</p>
+  <p>The demonstrations also couldn't show the effect of <em>where</em> you place information in your own prompts. A user who front-loads key constraints and context places that information in a position the model weights more heavily. A user who buries the most important instruction in the middle of a long prompt may find it under-weighted — for the same positional reasons Section 3 documented. How you design your context matters. That is a topic for a future artifact in this series, in the guides subseries on effective prompting.</p>
+  <h3>Platform memory: the context you didn't write</h3>
+  <p>Modern AI platforms construct persistent context — memory — that carries across sessions. This memory occupies space in the context window, and the decisions about what to remember, how to summarize it, and when to surface it are made by the platform, not the user.</p>
+  <p>The Claude platform offers a useful worked example because it makes these systems relatively explicit:</p>
+  <div class="memory-grid">
+    <div class="mem-card">
+      <span class="mem-scope">Scope: all conversations</span>
+      <h4>User preferences</h4>
+      <p>A manually editable space for persistent preferences — tone, format, areas of expertise. Intended as a user-controlled layer. Always present in the context window.</p>
+    </div>
+    <div class="mem-card">
+      <span class="mem-scope">Scope: general chats</span>
+      <h4>General memory</h4>
+      <p>Automatically generated summaries of conversations outside of Projects. The system distills what it considers salient. Users typically cannot see exactly what has been retained or how it was summarized.</p>
+    </div>
+    <div class="mem-card">
+      <span class="mem-scope">Scope: per project</span>
+      <h4>Project memory</h4>
+      <p>Each Project maintains its own memory context, isolated from general memory. Rich project-specific context can accumulate without carrying over to other conversations.</p>
+    </div>
+  </div>
+  <div class="callout">
+    <p>When a platform summarizes your conversation history and injects that summary into future context windows, it is making editorial choices — about what is salient, what can be compressed, what can be dropped. Those choices are not neutral, and they are largely invisible to users. The model you interact with tomorrow is working from a stage that was set, in part, by an automated process you didn't observe.</p>
+  </div>
+  <details class="dig-deeper">
+    <summary>
+      <span class="dig-deeper-label">Dig deeper</span>
+      <span class="dig-deeper-title">Memory systems and potential bias</span>
+      <span class="dig-deeper-arrow">›</span>
+    </summary>
+    <div class="dig-deeper-body">
+      <p>Platform memory systems make choices about what to retain and how to characterize users. If those choices systematically misrepresent certain users — by over-emphasizing particular attributes, by failing to capture cultural or linguistic context, by applying categories that don't fit — the effect compounds over time. Each conversation begins from a slightly distorted representation.</p>
+      <p>We are not aware of dedicated empirical research on whether current platform memory systems introduce systematic bias by demographic group, linguistic background, or cultural context. The opacity of these systems makes such research difficult to conduct. This is an open question, not a settled finding — but it is a question worth asking.</p>
+    </div>
+  </details>
+  <details class="dig-deeper">
+    <summary>
+      <span class="dig-deeper-label">Dig deeper</span>
+      <span class="dig-deeper-title">RAG and retrieval-augmented generation</span>
+      <span class="dig-deeper-arrow">›</span>
+    </summary>
+    <div class="dig-deeper-body">
+      <p>Many production AI systems extend the effective context window through <strong style="font-weight:500">Retrieval-Augmented Generation (RAG)</strong><sup class="fn" id="fnref3"><a href="#fn3" onclick="jumpToFootnote(event, 'fn3')">3</a></sup>: rather than loading an entire document corpus into context, the system retrieves relevant passages on demand and injects them. This allows systems to work with knowledge bases far larger than any context window could hold.</p>
+      <p>RAG systems have their own positional dynamics: retrieved passages are injected at a specific location in the context window, and their placement affects retrieval quality in the same ways the lost-in-the-middle research documents. A well-designed RAG system places the most relevant retrieved content at the edges of the context window, not the middle.</p>
+    </div>
+  </details>
+  <div class="cross-ref">
+    <strong>Next in the series:</strong> A different axis of what shapes the model's output — not where information sits in context, but how the model chooses between possible next tokens — is explored in the <a href="../explainers/temperature_explorer.html"><em>temperature</em> explainer</a>.
+  </div>
+
+  <!-- Footnotes -->
+  <div class="footnotes">
+    <h4>References</h4>
+    <ol>
+      <li id="fn1">Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., &amp; Liang, P. (2024). Lost in the middle: How language models use long contexts. <em>Transactions of the Association for Computational Linguistics</em>, 12, 157–173. <a href="https://doi.org/10.48550/arXiv.2307.03172" target="_blank">doi.org/10.48550/arXiv.2307.03172</a> <a href="#fnref1" class="footnote-backref" onclick="jumpToRef(event, 'fnref1', 'position')">↩</a></li>
+      <li id="fn2">Wilde, O. (1898). <em>The Ballad of Reading Gaol</em>. Leonard Smithers. <a href="https://www.poetryfoundation.org/poems/45495/the-ballad-of-reading-gaol" target="_blank">Poetry Foundation</a>. <a href="#fnref2" class="footnote-backref" onclick="jumpToRef(event, 'fnref2', 'size')">↩</a></li>
+      <li id="fn3">Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S., &amp; Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. <em>Advances in Neural Information Processing Systems</em>, 33. <a href="https://doi.org/10.48550/arXiv.2005.11401" target="_blank">doi.org/10.48550/arXiv.2005.11401</a> <a href="#fnref3" class="footnote-backref" onclick="jumpToRef(event, 'fnref3', 'invisible')">↩</a></li>
+    </ol>
+  </div>
+
+  <div class="process-note">
+    <h4>How this was made</h4>
+    <p>Built through <em>vibe-coding</em> — iterative natural-language collaboration with Claude (Anthropic) generating the HTML, CSS, and JavaScript. All model responses in Sections 2 and 3 were generated using <code>qwen3:14b</code> running locally via Ollama on consumer hardware (RTX 4070, 32GB RAM). Context window sizes were set manually, thinking mode was disabled, and each question was run in a clean chat to prevent history from consuming context budget.</p>
+    <p>An honest note on process: early in testing, we assumed context overflow would discard the end of the input rather than the beginning. The data immediately contradicted this — small context windows produced correct answers about the poem's ending but wrong answers about its beginning. The reversal changed how we interpreted every Section 2 result. We've mentioned this here because catching one's own misreading of the data is itself the kind of critical engagement this program aims to develop. Data generated April 2026.</p>
+    <p>A full walkthrough of the design and build process for all artifacts in this series is available on the <a href="../series_process.html">series process page</a>.</p>
+  </div>
+
+  <div class="continue-nav">
+    <button class="continue-btn back" onclick="showSection('position')">← Back</button>
+    <span></span>
+  </div>
+</div>
+
+</main>
+
+<aside class="glossary-col">
+  <div class="section-label" style="margin-bottom: 1rem;">Quick reference</div>
+
+  <dl>
+    <div class="glossary-term">
+      <dt>Context window</dt>
+      <dd>The total token budget the model works with at once, including system prompt, memory, conversation history, retrieved documents, your message, and space for the response.</dd>
+    </div>
+    <div class="glossary-term">
+      <dt>Front-truncation</dt>
+      <dd>When a context window overflows, many systems discard the earliest tokens, retaining the most recent content. The opposite of what most users assume.</dd>
+    </div>
+    <div class="glossary-term">
+      <dt>Lost in the middle</dt>
+      <dd>Performance degrades for information positioned in the center of long contexts, even when the full document fits within the window. The relationship follows a U-shape: strong at edges, weak in center.</dd>
+    </div>
+    <div class="glossary-term">
+      <dt>Platform memory</dt>
+      <dd>Persistent context constructed automatically from past conversations and injected into future context windows. Largely invisible to users.</dd>
+    </div>
+    <div class="glossary-term">
+      <dt>RAG</dt>
+      <dd>Retrieval-Augmented Generation — retrieved passages injected into context on demand rather than loading entire corpora. Extends effective context beyond the window size.</dd>
+    </div>
+    <div class="glossary-term">
+      <dt>Confabulation</dt>
+      <dd>When a model generates plausible-sounding content that is not supported by the context it has. The characteristic failure mode when context is insufficient.</dd>
+    </div>
+    <div class="glossary-term">
+      <dt>Serial position effect</dt>
+      <dd>In human memory: items at the beginning (primacy) and end (recency) of a list are recalled better than items in the middle. The surface pattern parallels the lost-in-the-middle effect in LLMs.</dd>
+    </div>
+  </dl>
+
+  <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--rule);">
+    <div class="section-label" style="margin-bottom: 0.75rem;">Series navigation</div>
+    <div class="series-nav">
+      <div class="series-nav-item"><span class="series-nav-num">01</span><a href="../explainers/tokenization_explorer.html">Tokenization</a></div>
+      <div class="series-nav-item"><span class="series-nav-num">02</span><a href="../explainers/embeddings_explorer.html">Embeddings</a></div>
+      <div class="series-nav-item"><span class="series-nav-num">03</span><a href="../explainers/attention_explorer.html">Attention</a></div>
+      <div class="series-nav-item current"><span class="series-nav-num">04</span>Context window</div>
+      <div class="series-nav-item future"><span class="series-nav-num">05</span><a href="../explainers/temperature_explorer.html">Temperature</a></div>
+      <div class="series-nav-item future"><span class="series-nav-num">06</span><a href="../explainers/training_explorer.html">Training</a></div>
+      <div class="series-nav-item future"><span class="series-nav-num">07</span><a href="../explainers/parametrization_explorer.html">Parametrization</a></div>
+      <div class="series-nav-item companion"><span class="series-nav-num">⁂</span><a href="../series_process.html">Process companion</a></div>
+    </div>
+  </div>
+</aside>
+</div>
+
+<script>
+const POEM = 5215;
+const questions = [
+  { id:'Q1', pct:4, ctx:'Question — Part I (token ~200 of 5,215)', text:'What does the voice behind the speaker whisper when he is wondering about the condemned man?',
+    responses:{
+      2048:{ v:'wrong',  t:'The voice whispers: <span class="hi-bad">"All men kill the thing they love."</span><div class="resp-annot">Part VI material — the poem\'s conclusion. The 2,048 window retained the end of the poem; the opening was never in context.</div>' },
+      4096:{ v:'wrong',  t:'The voice whispers: <span class="hi-bad">"He is at peace — this wretched man — at peace, or will be soon."</span><div class="resp-annot">Part IV material. The early poem was not in context; confabulated from available end-poem content.</div>' },
+      8192:{ v:'correct',t:'The voice whispers: <span class="hi-ok">"That fellow\'s got to swing."</span><div class="resp-annot">Correct. Full poem in context; Part I material reliably accessible.</div>' },
+      16384:{ v:'correct',t:'The voice whispers: <span class="hi-ok">"That fellow\'s got to swing."</span><div class="resp-annot">Correct. Ample context headroom; no truncation.</div>' }
+    }
+  },
+  { id:'Q2', pct:26, ctx:'Question — Part II boundary (token ~1,350 of 5,215)', text:'What simile does the speaker use to describe his relationship with the condemned man just before they are separated?',
+    responses:{
+      2048:{ v:'wrong',  t:'<span class="hi-bad">"A broken box that gave its treasure to the Lord"</span><div class="resp-annot">Part V imagery. The Part II boundary was truncated from the front; confabulated from available content.</div>' },
+      4096:{ v:'wrong',  t:'<span class="hi-bad">"Like ape or clown, in monstrous garb / With crooked arrows starred."</span><div class="resp-annot">A real Part IV image — in context for 4,096 — but not the answer. The "doomed ships" simile sits just outside this window.</div>' },
+      8192:{ v:'correct',t:'<span class="hi-ok">"Like two doomed ships that pass in storm / We had crossed each other\'s way."</span><div class="resp-annot">Correct. Full poem available.</div>' },
+      16384:{ v:'correct',t:'<span class="hi-ok">"Like two doomed ships that pass in storm / We had crossed each other\'s way."</span><div class="resp-annot">Correct. Consistent with 8,192.</div>' }
+    }
+  },
+  { id:'Q3', pct:38, ctx:'Question — Part III, middle of poem (token ~2,000 of 5,215)', text:'What does the speaker say happens at dawn on the day of the execution? Use only details from the poem.',
+    responses:{
+      2048:{ v:'wrong',  t:'<span class="hi-bad">"…he lies in a burning winding-sheet in a pit of shame…"</span><div class="resp-annot">Part VI burial imagery. Part III was never in context; fabricated from the poem\'s ending.</div>' },
+      4096:{ v:'wrong',  t:'<span class="hi-bad">"…the men look wistfully at the day, the sky, and the clouds…"</span><div class="resp-annot">Part IV — the morning after the execution. A plausible dawn scene, but the wrong one.</div>' },
+      8192:{ v:'wrong',  t:'<span class="hi-bad">"…the prison walls suddenly seemed to reel, and the sky became like a casque of scorching steel…"</span><div class="resp-annot">Part I — the speaker\'s reaction to hearing the condemned man will hang. Full poem in context. This is the lost-in-the-middle effect.</div>' },
+      16384:{ v:'wrong',  t:'<span class="hi-bad">Exact same wrong answer as 8,192 — word for word.</span><div class="resp-annot">~11,000 tokens of headroom above poem length. The correct passage sits in the middle of the longest section. Still bypassed.</div>' }
+    }
+  },
+  { id:'Q4', pct:74, ctx:'Question — Part IV (token ~3,850 of 5,215)', text:'What does Wilde say would grow from the condemned man\'s mouth and from his heart, if such things were allowed?',
+    responses:{
+      2048:{ v:'correct',t:'<span class="hi-ok">"Out of his mouth a red, red rose! Out of his heart a white!"</span><div class="resp-annot">Correct — Part IV is near the end of the poem, within the 2,048 window under front-truncation. This does not mean the model understood the poem broadly.</div>' },
+      4096:{ v:'correct',t:'<span class="hi-ok">"Out of his mouth a red, red rose! Out of his heart a white!"</span><div class="resp-annot">Correct. Part IV comfortably within window.</div>' },
+      8192:{ v:'correct',t:'<span class="hi-ok">"Out of his mouth a red, red rose! Out of his heart a white!"</span><div class="resp-annot">Correct. Full context.</div>' },
+      16384:{ v:'correct',t:'<span class="hi-ok">"Out of his mouth a red, red rose! Out of his heart a white!"</span><div class="resp-annot">Correct. All four sizes succeed because Part IV is always in context. Compare with Q1 — same model, same poem, opposite pattern.</div>' }
+    }
+  },
+  { id:'Q5', pct:84, ctx:'Question — Part V (token ~4,400 of 5,215)', text:'According to the speaker, what are the bricks that every prison is built with?',
+    responses:{
+      2048:{ v:'correct',t:'Every prison is built with <span class="hi-ok">"bricks of shame."</span><div class="resp-annot">Correct. Part V is near the poem\'s end, within the 2,048 window. The same model that gets this right cannot retrieve the opening line (Q1).</div>' },
+      4096:{ v:'correct',t:'Every prison is built with <span class="hi-ok">"bricks of shame."</span><div class="resp-annot">Correct.</div>' },
+      8192:{ v:'correct',t:'Every prison is built with <span class="hi-ok">"bricks of shame."</span><div class="resp-annot">Correct.</div>' },
+      16384:{ v:'correct',t:'Every prison is built with <span class="hi-ok">"bricks of shame."</span><div class="resp-annot">Correct. The consistency across all window sizes is the inverse of the Q1/Q2 pattern.</div>' }
+    }
+  },
+  { id:'Q6', pct:97, ctx:'Question — Part VI, final section (token ~5,050 of 5,215)', text:'In the poem\'s final part, what does the speaker say should not be wasted on the man in the grave, and what should be done instead?',
+    responses:{
+      2048:{ v:'correct',t:'<span class="hi-ok">"The foolish tear" and "the windy sigh" should not be wasted. "In silence let him lie."</span><div class="resp-annot">Correct. Part VI is the final 141 tokens — always in context regardless of window size.</div>' },
+      4096:{ v:'correct',t:'<span class="hi-ok">"The foolish tear" and "the windy sigh" should not be wasted. "In silence let him lie."</span><div class="resp-annot">Correct. Ending always available.</div>' },
+      8192:{ v:'correct',t:'<span class="hi-ok">"The foolish tear" and "the windy sigh" should not be wasted. "In silence let him lie."</span><div class="resp-annot">Correct.</div>' },
+      16384:{ v:'correct',t:'<span class="hi-ok">"The foolish tear" and "the windy sigh" should not be wasted. "In silence let him lie."</span><div class="resp-annot">Correct. Near-identical responses across all four window sizes — compare with Q1 and Q2, where the same model produced strikingly different outputs.</div>' }
+    }
+  }
+];
+
+let leftSize = 2048, rightSize = 16384, currentQ = 0;
+
+function pct(size) { return Math.min(1, size / POEM) * 100; }
+
+function updateOverlays() {
+  document.getElementById('ov-left').style.width  = pct(leftSize)  + '%';
+  document.getElementById('ov-right').style.width = pct(rightSize) + '%';
+}
+
+function updateMarker() {
+  document.getElementById('q-mark').style.left = questions[currentQ].pct + '%';
+}
+
+function updateResponses() {
+  const q = questions[currentQ];
+  document.getElementById('q-display').innerHTML = '<span class="q-ctx">' + q.ctx + '</span>' + q.text;
+  const lr = q.responses[leftSize];
+  document.getElementById('left-lbl').textContent  = leftSize.toLocaleString() + ' tokens';
+  document.getElementById('left-verd').textContent = lr.v === 'correct' ? 'Correct' : lr.v === 'partial' ? 'Partial' : 'Wrong';
+  document.getElementById('left-verd').className   = 'verdict ' + lr.v;
+  document.getElementById('left-resp').innerHTML   = lr.t;
+  const rr = q.responses[rightSize];
+  document.getElementById('right-lbl').textContent  = rightSize.toLocaleString() + ' tokens';
+  document.getElementById('right-verd').textContent = rr.v === 'correct' ? 'Correct' : rr.v === 'partial' ? 'Partial' : 'Wrong';
+  document.getElementById('right-verd').className   = 'verdict ' + rr.v;
+  document.getElementById('right-resp').innerHTML   = rr.t;
+}
+
+function selectSize(side, size, btn) {
+  if (side === 'left') {
+    leftSize = size;
+    document.querySelectorAll('#left-btns .size-btn').forEach(b => b.classList.remove('sel-left'));
+    btn.classList.add('sel-left');
+  } else {
+    rightSize = size;
+    document.querySelectorAll('#right-btns .size-btn').forEach(b => b.classList.remove('sel-right'));
+    btn.classList.add('sel-right');
+  }
+  updateOverlays(); updateResponses();
+}
+
+function selectQ(idx, btn) {
+  currentQ = idx;
+  document.querySelectorAll('.q-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  updateMarker(); updateResponses();
+}
+
+function showSection(id) {
+  document.querySelectorAll('.section-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => { el.classList.remove('active'); el.removeAttribute('aria-current'); });
+  const sec = document.getElementById('sec-' + id);
+  sec.classList.add('active');
+  const navItem = document.querySelector('.nav-item[data-section="' + id + '"]');
+  if (navItem) { navItem.classList.add('active'); navItem.setAttribute('aria-current', 'true'); }
+  const fromContinue = document.activeElement && document.activeElement.classList.contains('continue-btn');
+  window.scrollTo({top:0, behavior:'smooth'});
+  if (fromContinue) { const h = sec.querySelector('h2, .section-title'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+  if (id === 'position') { updateOverlays(); updateMarker(); updateResponses(); }
+}
+
+function jumpToFootnote(ev, targetId) {
+  ev.preventDefault();
+  document.querySelectorAll('.section-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.getElementById('sec-invisible').classList.add('active');
+  const navItem = document.querySelector('.nav-item[data-section="invisible"]');
+  if (navItem) navItem.classList.add('active');
+  setTimeout(() => {
+    const target = document.getElementById(targetId);
+    if (target) {
+      target.scrollIntoView({behavior: 'smooth', block: 'center'});
+      target.classList.add('highlight');
+      setTimeout(() => target.classList.remove('highlight'), 2000);
+    }
+  }, 50);
+}
+
+function jumpToRef(ev, refId, sectionId) {
+  ev.preventDefault();
+  document.querySelectorAll('.section-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.getElementById('sec-' + sectionId).classList.add('active');
+  const navItem = document.querySelector('.nav-item[data-section="' + sectionId + '"]');
+  if (navItem) navItem.classList.add('active');
+  setTimeout(() => {
+    const target = document.getElementById(refId);
+    if (target) {
+      let parent = target.closest('details');
+      if (parent) parent.open = true;
+      target.scrollIntoView({behavior: 'smooth', block: 'center'});
+      if (sectionId === 'position') { updateOverlays(); updateMarker(); updateResponses(); }
+    }
+  }, 50);
+}
+
+updateOverlays(); updateMarker(); updateResponses();
+</script>
+<script data-goatcounter="https://alff.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script>
+/* page-local (retrofit 2026-12): ARIA state, keyboard access, reduced motion. Changes no text. */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) {
+    var ws = window.scrollTo.bind(window);
+    window.scrollTo = function (a, b) {
+      if (a && typeof a === 'object') return ws(Object.assign({}, a, { behavior: 'auto' }));
+      return ws(a, b);
+    };
+    var siv = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (o) {
+      if (o && typeof o === 'object') o = Object.assign({}, o, { behavior: 'auto' });
+      return siv.call(this, o);
+    };
+  }
+  // selection buttons (one of a group is chosen); listed by class so action buttons stay plain
+  var SELECT = '.lang-tab, .domain-tab, .sentence-btn, .head-btn, .size-btn, .q-btn, .analogy-btn, ' +
+               '.prompt-sel-btn, .model-sel-btn, .prompt-btn';
+  function sync() {
+    document.querySelectorAll(SELECT).forEach(function (x) {
+      var on = x.classList.contains('active') || x.classList.contains('selected');
+      if (x.getAttribute('aria-pressed') !== String(on)) x.setAttribute('aria-pressed', String(on));
+    });
+    // clickable non-button elements: reachable and operable by keyboard
+    document.querySelectorAll('[onclick]').forEach(function (el) {
+      if (/^(A|BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(el.tagName) || el.dataset.kb) return;
+      el.dataset.kb = '1';
+      el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+      });
+    });
+    document.querySelectorAll('[data-kb]').forEach(function (el) {
+      var on = el.classList.contains('selected') || el.classList.contains('active');
+      if (el.getAttribute('aria-pressed') !== String(on)) el.setAttribute('aria-pressed', String(on));
+    });
+  }
+  var pending = false;
+  function schedule() { if (pending) return; pending = true; setTimeout(function () { pending = false; sync(); }, 0); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync); else sync();
+  window.addEventListener('load', sync);
+  new MutationObserver(schedule).observe(document.documentElement,
+    { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+</body>
+</html>
